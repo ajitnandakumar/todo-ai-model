@@ -7,7 +7,7 @@ Plan and status only. Objective, working style and session rules: root `CLAUDE.m
 _(AI agent instruction: update Active Phase and Current Focus at the end of every work session.)_
 
 **Active Phase:** Phase 1 — Experiments
-**Current Focus:** EXP-002 done on `exp/exp-002` (`6d791f4`, `0b7b2f9`, `8729946`); ML-07 and ML-08 Decided. Next: the Human pushes `exp/exp-002` and merges the PR; then EXP-003 (finish date, DL-04).
+**Current Focus:** EXP-003 on branch `exp/exp-003` (cut from `exp/exp-002`, which awaits the Human's push and merge). Spec v0.1 written; a Sonnet coding session (high effort) builds it; the docs session checks and approves each step under the Human's standing instruction.
 
 ---
 
@@ -31,7 +31,7 @@ _(AI agent instruction: update the checkboxes `[ ]` pending, `[~]` active, `[x]`
 
 - [x] EXP-001 spike — what drives delay; predict delay vs the final deadline at creation; deadline suggestions (DA-01 to DA-05, ML-01 to ML-06, DL-01 to DL-03, DL-05, DL-06, VW-02)
 - [x] EXP-002 spike — delay measured against the original due date. Result FAIL on pass bars (H-01, H-02, H-04 pass; H-03 AUC 0.895 vs 0.90, H-05 no ranking gain, H-06 81% of extended tasks caught). Target adopted anyway: only the retrained model's percentages match it (ML-07, ML-08)
-- [ ] EXP-003 spike — "will I finish by my date? if not, when": target date and plan-for date (DL-04)
+- [~] EXP-003 spike — "will I finish by my date? if not, when": risk of missing the person's date and a plan-for date (DL-04). Spec v0.1, H-01 to H-06
 
 ### Phase 2 — Viewer
 
