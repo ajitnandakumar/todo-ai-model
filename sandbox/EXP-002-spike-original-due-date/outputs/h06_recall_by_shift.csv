@@ -1,0 +1,5 @@
+model,group,tasks_in_group,late_tasks,caught,recall,ci95_low,ci95_high
+EXP-002 model,shifted,269,254,206,0.8110,0.7584,0.8544
+EXP-002 model,never shifted,731,242,231,0.9545,0.9205,0.9744
+EXP-001 model,shifted,269,254,160,0.6299,0.5690,0.6870
+EXP-001 model,never shifted,731,242,203,0.8388,0.7873,0.8798

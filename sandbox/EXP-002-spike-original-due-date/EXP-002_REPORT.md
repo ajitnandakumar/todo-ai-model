@@ -5,11 +5,11 @@
 | Template | v0.1 |
 | Type | spike |
 | Spec | `EXP-002_SPEC.md` v0.1 |
-| Iterations | 1 (Iteration 1 in progress: step 2 of 3 done) |
+| Iterations | 1 (Iteration 1 executed: steps 1–3 done) |
 | Branch | `exp/exp-002` |
-| Dates | 2026-12-12 – {end} |
-| Status | in progress (step 2 of 3) |
-| Commits | Step 1: the commit named "EXP-002 step 1" in `git log` |
+| Dates | 2026-12-12 – 2026-12-12 |
+| Status | complete; result FAIL (3 of 6 hypotheses fail) |
+| Commits | Steps 1, 2 and 3: the commits named "EXP-002 step 1", "EXP-002 step 2" and "EXP-002 step 3" in `git log` |
 
 _(The coding agent writes and updates this report at the end of every step, in that step's commit. The Human and the docs session review it against the outputs before each commit.)_
 
@@ -25,8 +25,8 @@ _(List every hypothesis from the start; mark one not yet run as "not run", with 
 | H-02 | The same three columns drive the new target | — | PASS |
 | H-03 | Logistic regression with EXP-001's inputs predicts the new target well | — | FAIL (test AUC 0.895, rule ≥ 0.90; recall and CV-vs-best parts pass) |
 | H-04 | The predicted probabilities can be shown to users as they are | — | PASS |
-| H-05 | A model trained on the new target predicts it better than EXP-001's model | — | not run |
-| H-06 | The model catches the tasks whose deadline was later moved | — | not run |
+| H-05 | A model trained on the new target predicts it better than EXP-001's model | — | FAIL (test AUC higher by 0.002, rule ≥ 0.01) |
+| H-06 | The model catches the tasks whose deadline was later moved | — | FAIL (recall on shifted tasks 81.1%, rule ≥ 90%) |
 
 ## Key numbers
 
@@ -46,6 +46,12 @@ _(The few numbers a reader needs, each with the output file it comes from.)_
 | Logistic regression, test recall / precision | 88.1% / 73.9% | `outputs/h03_test_results.csv` |
 | Brier score on test (model / constant late rate) | 0.133 / 0.250 | `outputs/h04_brier.csv` |
 | Largest calibration group gap on test | 0.081 | `outputs/h04_calibration.csv` |
+| Logistic regression test AUC, 95% interval | 0.875 – 0.914 (includes 0.90) | `outputs/h03_auc_bootstrap.csv` |
+| EXP-001 model, AUC on the new target (same 1,000 tasks) | 0.893 | `outputs/h05_comparison.csv` |
+| AUC difference, EXP-002 minus EXP-001, 95% interval | +0.002 (−0.002 to +0.007) | `outputs/h05_auc_bootstrap.csv` |
+| Recall / precision at own cut-off: EXP-002 model | 88.1% / 73.9% | `outputs/h05_comparison.csv` |
+| Recall / precision at own cut-off: EXP-001 model | 73.2% / 82.9% | `outputs/h05_comparison.csv` |
+| Recall on shifted tasks: EXP-002 model / EXP-001 model | 81.1% / 63.0% | `outputs/h06_recall_by_shift.csv` |
 
 ---
 
@@ -105,6 +111,8 @@ _(Add a hypothesis's section when it is run, in ID order. If run more than once,
 - **Pass conditions:** test AUC ≥ 0.90: **not met** (0.895, short by 0.005). Test recall ≥ 85%: met (88.1%). CV AUC within 0.005 of the best algorithm: met.
 - **Result: FAIL.** The rule was set before the run (A-02) and one of its three conditions is missed by 0.005. Under O-01 the docs session and the Human decide what this means for ML-07. The test AUC is below the CV AUC (0.895 against 0.919) on 1,000 tasks; this experiment did not measure how much of that gap is chance, so it is not claimed to be.
 
+- **Report-only context (agreed after step 2; not a pass criterion):** `src/05_compare.py` resamples the 1,000 test tasks 2,000 times (seed 42) and gives a 95% interval for the test AUC of 0.875 – 0.914 (source `outputs/h03_auc_bootstrap.csv`). This interval includes 0.90. The result stays FAIL: the rule was set before the run and is not changed afterwards.
+
 ### H-04 — The predicted probabilities can be shown to users as they are
 
 - **Procedure:** `src/04_model_test.py`: Brier score on the test tasks, and predicted against actual late share in 10 groups of 100 tasks sorted by predicted probability.
@@ -129,10 +137,43 @@ _(Add a hypothesis's section when it is run, in ID order. If run more than once,
 
 ---
 
+### H-05 — A model trained on the new target predicts it better than EXP-001's model
+
+- **Procedure:** `src/05_compare.py` loads EXP-001's saved model (read only) and scores the same 1,000 test tasks against the new target. As a check, its probabilities match EXP-001's saved test predictions to 4 decimals, and its AUC on its own target is 0.935 (script printed output). The test AUC of the two models is compared; the 95% interval of the difference comes from the same 2,000 resamples (seed 42).
+- **Observation** (source `outputs/h05_comparison.csv`, `outputs/h05_auc_bootstrap.csv`, chart `outputs/fig_roc_compare.png`):
+
+| Model | Test AUC (new target) | Cut-off | Precision | Recall | Share flagged |
+|---|---|---|---|---|---|
+| EXP-002 (trained on new target) | 0.8954 | 0.338 | 73.9% | 88.1% | 59.1% |
+| EXP-001 (trained on final-deadline target) | 0.8931 | 0.295 | 82.9% | 73.2% | 43.8% |
+
+- AUC difference +0.0024, 95% interval −0.0018 to +0.0069. The interval includes zero and does not reach the 0.01 rule.
+- The two models rank tasks almost the same. The recall and precision differ mainly because each cut-off was set for its own target: EXP-001's cut-off was chosen for 90% recall on delay against the final deadline. Cut-offs are not like for like, so the AUC is the fair comparison.
+- **Result: FAIL.** The AUC is higher by 0.002, against the rule of at least 0.01.
+
+### H-06 — The model catches the tasks whose deadline was later moved
+
+- **Procedure:** `src/05_compare.py` splits the test tasks by `is_shifted` (group only, not an input) and gives recall at the EXP-002 cut-off. The same table is given for the EXP-001 model, and a 95% Wilson interval for each recall.
+- **Observation** (source `outputs/h06_recall_by_shift.csv`):
+
+| Model | Group | Tasks | Late tasks | Caught | Recall | 95% interval |
+|---|---|---|---|---|---|---|
+| EXP-002 | shifted | 269 | 254 | 206 | 81.1% | 75.8% – 85.4% |
+| EXP-002 | never shifted | 731 | 242 | 231 | 95.5% | 92.1% – 97.4% |
+| EXP-001 | shifted | 269 | 254 | 160 | 63.0% | 56.9% – 68.7% |
+| EXP-001 | never shifted | 731 | 242 | 203 | 83.9% | 78.7% – 88.0% |
+
+- The whole interval for the EXP-002 model on shifted tasks (75.8% – 85.4%) is below 90%.
+- **Result: FAIL.** Recall on shifted tasks is 81.1%, against the rule of at least 90%.
+
 ## Observations beyond the hypotheses
 
 _(Anything found that is not part of a hypothesis. State its inference and what it means for the model or the viewer. Write "None." if there are none.)_
 
+- **The new target did not make delay easier to rank.** The model trained on the new target and EXP-001's model reach almost the same AUC on the new target (0.895 and 0.893; source `outputs/h05_comparison.csv`). Inference: the extra signal from training on the new target is small; the same three inputs (priority, recurrence, lead time) carry nearly all of it.
+- **The flag is weakly selective on this target.** About half of all tasks are late against the original date (49.6% on test), so a flag that catches 88% of them has to flag 59% of tasks, with precision 73.9% (source `outputs/h03_test_results.csv`). Inference: for the app, a probability shown to the user is more useful than a yes/no flag.
+- **EXP-001's probabilities understate the risk on the new target.** On the 1,000 test tasks, EXP-001's model predicts a mean late probability of 0.365, while the actual late share on the new target is 0.496. The EXP-002 model's mean prediction is 0.490. Source: EXP-001's model scored on `outputs/test_predictions.csv` (found by the docs session in its step 3 check; re-confirmed here with the same figures). Inference: the two models rank tasks almost the same (H-05), but EXP-001's probabilities understate the risk on the new target. Only the retrained model's probabilities can be read as "chance the original date is missed" (H-04). Implication: if the viewer shows a percentage for the new target, it needs the EXP-002 model, even though the ranking gain is not measurable.
+- **Shifted tasks are the weak spot.** Late shifted tasks are missed more often (recall 81.1%) than late never-shifted tasks (95.5%). A shift is not known at creation, so the model cannot see it coming; it only sees the inputs.
 - **Lookup table is close to logistic regression.** In CV the plain lookup table (AUC 0.911) is within 0.008 of logistic regression (0.919), and all four algorithms are within 0.006 of each other (source `outputs/h03_cv_results.csv`). Inference: with these inputs, the model type matters little; the information in the inputs sets the limit. For the viewer, a simple table of rates would be nearly as good as the model.
 - **Calibration leans slightly low.** On test, the actual late share is above the predicted share in 6 of 10 groups (source `outputs/h04_calibration.csv`), consistent with the test late rate (49.6%) being above the train rate (48.1%). Not tested further.
 - **Inputs are tangled.** Priority, recurrence and lead time are strongly tied to each other in this data (the chart shows priority gaps shrinking within a lead band, and Urgent tasks have no 15+ day lead). Their separate effects are not isolated here; the model weighs them together. This is a description, not a finding about causes.
@@ -147,9 +188,24 @@ _(Deviations from the spec outside its hypotheses. Write "None." if there are no
 |---|---|---|---|---|
 | 1 | H-04 / `outputs/h04_brier.csv` | Brier score alone | Added a reference row: the Brier score of a constant prediction (training late rate) | A Brier score on its own is hard to read. Not a pass criterion |
 | 2 | `src/04_model_test.py` | Test set used only to score the model | Also writes `outputs/test_predictions.csv` (test inputs, flags, predicted probability) | Script 05 needs it to score both models on the same tasks (per the approved plan) |
+| 3 | `src/05_compare.py` / `outputs/h05_comparison.csv` | Spec's H-05 asks only for AUC, recall and precision | Added a sanity check that EXP-001's model reproduces its own saved predictions (printed, stops on mismatch) | Confirms the model was loaded and fed correctly |
+| 4 | `outputs/h06_recall_by_shift.csv` | Recall of the EXP-002 model on shifted tasks | Also the EXP-001 model's recall, the never-shifted group, and 95% Wilson intervals | Context for the 81.1% figure; the pass rule uses only the EXP-002 shifted row |
 
 ---
 
 ## Verdict
 
 _(Written at the end. The coding agent drafts it; the Human and the docs session review it.)_
+
+**Overall result: FAIL.** Three of six hypotheses pass (H-01, H-02, H-04); three fail (H-03, H-05, H-06). Under the agreed rule the overall result is FAIL if any hypothesis fails.
+
+**How well can delay against the original due date be predicted?** Well, but not as well as the spec's bar. The model, using only priority, recurrence and lead time known at creation, reaches a test AUC of 0.895 (95% interval 0.875 – 0.914), just under the 0.90 rule. It catches 88.1% of late tasks at the cut-off fixed in cross-validation. Its probabilities can be shown as they are (every calibration gap ≤ 0.08). The price is a weak flag: 59% of tasks are flagged, and 73.9% of those are late, because about half of all tasks are late against the original date.
+
+**How does it compare with EXP-001's model?** On this target, not better. EXP-001's model scores AUC 0.893 on the same 1,000 tasks, and the new model's lead is 0.002 (interval −0.002 to +0.007), below the 0.01 rule. Both models rank tasks nearly the same way. The difference in recall and precision comes mostly from where each cut-off sits. The new target is not harder to predict, and training on it does not predict it better.
+
+**What the failures say:**
+- H-03: one of three conditions missed, by 0.005 of AUC. The test interval includes 0.90, so the data cannot tell a true miss from chance.
+- H-05: no measurable gain from retraining on the new target.
+- H-06: the model misses 19% of the late tasks that were later shifted (recall 81.1%, interval 75.8% – 85.4%). The shift happens after creation, so the model cannot see it.
+
+**Limits:** the dataset is probably synthetic (A-01); one split of 1,000 test tasks; pass thresholds are judgement (A-02). What ML-07 becomes (O-01) is for the docs session and the Human to decide; this report does not decide it.
