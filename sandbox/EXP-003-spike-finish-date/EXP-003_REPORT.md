@@ -5,10 +5,10 @@
 | Template | v0.1 |
 | Type | spike |
 | Spec | `EXP-003_SPEC.md` v0.2 |
-| Iterations | 1 (step 2 of 3 done) |
+| Iterations | 1 (all steps done) |
 | Branch | `exp/exp-003` |
-| Dates | 2026-12-12 – in progress |
-| Status | step 2 done, awaiting check |
+| Dates | 2026-12-12 – 2026-12-12 |
+| Status | complete (step 3 awaiting check) |
 | Commits | — |
 
 _(The coding agent writes and updates this report at the end of every step, in that step's commit. The Human and the docs session review it against the outputs before each commit.)_
@@ -25,8 +25,8 @@ _(List every hypothesis from the start; mark one not yet run as "not run", with 
 | H-02 | The plan-for date is met by about 80% of tasks | None | FAIL (overall 0.854, just above the 0.85 limit) |
 | H-03 | The likely finish is closer to what happens than the person's own due date | None | PASS |
 | H-04 | Counting is as good as a machine-learning quantile model (DL-05) | None | FAIL (+2.28% vs the 2% limit) |
-| H-05 | The advice never pushes a later date when the risk is low, and handles out-of-range dates | — | not run |
-| H-06 | For tasks the model flags, the plan-for date is a useful backstop | — | not run |
+| H-05 | The advice never pushes a later date when the risk is low, and handles out-of-range dates | None | PASS |
+| H-06 | For tasks the model flags, the plan-for date is a useful backstop | None | PASS |
 
 ## Key numbers
 
@@ -42,6 +42,8 @@ _(The few numbers a reader needs, each with the output file it comes from.)_
 | Test tasks served at level 1 | 978 of 1,000 (0.978) | `outputs/h01_levels.csv` |
 | Share finished by plan-for, overall | 0.854 | `outputs/h02_coverage.csv` |
 | Mean absolute error, likely finish vs due date (days) | 1.70 vs 2.62 | `outputs/h03_error.csv` |
+| H-05: non-flagged in-range cases with a date in the message / out-of-range cases without A-02 | 0 / 0 (of 174 / 220) | `outputs/h05_summary.csv` |
+| H-06: flagged tasks that missed their date and finished by plan-for | 339 of 437 (0.776) | `outputs/h06_flagged.csv` |
 | P80 pinball loss in CV: counting (rounded) / counting (raw) / quantile model | 0.6305 / 0.6288 / 0.6165 | `outputs/h04_pinball_cv.csv` |
 
 ---
@@ -118,6 +120,42 @@ _(Add a hypothesis's section when it is run, in ID order. If run more than once,
 
 **Result:** FAIL — rounded counting is +2.28% above the model (limit +2%). Reported as run; the threshold is not changed.
 
+### H-05 — The advice never pushes a later date when the risk is low, and handles out-of-range dates
+
+**Deviation:** None.
+
+**Observation:**
+- 600 cases (4 priorities × 5 recurrences × leads 1–30, created 2026-01-01): 380 in range (174 not flagged, 206 flagged), 220 out of range — `outputs/h05_cases.csv`
+- All 174 non-flagged in-range messages are the fixed sentence "Your date looks realistic.", with no date — `outputs/h05_summary.csv`
+- All 220 out-of-range cases (leads 1–2 and 22–30) get the A-02 message and `extrapolated = True`, including 182 that the model flags — `outputs/h05_summary.csv`, `outputs/h05_cases.csv`
+- The Human's case (High, one-off, 2 days): risk 0.129, not flagged, `extrapolated = True`, A-02 message — script 03 printed output
+- A lead of 0 raises the A-00 error — script 03 printed output
+- Of 206 flagged in-range cases, 156 give a plan-for date and 50 say only that the risk is high; the A-05 note is present in every case — script 03 printed output
+
+**Inference:**
+- Low-risk tasks never receive a date in the message, and no case suggests a longer deadline: a plan-for date appears only in flagged cases, and the text says to keep working to the person's own date.
+- Out of range, the model's risk is not meaningful: for leads 1–2 only 5% are flagged and for 22+ all are, so extrapolation is unreliable and A-02 is needed.
+- Unconfirmed: whether the wording of the messages is clear to a user; not tested.
+
+**Result:** PASS — 0 violations on every check in the spec's pass rule.
+
+### H-06 — For tasks the model flags, the plan-for date is a useful backstop
+
+**Deviation:** None.
+
+**Observation:**
+- Test: 591 of 1,000 tasks flagged (cut-off 0.337942); 437 of them missed their due date (0.739) — `outputs/h06_flagged.csv`
+- Of those 437, 339 finished by the plan-for date: 0.776 — `outputs/h06_flagged.csv`
+- Of all 591 flagged tasks, 0.834 finished by the plan-for date; the flag catches 437 of the 496 tasks that missed their date — `outputs/h06_flagged.csv`
+- Every flagged test task has a plan-for date after its due date, so each gets the dated message — `outputs/h06_flagged.csv`
+
+**Inference:**
+- For flagged tasks that go late, the plan-for date holds for about 78%, above the 70% needed.
+- The flag is broad (59% of tasks) because the cut-off was set for 90% recall in EXP-002; 26% of flagged tasks (154 of 591) did not miss their date.
+- Unconfirmed: how a user reacts to a "likely to miss" message that turns out wrong for about a quarter of flagged tasks.
+
+**Result:** PASS — 0.776 of flagged tasks that missed their date finished by plan-for (needs ≥ 0.70).
+
 ---
 
 ## Observations beyond the hypotheses
@@ -133,6 +171,11 @@ _(Anything found that is not part of a hypothesis. State its inference and what 
    - Observation: largest raw difference 4.99e-7 — `outputs/r01_r02_check.csv`
    - Implication: none for the model; the stored file is rounded to 6 decimals.
    - Found during: R-02
+3. **Model risk is unreliable outside leads 3–21**
+   - Observation: for leads 1–2 only 5% of cases are flagged; for leads 22–30 all are — `outputs/h05_cases.csv`. The Human's 2-day case has risk 0.129.
+   - Inference: the model extrapolates its lead terms outside the data; a very short deadline looks safe to it.
+   - Implication: the viewer must show the A-02 message for these leads and must not show the risk as a reliable number.
+   - Found during: H-05
 
 ---
 
@@ -150,4 +193,12 @@ _(Deviations from the spec outside its hypotheses. Write "None." if there are no
 
 _(Written at the end. The coding agent drafts it; the Human and the docs session review it.)_
 
-{Answer to the spec's objective, with the hypotheses that decide it.}
+**Will I finish by my date?** Yes, the delay model answers this well for deadlines of 3–21 days: the rebuilt EXP-002 model matches its stored predictions exactly (R-02), and among the 591 test tasks it flags, 74% missed their date (H-06). It flags 437 of the 496 tasks that missed. Outside 3–21 days the risk is not reliable and `advise()` says so (H-05).
+
+**If not, when?** A plan-for date from counting similar past tasks works: every test task gets one (H-01), 85.4% finished by it overall against the 80% aimed for, with each priority group between 83% and 88% (H-02, which fails only because it is slightly generous: 0.854 against a 0.85 limit; 0.838 unrounded). For flagged tasks that went late, 78% finished by the plan-for date (H-06). The likely finish is closer to the real finish than the person's own date: 1.7 days off on average against 2.6 (H-03).
+
+**Counting versus a machine-learning model.** Counting is slightly worse than a quantile model in every fold: +2.28% pinball loss against a 2% limit (H-04, fail), a gap of 0.014 days per task.
+
+**Safety of the advice.** The advice never shows a date to a task that is not flagged, never suggests a longer deadline, and refuses to estimate outside the data or when the due date is not after creation (H-05).
+
+**Limits.** The data is probably synthetic, and 64 of 380 priority × recurrence × lead combinations have no plan-for date. Per spec O-01, this report does not decide DL-04; the docs session and the Human do.

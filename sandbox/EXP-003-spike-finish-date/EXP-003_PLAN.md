@@ -1,4 +1,4 @@
-Status: active
+Status: complete
 
 The spec governs on any conflict. In case of conflict stop and raise it with the human.
 
@@ -40,7 +40,7 @@ Approved by the docs session under the Human's standing delegation.
 | `01_rebuild_and_table.py` | raw CSV, EXP-002 `split_ids.csv`, `test_predictions.csv`, `h03_cutoff.csv` | `r01_r02_check.csv`, `plan_for_table.csv`, `h01_levels.csv`, `h02_coverage.csv`, `fig_h02_coverage.png` |
 | `02_percentile_vs_ml.py` | raw CSV | `h03_error.csv`, `h04_pinball_cv.csv` (step 2) |
 | `advise.py` | model, training table | `advise()` (step 3) |
-| `03_advise_checks.py` | `advise.py`, test set | `h05_cases.csv`, `h06_flagged.csv` (step 3) |
+| `03_advise_checks.py` | `advise.py`, test set | `h05_cases.csv`, `h05_summary.csv`, `h06_flagged.csv` (step 3) |
 
 ## Build steps
 
