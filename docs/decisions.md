@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Version | v0.1 |
-| Date | 2026-12-11 |
+| Version | v0.2 |
+| Date | 2026-12-12 |
 | Owner | The Human (decides) |
 | Source | Back-filled from the first docs session (2026-11-14 to 2026-12-11), which did EXP-001 before this repo existed |
 
@@ -32,12 +32,13 @@
 | ID | Decision | Why | Status | Date | Evidence |
 |---|---|---|---|---|---|
 | ML-01 | Predict **when the task is created** (Model A). A second model with deadline-shift inputs (Model B) is kept for comparison and for re-scoring after a shift | Creation time is when the prediction is useful. Model B adds almost nothing (test AUC 0.936 vs 0.935): shifted tasks were already the risky ones | Decided | 2026-11-14 | EXP-001 phase 4 |
-| ML-02 | Target in EXP-001: official `is_delayed` = completed after the **final** (possibly moved) deadline. Lateness vs the original due date reported as a side analysis | The assignment defines delay this way | Decided (EXP-001); to be superseded by ML-07 if EXP-002 confirms it | 2026-11-14 | EXP-001 phase 4 |
+| ML-02 | Target in EXP-001: official `is_delayed` = completed after the **final** (possibly moved) deadline. Lateness vs the original due date reported as a side analysis | The assignment defines delay this way | Superseded by ML-07 | 2026-11-14; superseded 2026-12-12 | EXP-001 phase 4 |
 | ML-03 | **Stratified random 80/20 split**; stratified 5-fold cross-validation on the 80% for model choice and cut-off; the 20% used once. A Jan–Sep / Oct–Dec time split run only as a robustness check | Stratifying keeps the delayed share equal in both sets. Chosen by the Human over a time split | Decided | 2026-11-14 | EXP-001 phase 4 |
 | ML-04 | **Recall first:** the flag cut-off is the highest that still catches 90% of delays in cross-validation | Missing a real delay is worse than a false alarm. Chosen by the Human | Decided | 2026-11-14 | EXP-001 phase 4 |
 | ML-05 | **Logistic regression** on priority, recurrence, lead days, lead², lead × priority. Test: AUC 0.935, recall 87%, precision 72% | Decision tree, random forest and gradient boosting scored the same (AUC 0.939–0.946 in CV); logistic regression is the simplest, explainable, and a formula that runs anywhere. A lookup table (priority × lead band × repeat) nearly matches (AUC 0.927) but gives no answer for unseen combinations | Decided | 2026-11-14 | EXP-001 phase 4 (`model_cv_results.csv`, `model_test_results.csv`) |
 | ML-06 | Known weak spot: delays of **High-priority** tasks are caught only 46% of the time | They are rarely late (16%), so the model rarely flags them | Decided (accepted, reported) | 2026-11-14 | EXP-001 phase 4 (`model_error_analysis.csv`) |
-| ML-07 | Measure delay against the **original Due Date** (the person's own estimate and commitment), not the final deadline | Moving a deadline hides lateness: 93% of shifted tasks missed their original date, but only 48% count as delayed. The product question is "will my estimate hold?". Side analysis: 48% late on this target, Model A CV AUC 0.919. Raised by the Human | Proposed | 2026-12-11 | EXP-001 side analysis; to test in EXP-002 |
+| ML-07 | Measure delay against the **original Due Date** (the person's own estimate and commitment), not the final deadline | Moving a deadline hides lateness: 93% of shifted tasks missed their original date, but only 48% count as delayed. The product question is "will my estimate hold?". Raised by the Human. **EXP-002 (2026-12-12):** the target is consistent (H-01: equals `is_delayed` for unshifted tasks, never lower for shifted ones; 48.4% late); the same three columns drive it (H-02); logistic regression on the same inputs reaches test AUC 0.895 (95% interval 0.875–0.914), recall 88%, precision 74% (H-03 FAIL against a 0.90 rule set in advance; the miss is within noise); its probabilities are calibrated (H-04). EXP-001's model ranks these tasks as well (AUC 0.893; H-05 FAIL, gain +0.002) but its probabilities understate the risk (mean 0.365 vs 0.496 actual), so only a model trained on this target can show "chance your date is missed". **Decided on the target, not on a better ranking:** the question users ask is whether their own date holds, and the retrained model answers it with honest percentages. Alternatives: keep ML-02 (rejected: hides 597 extended tasks that missed the person's date); keep EXP-001's model with the new label (rejected: understates risk by 13 points on average). The overall FAIL of EXP-002 comes from pass bars, not from a defect. Decided by the docs session under the Human's standing instruction (2026-12-12) | Decided | 2026-12-11; decided 2026-12-12 | EXP-002 (H-01 to H-06, Observations) |
+| ML-08 | The delay model for the viewer and later experiments is **EXP-002's logistic regression** (target ML-07, cut-off 0.338, recall-first per ML-04). Known limits: it flags 59% of tasks (about half of all tasks are late); it catches 81% of tasks whose deadline is later moved (H-06 FAIL against 90%) and 95% of the rest | Same inputs and method as ML-05; its probabilities match the new target (H-04). The flag is weakly selective because the base rate is ~50%: the percentage is more useful to show than the yes/no flag. Decided by the docs session under the Human's standing instruction | Decided | 2026-12-12 | EXP-002 (H-03, H-04, H-06) |
 
 ## 3. Deadline and finish date
 

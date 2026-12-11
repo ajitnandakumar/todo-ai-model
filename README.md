@@ -17,10 +17,10 @@ Predicting whether a to-do task will finish late, and estimating a realistic fin
 | ID | Question | Status |
 |---|---|---|
 | EXP-001 | What drives delay, and can delay (vs the final deadline) be predicted when a task is created? | Done |
-| EXP-002 | Same, measured against the original due date (the person's own estimate) | Planned |
+| EXP-002 | Same, measured against the original due date (the person's own estimate) | Done: test AUC 0.895, honest percentages; adopted |
 | EXP-003 | "Will I finish by my date? If not, when?" — a realistic finish date | Planned |
 
-Main finding so far: delay risk for a chosen deadline can be predicted from priority, recurrence and days to the deadline. How long a task really needs cannot: the data has no effort information, and tasks given more time took longer.
+Main finding so far: the risk of missing your own due date can be predicted from priority, recurrence and days to the deadline (test AUC 0.895, about half of all tasks miss it). How long a task really needs cannot: the data has no effort information, and tasks given more time took longer.
 
 ## Run it (PowerShell)
 

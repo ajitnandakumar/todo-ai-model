@@ -7,7 +7,7 @@ Plan and status only. Objective, working style and session rules: root `CLAUDE.m
 _(AI agent instruction: update Active Phase and Current Focus at the end of every work session.)_
 
 **Active Phase:** Phase 1 — Experiments
-**Current Focus:** EXP-002 on branch `exp/exp-002`. The docs session has written `EXP-002_SPEC.md` v0.1, the folder `CLAUDE.md` and the empty report. Next: a coding session (Sonnet, high effort), started inside `sandbox/EXP-002-spike-original-due-date/`, submits the plan.
+**Current Focus:** EXP-002 done on `exp/exp-002` (`6d791f4`, `0b7b2f9`, `8729946`); ML-07 and ML-08 Decided. Next: the Human pushes `exp/exp-002` and merges the PR; then EXP-003 (finish date, DL-04).
 
 ---
 
@@ -30,7 +30,7 @@ _(AI agent instruction: update the checkboxes `[ ]` pending, `[~]` active, `[x]`
 ### Phase 1 — Experiments
 
 - [x] EXP-001 spike — what drives delay; predict delay vs the final deadline at creation; deadline suggestions (DA-01 to DA-05, ML-01 to ML-06, DL-01 to DL-03, DL-05, DL-06, VW-02)
-- [~] EXP-002 spike — delay measured against the original due date (ML-07). Spec v0.1, H-01 to H-06
+- [x] EXP-002 spike — delay measured against the original due date. Result FAIL on pass bars (H-01, H-02, H-04 pass; H-03 AUC 0.895 vs 0.90, H-05 no ranking gain, H-06 81% of extended tasks caught). Target adopted anyway: only the retrained model's percentages match it (ML-07, ML-08)
 - [ ] EXP-003 spike — "will I finish by my date? if not, when": target date and plan-for date (DL-04)
 
 ### Phase 2 — Viewer
@@ -42,7 +42,6 @@ _(AI agent instruction: update the checkboxes `[ ]` pending, `[~]` active, `[x]`
 ## Open Questions
 
 - Licence for the public repo (RP-01)
-- Whether EXP-002's target (ML-07) replaces ML-02 → decided from EXP-002's report
 
 ## Known Issues
 
@@ -54,6 +53,7 @@ _(AI agent instruction: update the checkboxes `[ ]` pending, `[~]` active, `[x]`
 
 _(AI agent instruction: add a 1–2 sentence entry at the end of every work session, newest first.)_
 
+- [2026-12-12] EXP-002 built by a Sonnet coding session (high effort) in 3 steps; the docs session checked and approved each step under the Human's standing instruction ("don't wait for my approval; stop only for potential harm"). Docs-session choices: accepted the plan's 10 gap handlings (approved by the Human); kept H-03 FAIL (rule set before the run) and added a report-only bootstrap interval; added the observation that EXP-001's probabilities understate risk on the new target (0.365 vs 0.496); decided ML-07 (target = original due date) and ML-08 (EXP-002 model, its limits), `decisions.md` v0.2.
 - [2026-12-12] Setup merged by the Human (PR #1). EXP-002 spec v0.1 written on `exp/exp-002`: target = completed after the original due date (48.4% of tasks); same split as EXP-001 so the two models are compared on the same test tasks; H-01 to H-06.
 - [2026-12-12] Restructure built by a Sonnet coding session from `setup/SETUP_SPEC.md` v0.2 (spec changed in place after plan review: report pointer line, regenerated pack committed, the Human's first name replaced by "the Human" in the docs, all chosen by the Human). Two files the coding session could not edit were fixed by the docs session (`.claude/launch.json`, a `.gitignore` comment). The docs session re-ran the checks: outputs unchanged, `--verify` and 240/240 parity pass, the viewer opens with its self-test passing.
 - [2026-12-11] Repo set up: git, first commit `6bd8781` pushed by the Human. On `build/setup` the docs session wrote root `CLAUDE.md`, `README.md`, `decisions.md` v0.1 (back-filled from the first session), this file, the report template, the EXP-001 spec (after the fact) and the setup spec with its empty report.
