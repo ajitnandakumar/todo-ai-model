@@ -5,10 +5,10 @@
 | Template | v0.1 |
 | Type | spike |
 | Spec | `EXP-003_SPEC.md` v0.2 |
-| Iterations | 1 (step 1 of 3 done) |
+| Iterations | 1 (step 2 of 3 done) |
 | Branch | `exp/exp-003` |
 | Dates | 2026-12-12 – in progress |
-| Status | step 1 done, awaiting check |
+| Status | step 2 done, awaiting check |
 | Commits | — |
 
 _(The coding agent writes and updates this report at the end of every step, in that step's commit. The Human and the docs session review it against the outputs before each commit.)_
@@ -23,8 +23,8 @@ _(List every hypothesis from the start; mark one not yet run as "not run", with 
 |---|---|---|---|
 | H-01 | Enough similar tasks exist to give most tasks a plan-for date | None | PASS |
 | H-02 | The plan-for date is met by about 80% of tasks | None | FAIL (overall 0.854, just above the 0.85 limit) |
-| H-03 | The likely finish is closer to what happens than the person's own due date | — | not run |
-| H-04 | Counting is as good as a machine-learning quantile model (DL-05) | — | not run |
+| H-03 | The likely finish is closer to what happens than the person's own due date | None | PASS |
+| H-04 | Counting is as good as a machine-learning quantile model (DL-05) | None | FAIL (+2.28% vs the 2% limit) |
 | H-05 | The advice never pushes a later date when the risk is low, and handles out-of-range dates | — | not run |
 | H-06 | For tasks the model flags, the plan-for date is a useful backstop | — | not run |
 
@@ -41,6 +41,8 @@ _(The few numbers a reader needs, each with the output file it comes from.)_
 | Plan-for table rows by level (0 = none / 1 / 2 / 3 / 4) | 64 / 147 / 34 / 28 / 107 of 380 | `outputs/plan_for_table.csv` |
 | Test tasks served at level 1 | 978 of 1,000 (0.978) | `outputs/h01_levels.csv` |
 | Share finished by plan-for, overall | 0.854 | `outputs/h02_coverage.csv` |
+| Mean absolute error, likely finish vs due date (days) | 1.70 vs 2.62 | `outputs/h03_error.csv` |
+| P80 pinball loss in CV: counting (rounded) / counting (raw) / quantile model | 0.6305 / 0.6288 / 0.6165 | `outputs/h04_pinball_cv.csv` |
 
 ---
 
@@ -82,6 +84,39 @@ _(Add a hypothesis's section when it is run, in ID order. If run more than once,
 - The direction is safe: the plan-for date is slightly generous, never short.
 
 **Result:** FAIL — overall 0.854 is outside 0.75–0.85 (priority groups all pass). Reported as run; the threshold is not changed.
+
+### H-03 — The likely finish is closer to what happens than the person's own due date
+
+**Deviation:** None.
+
+**Observation:**
+- Test, 1,000 tasks (none excluded): likely finish (P50) mean absolute error 1.70 days, median 1.0; due date mean 2.62 days, median 2.0 — `outputs/h03_error.csv`
+- Mean signed error (estimate − actual): likely finish −0.33 days, due date −1.36 days — `outputs/h03_error.csv`
+
+**Inference:**
+- The likely finish is about a day closer on average. Both are on the early side, the due date more so.
+- Unconfirmed: whether the gain is large enough to matter to a user; not tested.
+
+**Result:** PASS — likely finish has the lower mean absolute error (1.70 < 2.62).
+
+### H-04 — Counting is as good as a machine-learning quantile model (DL-05)
+
+**Deviation:** None.
+
+**Observation:**
+- 5-fold CV on the 4,000 training tasks, P80 pinball loss: counting rounded up 0.6305, counting raw 0.6288, quantile model 0.6165 — `outputs/h04_pinball_cv.csv`
+- Counting rounded is +2.28% above the model; raw is +2.00% — `outputs/h04_pinball_cv.csv`
+- Per fold, rounded vs model: +1.37%, +0.30%, +2.92%, +3.15%, +3.82% — `outputs/h04_pinball_cv.csv`
+- No held-out row lacked a plan-for date (0 excluded) — `outputs/h04_pinball_cv.csv`
+
+**Inference:**
+- Counting is close to the quantile model but consistently a little worse (every fold), and the shipped, rounded version misses the 2% limit by 0.28 points.
+- Part of the gap is rounding up to whole days (about 0.3 points).
+- The gap is 0.014 days of pinball loss per task (0.6305 vs 0.6165), a small practical difference.
+- The model wins in every fold, so the gap is real.
+- Unconfirmed: whether a +2.3% loss difference changes any advice a user would see; not tested.
+
+**Result:** FAIL — rounded counting is +2.28% above the model (limit +2%). Reported as run; the threshold is not changed.
 
 ---
 

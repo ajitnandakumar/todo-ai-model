@@ -85,7 +85,7 @@ def read_cutoff():
 LEVELS = {1: (1, False), 2: (2, False), 3: (3, False), 4: (1, True)}
 
 
-def plan_lookup(train, priority, recurrence, lead):
+def plan_lookup(train, priority, recurrence, lead, with_raw=False):
     """R-04/R-05 from `train` only. Returns dict level (0 = none), similar_n, p50, p80 (days, or None)."""
     base = train[train["Priority"] == priority]
     n = 0
@@ -98,5 +98,11 @@ def plan_lookup(train, priority, recurrence, lead):
             d = m["duration"].to_numpy()
             p50 = int(math.floor(np.percentile(d, 50) + 0.5))
             p80 = int(math.ceil(round(float(np.percentile(d, 80)), 9)))
-            return {"fallback_level": lvl, "similar_n": n, "p50": p50, "p80": p80}
-    return {"fallback_level": 0, "similar_n": n, "p50": None, "p80": None}
+            out = {"fallback_level": lvl, "similar_n": n, "p50": p50, "p80": p80}
+            if with_raw:
+                out["p80_raw"] = float(np.percentile(d, 80))
+            return out
+    out = {"fallback_level": 0, "similar_n": n, "p50": None, "p80": None}
+    if with_raw:
+        out["p80_raw"] = None
+    return out
