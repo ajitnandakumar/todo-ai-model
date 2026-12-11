@@ -1,0 +1,13 @@
+feature,coef_standardised,odds_ratio
+cat__Priority_Low,3.5089,33.4118
+cat__Repeated Task_None,2.6916,14.7547
+cat__Priority_Urgent,-2.4687,0.0847
+cat__Repeated Task_Daily,-1.8276,0.1608
+num__allocated_lead_days,1.4745,4.3686
+cat__Priority_High,-0.9727,0.3781
+cat__Repeated Task_Weekly,-0.8218,0.4396
+num__lead_x_priority,-0.4389,0.6448
+cat__Repeated Task_Bi-weekly,-0.2509,0.7781
+cat__Repeated Task_Monthly,0.2100,1.2337
+num__lead_sq,0.1576,1.1707
+cat__Priority_Medium,-0.0663,0.9359

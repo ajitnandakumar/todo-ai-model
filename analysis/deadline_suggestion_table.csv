@@ -1,0 +1,21 @@
+Priority,Repeated Task,likely_days_P50,safe_days_P80,n,observed_P50,observed_P80
+Urgent,Daily,1,2,51,1.0,2.0
+Urgent,Weekly,1,3,59,1.0,2.4000000000000057
+Urgent,Bi-weekly,4,7,43,4.0,6.600000000000001
+Urgent,Monthly,4,6,26,4.0,6.0
+Urgent,None,9,12,212,9.0,12.0
+High,Daily,2,4,160,2.0,4.0
+High,Weekly,2,4,170,2.0,4.0
+High,Bi-weekly,8,10,90,7.5,10.0
+High,Monthly,6,9,85,6.0,9.0
+High,None,11,16,576,11.0,16.0
+Medium,Daily,4,6,333,4.0,6.0
+Medium,Weekly,4,6,360,4.0,6.0
+Medium,Bi-weekly,8,11,171,8.0,11.0
+Medium,Monthly,9,11,182,9.0,11.0
+Medium,None,14,20,1230,14.0,20.0
+Low,Daily,7,10,189,7.0,10.0
+Low,Weekly,7,9,194,7.0,9.0
+Low,Bi-weekly,13,15,86,13.0,15.0
+Low,Monthly,14,18,78,14.0,18.0
+Low,None,19,26,705,19.0,26.0

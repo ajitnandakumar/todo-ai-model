@@ -1,0 +1,15 @@
+variable,raw_corr,partial_corr_given_core,p_value
+open_tasks_at_creation,0.003224,-0.01029,0.4673
+open_tasks_due_before_mine,0.4842,-0.01683,0.2345
+tasks_created_same_day,0.0155,0.01369,0.3335
+business_days_lead,0.5855,0.009391,0.5072
+due_on_weekend,0.01532,0.03471,0.0142
+due_crosses_year_end,0.04486,0.005952,0.6742
+created_month,-0.02845,-0.01818,0.1991
+name_hist_delay_rate,-0.004803,-0.01539,0.2771
+vc_hist_delay_rate,-0.00646,-0.006003,0.6716
+cat_hist_delay_rate,-0.004731,-0.01136,0.4224
+comp_hist_delay_rate,-0.003404,-0.007973,0.5733
+verb_hist_delay_rate,-0.006753,-0.009531,0.5008
+is_shifted,0.1441,-0.1028,3.397e-13
+shift_days,0.2506,-0.09808,3.8e-12

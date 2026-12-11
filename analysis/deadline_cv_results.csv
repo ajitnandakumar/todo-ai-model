@@ -1,0 +1,7 @@
+mode,model,mae_likely_days,pinball_p50,pinball_p80,coverage_safe,mean_suggested_lead,mean_days_late_if_missed,coverage_original_due
+Mode 1 (no due date),Baseline: overall quantile,5.7090,2.8545,2.3691,0.8167,17.0000,6.0655,0.5190
+Mode 1 (no due date),Baseline: group quantile (priority x repeat),3.7338,1.8671,1.3600,0.8280,14.5973,3.3895,0.5190
+Mode 1 (no due date),M1_priority_repeat,3.7435,1.8694,1.3773,0.8615,15.0875,3.6264,0.5190
+Mode 1 (no due date),M1_plus_task_type,3.7750,1.8913,1.3739,0.8480,14.9543,3.4572,0.5190
+Mode 2 (due date given),Baseline: group quantile (priority x repeat x lead),1.6720,0.8349,0.6290,0.8505,12.5120,1.7993,0.5190
+Mode 2 (due date given),M2_priority_repeat_lead,1.6560,0.8308,0.6301,0.8988,13.0753,1.5556,0.5190

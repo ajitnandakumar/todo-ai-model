@@ -1,0 +1,6 @@
+feature,auc_drop_mean,auc_drop_std
+Repeated Task,0.1314,0.0090
+Priority,0.1129,0.0081
+allocated_lead_days,0.0821,0.0080
+lead_x_priority,0.0054,0.0017
+lead_sq,0.0004,0.0009

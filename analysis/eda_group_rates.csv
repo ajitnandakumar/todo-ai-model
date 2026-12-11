@@ -1,0 +1,81 @@
+variable,level,n,delayed,delay_rate,ci95_low,ci95_high
+Priority,Low,1252,926,0.7396,0.7146,0.7632
+Priority,Medium,2276,753,0.3308,0.3118,0.3504
+Priority,High,1081,141,0.1304,0.1117,0.1518
+Priority,Urgent,391,3,0.0077,0.0026,0.0223
+Repeated Task,None,2723,1573,0.5777,0.559,0.5961
+Repeated Task,Monthly,371,79,0.2129,0.1743,0.2574
+Repeated Task,Bi-weekly,390,75,0.1923,0.1563,0.2343
+Repeated Task,Weekly,783,67,0.0856,0.0679,0.1072
+Repeated Task,Daily,733,29,0.0396,0.0277,0.0562
+lead_band,3-5,908,29,0.0319,0.0223,0.0455
+lead_band,6-9,2006,438,0.2183,0.2008,0.237
+lead_band,10-14,1331,682,0.5124,0.4855,0.5392
+lead_band,15+,755,674,0.8927,0.8686,0.9128
+Category,Data Engineering & AI,652,207,0.3175,0.2829,0.3542
+Category,DevOps & Infrastructure,647,241,0.3725,0.3361,0.4104
+Category,Finance & Compliance,640,234,0.3656,0.3292,0.4036
+Category,Marketing & Content,606,223,0.368,0.3305,0.4071
+Category,Operations,618,227,0.3673,0.3302,0.406
+Category,Product Design,605,229,0.3785,0.3407,0.4178
+Category,Quality Assurance,613,223,0.3638,0.3267,0.4026
+Category,Software Engineering,619,239,0.3861,0.3486,0.4251
+verb,Analyze,478,148,0.3096,0.2698,0.3525
+verb,Audit,466,169,0.3627,0.3203,0.4073
+verb,Automate,532,190,0.3571,0.3176,0.3988
+verb,Deploy,507,194,0.3826,0.3414,0.4257
+verb,Design,490,180,0.3673,0.3258,0.4109
+verb,Implement,486,187,0.3848,0.3426,0.4288
+verb,Migrate,495,173,0.3495,0.3088,0.3925
+verb,Optimize,514,181,0.3521,0.3121,0.3944
+verb,Refactor,505,190,0.3762,0.3351,0.4193
+verb,Review,527,211,0.4004,0.3594,0.4428
+component,API Gateway,537,197,0.3669,0.3272,0.4084
+component,Auth Service,475,157,0.3305,0.2897,0.374
+component,Billing Pipeline,539,182,0.3377,0.299,0.3786
+component,Cloud Storage Cluster,500,180,0.36,0.3191,0.403
+component,Dashboard UI,470,166,0.3532,0.3113,0.3974
+component,Database Indexing,486,182,0.3745,0.3326,0.4183
+component,Performance Profiling,501,201,0.4012,0.3592,0.4447
+component,Quarterly Audit Report,506,201,0.3972,0.3555,0.4405
+component,Security Patch,481,174,0.3617,0.3201,0.4056
+component,User Onboarding Flow,505,183,0.3624,0.3216,0.4052
+created_month,1,394,149,0.3782,0.3317,0.427
+created_month,2,386,149,0.386,0.3388,0.4355
+created_month,3,390,159,0.4077,0.3601,0.4571
+created_month,4,427,137,0.3208,0.2783,0.3665
+created_month,5,437,174,0.3982,0.3534,0.4448
+created_month,6,385,152,0.3948,0.3472,0.4444
+created_month,7,432,162,0.375,0.3306,0.4216
+created_month,8,431,149,0.3457,0.3023,0.3918
+created_month,9,424,137,0.3231,0.2804,0.369
+created_month,10,457,168,0.3676,0.3247,0.4128
+created_month,11,388,121,0.3119,0.2678,0.3596
+created_month,12,449,166,0.3697,0.3263,0.4153
+created_weekday,0,967,347,0.3588,0.3292,0.3896
+created_weekday,1,926,346,0.3737,0.3431,0.4053
+created_weekday,2,966,367,0.3799,0.3498,0.4109
+created_weekday,3,948,342,0.3608,0.3308,0.3918
+created_weekday,4,888,317,0.357,0.3261,0.389
+created_weekday,5,143,48,0.3357,0.2635,0.4165
+created_weekday,6,162,56,0.3457,0.2768,0.4217
+due_weekday,0,711,267,0.3755,0.3407,0.4117
+due_weekday,1,771,273,0.3541,0.3211,0.3885
+due_weekday,2,748,265,0.3543,0.3208,0.3892
+due_weekday,3,709,245,0.3456,0.3115,0.3813
+due_weekday,4,680,253,0.3721,0.3365,0.409
+due_weekday,5,683,262,0.3836,0.3479,0.4206
+due_weekday,6,698,258,0.3696,0.3346,0.4061
+due_on_weekend,0,3619,1303,0.36,0.3446,0.3758
+due_on_weekend,1,1381,520,0.3765,0.3514,0.4024
+is_shifted,0,3663,1182,0.3227,0.3077,0.338
+is_shifted,1,1337,641,0.4794,0.4527,0.5062
+shift_count,0,3663,1182,0.3227,0.3077,0.338
+shift_count,1,1157,563,0.4866,0.4579,0.5154
+shift_count,2,180,78,0.4333,0.3631,0.5064
+Shift Reason,Client Feedback Delay,284,139,0.4894,0.4318,0.5473
+Shift Reason,Dependency Block,254,112,0.4409,0.3812,0.5024
+Shift Reason,None,3663,1182,0.3227,0.3077,0.338
+Shift Reason,Resource Reallocation,238,109,0.458,0.3959,0.5214
+Shift Reason,Scope Expansion,296,144,0.4865,0.4301,0.5432
+Shift Reason,Technical Roadblock,265,137,0.517,0.457,0.5765

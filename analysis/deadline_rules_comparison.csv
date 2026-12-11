@@ -1,0 +1,21 @@
+Priority,Repeated Task,rule_a_days_P80,risk_if_rule_a_deadline_set,rule_b_days_risk_le_20pct,lowest_risk_in_range,conflict
+Urgent,Daily,2,0.0,21.0,0.0,False
+Urgent,Weekly,3,0.0,21.0,0.0,False
+Urgent,Bi-weekly,7,0.001,21.0,0.001,False
+Urgent,Monthly,6,0.001,21.0,0.001,False
+Urgent,None,12,0.051,18.0,0.009,False
+High,Daily,4,0.001,21.0,0.001,False
+High,Weekly,4,0.002,21.0,0.001,False
+High,Bi-weekly,10,0.013,21.0,0.003,False
+High,Monthly,9,0.016,19.0,0.004,False
+High,None,16,0.537,9.0,0.046,True
+Medium,Daily,6,0.003,20.0,0.001,False
+Medium,Weekly,6,0.009,17.0,0.004,False
+Medium,Bi-weekly,11,0.064,15.0,0.007,False
+Medium,Monthly,11,0.098,13.0,0.011,False
+Medium,None,20,0.954,5.0,0.121,True
+Low,Daily,10,0.369,7.0,0.058,True
+Low,Weekly,9,0.534,4.0,0.143,True
+Low,Bi-weekly,15,0.94,,0.229,True
+Low,Monthly,18,0.986,,0.32,True
+Low,None,26,1.0,,0.849,True

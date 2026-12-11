@@ -1,0 +1,1001 @@
+Task ID,Task Name,Priority,Repeated Task,allocated_lead_days,actual_duration_days,is_delayed,m1_likely_P50,m1_safe_P80,m2_safe_P80,m2_recommended_lead
+TSK-03816,Refactor Cloud Storage Cluster #11,Medium,Daily,8,7,0,4.0,6.0,8.0,8.0
+TSK-01533,Refactor Cloud Storage Cluster #24,High,None,10,11,1,11.0,16.0,14.0,14.0
+TSK-04134,Review API Gateway #31,Medium,None,13,13,0,14.0,20.0,20.0,20.0
+TSK-03671,Implement Cloud Storage Cluster #72,Medium,Weekly,4,2,0,4.0,6.0,3.0,4.0
+TSK-03760,Review Cloud Storage Cluster #25,Medium,None,10,9,0,14.0,20.0,14.0,14.0
+TSK-02965,Review Auth Service #25,Medium,None,9,9,0,14.0,20.0,11.0,11.0
+TSK-02217,Review Billing Pipeline #89,Medium,Weekly,8,7,0,4.0,6.0,8.0,8.0
+TSK-01894,Implement User Onboarding Flow #51,High,None,6,4,0,11.0,16.0,7.0,7.0
+TSK-02399,Implement Security Patch #90,High,Bi-weekly,6,4,0,7.0,9.0,5.0,6.0
+TSK-04122,Refactor Database Indexing #28,Low,Daily,4,5,0,7.0,10.0,4.0,4.0
+TSK-00552,Analyze Security Patch #46,High,None,8,7,0,11.0,16.0,10.0,10.0
+TSK-02140,Optimize User Onboarding Flow #34,Low,None,16,18,1,19.0,26.0,28.0,28.0
+TSK-02757,Optimize Cloud Storage Cluster #28,Low,None,8,12,1,19.0,26.0,12.0,12.0
+TSK-01118,Migrate Auth Service #24,Medium,None,13,19,1,14.0,20.0,20.0,20.0
+TSK-02760,Review Database Indexing #76,Medium,Monthly,8,7,0,9.0,11.0,9.0,9.0
+TSK-01952,Implement Auth Service #92,Medium,None,12,12,0,14.0,20.0,17.0,17.0
+TSK-04574,Review Billing Pipeline #38,Medium,None,7,8,1,14.0,20.0,9.0,9.0
+TSK-02142,Implement Database Indexing #36,Medium,None,14,15,1,14.0,20.0,22.0,22.0
+TSK-00179,Analyze Security Patch #45,Medium,Daily,7,5,0,4.0,6.0,6.0,7.0
+TSK-03272,Migrate Security Patch #25,Low,Daily,4,2,0,7.0,10.0,4.0,4.0
+TSK-00606,Review Database Indexing #45,Low,None,9,11,1,19.0,26.0,15.0,15.0
+TSK-03039,Design Billing Pipeline #42,Medium,Daily,5,3,0,4.0,6.0,4.0,5.0
+TSK-03028,Review API Gateway #65,Low,None,14,24,1,19.0,26.0,24.0,24.0
+TSK-04516,Automate Database Indexing #84,Low,None,12,15,1,19.0,26.0,19.0,19.0
+TSK-03629,Audit Cloud Storage Cluster #33,Medium,Daily,7,5,0,4.0,6.0,6.0,7.0
+TSK-00754,Deploy Database Indexing #47,Low,Bi-weekly,14,14,0,13.0,15.0,21.0,21.0
+TSK-02528,Implement User Onboarding Flow #29,Low,Daily,4,4,0,7.0,10.0,4.0,4.0
+TSK-04051,Review Billing Pipeline #81,Medium,None,13,17,0,14.0,20.0,20.0,20.0
+TSK-04418,Refactor Billing Pipeline #79,Low,None,7,9,1,19.0,26.0,11.0,11.0
+TSK-01263,Audit Cloud Storage Cluster #26,Medium,Bi-weekly,11,12,1,8.0,11.0,15.0,15.0
+TSK-03591,Migrate Security Patch #79,Low,Bi-weekly,8,10,1,13.0,15.0,13.0,13.0
+TSK-04708,Deploy API Gateway #89,Low,None,11,19,1,19.0,26.0,19.0,19.0
+TSK-02185,Automate Auth Service #38,Medium,None,13,20,0,14.0,20.0,20.0,20.0
+TSK-02261,Refactor User Onboarding Flow #59,Urgent,None,10,9,0,8.0,12.0,13.0,13.0
+TSK-04897,Analyze Database Indexing #73,Urgent,None,10,10,0,8.0,12.0,13.0,13.0
+TSK-00281,Review API Gateway #35,High,None,13,19,1,11.0,16.0,19.0,19.0
+TSK-01903,Migrate Dashboard UI #46,Urgent,None,14,21,0,8.0,12.0,18.0,18.0
+TSK-00879,Refactor API Gateway #40,High,None,8,9,1,11.0,16.0,10.0,10.0
+TSK-01359,Analyze Database Indexing #79,Medium,None,7,12,1,14.0,20.0,9.0,9.0
+TSK-02229,Refactor Performance Profiling #49,High,Weekly,7,4,0,2.0,4.0,7.0,7.0
+TSK-02604,Migrate Database Indexing #81,Low,Weekly,7,9,0,7.0,9.0,8.0,8.0
+TSK-01601,Review Security Patch #38,Medium,Daily,6,2,0,4.0,6.0,5.0,6.0
+TSK-02423,Optimize Auth Service #22,Medium,None,7,6,0,14.0,20.0,9.0,9.0
+TSK-04556,Automate Quarterly Audit Report #32,Medium,None,8,9,1,14.0,20.0,9.0,9.0
+TSK-01752,Analyze Auth Service #18,High,Bi-weekly,8,11,0,7.0,9.0,7.0,8.0
+TSK-04582,Design Quarterly Audit Report #45,Medium,Daily,3,1,0,4.0,6.0,2.0,3.0
+TSK-02239,Automate Cloud Storage Cluster #37,Medium,Monthly,7,9,0,9.0,11.0,8.0,8.0
+TSK-03266,Migrate Auth Service #95,Medium,Monthly,10,14,0,9.0,11.0,11.0,11.0
+TSK-01127,Review Billing Pipeline #36,Medium,Monthly,9,9,0,9.0,11.0,10.0,10.0
+TSK-04826,Automate Billing Pipeline #42,Low,Daily,10,10,0,7.0,10.0,11.0,11.0
+TSK-02099,Audit Billing Pipeline #75,Medium,Daily,5,2,0,4.0,6.0,4.0,5.0
+TSK-04525,Refactor Dashboard UI #23,Medium,None,8,12,0,14.0,20.0,9.0,9.0
+TSK-00056,Design Quarterly Audit Report #55,Low,Bi-weekly,8,9,1,13.0,15.0,13.0,13.0
+TSK-04704,Refactor API Gateway #54,High,None,9,10,1,11.0,16.0,12.0,12.0
+TSK-01085,Automate API Gateway #27,Medium,Daily,6,4,0,4.0,6.0,5.0,6.0
+TSK-01121,Review Database Indexing #79,Low,Daily,6,5,0,7.0,10.0,7.0,7.0
+TSK-01333,Analyze Quarterly Audit Report #19,Low,Weekly,8,7,0,7.0,9.0,12.0,12.0
+TSK-00627,Audit Security Patch #50,Urgent,Daily,4,1,0,1.0,2.0,1.0,4.0
+TSK-00449,Analyze Performance Profiling #87,Low,None,18,22,1,19.0,26.0,29.0,29.0
+TSK-04453,Deploy Security Patch #79,Low,Weekly,9,13,0,7.0,9.0,11.0,11.0
+TSK-03431,Automate Performance Profiling #96,Low,None,11,18,1,19.0,26.0,19.0,19.0
+TSK-00512,Optimize Cloud Storage Cluster #25,High,None,15,21,1,11.0,16.0,22.0,22.0
+TSK-01700,Analyze Security Patch #63,Medium,Daily,4,1,0,4.0,6.0,3.0,4.0
+TSK-00922,Refactor Database Indexing #20,High,Daily,5,1,0,2.0,4.0,3.0,5.0
+TSK-03730,Audit Database Indexing #62,High,Bi-weekly,10,10,0,7.0,9.0,10.0,10.0
+TSK-01450,Refactor Cloud Storage Cluster #79,Medium,Daily,5,2,0,4.0,6.0,4.0,5.0
+TSK-00568,Analyze Security Patch #98,Medium,None,18,20,1,14.0,20.0,28.0,28.0
+TSK-02023,Automate Database Indexing #29,High,None,11,11,0,11.0,16.0,16.0,16.0
+TSK-04334,Review Auth Service #42,High,None,6,5,0,11.0,16.0,7.0,7.0
+TSK-02138,Optimize Database Indexing #81,Medium,Bi-weekly,6,7,0,8.0,11.0,6.0,6.0
+TSK-01095,Audit Database Indexing #30,High,None,9,9,0,11.0,16.0,12.0,12.0
+TSK-02180,Review User Onboarding Flow #20,Medium,Weekly,7,6,0,4.0,6.0,6.0,7.0
+TSK-03968,Deploy Security Patch #62,Medium,Daily,6,5,0,4.0,6.0,5.0,6.0
+TSK-04469,Automate Dashboard UI #27,High,Bi-weekly,10,9,0,7.0,9.0,10.0,10.0
+TSK-02597,Audit Database Indexing #36,Medium,None,15,26,1,14.0,20.0,23.0,23.0
+TSK-03397,Automate API Gateway #97,Medium,Weekly,4,2,0,4.0,6.0,3.0,4.0
+TSK-04617,Migrate User Onboarding Flow #68,Medium,Weekly,8,6,0,4.0,6.0,8.0,8.0
+TSK-00356,Migrate User Onboarding Flow #95,Medium,None,7,12,1,14.0,20.0,9.0,9.0
+TSK-01805,Implement Database Indexing #84,Low,None,18,29,1,19.0,26.0,29.0,29.0
+TSK-00142,Audit Billing Pipeline #63,Low,None,17,30,1,19.0,26.0,28.0,28.0
+TSK-00928,Analyze Cloud Storage Cluster #17,Low,Weekly,6,8,1,7.0,9.0,7.0,7.0
+TSK-02106,Automate Security Patch #40,Low,Daily,5,4,0,7.0,10.0,6.0,6.0
+TSK-02768,Automate Quarterly Audit Report #62,Medium,Bi-weekly,7,6,0,8.0,11.0,8.0,8.0
+TSK-03959,Refactor Auth Service #83,Medium,Weekly,5,2,0,4.0,6.0,4.0,5.0
+TSK-00201,Refactor API Gateway #82,Low,None,15,24,1,19.0,26.0,24.0,24.0
+TSK-01553,Refactor Billing Pipeline #49,High,None,15,23,1,11.0,16.0,22.0,22.0
+TSK-01545,Automate Auth Service #23,High,None,15,15,0,11.0,16.0,22.0,22.0
+TSK-04484,Design User Onboarding Flow #47,High,Daily,3,1,0,2.0,4.0,2.0,3.0
+TSK-04409,Deploy Performance Profiling #31,Urgent,Monthly,5,1,0,4.0,6.0,3.0,5.0
+TSK-01785,Analyze Auth Service #61,High,None,12,11,0,11.0,16.0,17.0,17.0
+TSK-01718,Refactor Quarterly Audit Report #57,Medium,Daily,4,2,0,4.0,6.0,3.0,4.0
+TSK-04912,Analyze User Onboarding Flow #58,Medium,Monthly,10,9,0,9.0,11.0,11.0,11.0
+TSK-00727,Optimize Billing Pipeline #54,Medium,Weekly,8,9,0,4.0,6.0,8.0,8.0
+TSK-02808,Audit Quarterly Audit Report #58,Urgent,None,9,9,0,8.0,12.0,10.0,10.0
+TSK-00307,Audit Security Patch #28,Medium,Bi-weekly,6,5,0,8.0,11.0,6.0,6.0
+TSK-04580,Refactor Cloud Storage Cluster #51,Low,None,21,25,1,19.0,26.0,35.0,35.0
+TSK-00083,Deploy Database Indexing #30,High,None,7,7,0,11.0,16.0,8.0,8.0
+TSK-01501,Design Auth Service #23,Low,None,16,26,1,19.0,26.0,28.0,28.0
+TSK-04357,Optimize Cloud Storage Cluster #82,High,Daily,7,4,0,2.0,4.0,5.0,7.0
+TSK-03639,Refactor Quarterly Audit Report #35,Medium,None,7,7,0,14.0,20.0,9.0,9.0
+TSK-03962,Audit Dashboard UI #98,Medium,None,15,17,1,14.0,20.0,23.0,23.0
+TSK-03398,Review Cloud Storage Cluster #93,Low,None,17,26,1,19.0,26.0,28.0,28.0
+TSK-04243,Review Auth Service #68,Medium,Bi-weekly,10,10,0,8.0,11.0,14.0,14.0
+TSK-01632,Analyze Performance Profiling #58,High,None,12,12,0,11.0,16.0,17.0,17.0
+TSK-01003,Deploy Auth Service #10,Medium,None,18,26,1,14.0,20.0,28.0,28.0
+TSK-03529,Audit Database Indexing #30,High,None,8,7,0,11.0,16.0,10.0,10.0
+TSK-03630,Deploy Billing Pipeline #47,Low,Monthly,15,16,1,14.0,18.0,17.0,17.0
+TSK-04974,Migrate Auth Service #18,Medium,None,11,13,1,14.0,20.0,16.0,16.0
+TSK-02486,Automate User Onboarding Flow #38,Medium,None,13,14,1,14.0,20.0,20.0,20.0
+TSK-02421,Automate Performance Profiling #96,Low,None,14,21,1,19.0,26.0,24.0,24.0
+TSK-01023,Migrate Database Indexing #70,Low,None,18,19,1,19.0,26.0,29.0,29.0
+TSK-00096,Review API Gateway #15,Low,None,11,14,1,19.0,26.0,19.0,19.0
+TSK-02899,Analyze Dashboard UI #31,High,None,13,20,0,11.0,16.0,19.0,19.0
+TSK-02817,Deploy API Gateway #38,Low,None,9,12,1,19.0,26.0,15.0,15.0
+TSK-02555,Deploy API Gateway #61,Medium,None,16,24,1,14.0,20.0,24.0,24.0
+TSK-02539,Automate Performance Profiling #75,Medium,None,11,11,0,14.0,20.0,16.0,16.0
+TSK-03493,Audit Database Indexing #87,Medium,None,8,7,0,14.0,20.0,9.0,9.0
+TSK-00508,Deploy Quarterly Audit Report #56,High,Weekly,4,2,0,2.0,4.0,2.0,4.0
+TSK-01516,Implement Billing Pipeline #13,High,Weekly,7,5,0,2.0,4.0,7.0,7.0
+TSK-01656,Automate Database Indexing #23,Medium,Weekly,7,5,0,4.0,6.0,6.0,7.0
+TSK-01926,Automate Auth Service #17,Low,None,16,18,1,19.0,26.0,28.0,28.0
+TSK-03888,Deploy Security Patch #89,High,Bi-weekly,5,3,0,7.0,9.0,4.0,5.0
+TSK-01919,Analyze Cloud Storage Cluster #40,Medium,Bi-weekly,8,8,0,8.0,11.0,8.0,8.0
+TSK-04389,Audit Billing Pipeline #29,High,Daily,5,3,0,2.0,4.0,3.0,5.0
+TSK-00702,Migrate Auth Service #56,Medium,Daily,8,6,0,4.0,6.0,8.0,8.0
+TSK-02542,Audit User Onboarding Flow #97,Medium,None,7,8,1,14.0,20.0,9.0,9.0
+TSK-03642,Implement Billing Pipeline #34,Urgent,None,14,14,0,8.0,12.0,18.0,18.0
+TSK-00657,Optimize API Gateway #60,Medium,Daily,4,2,0,4.0,6.0,3.0,4.0
+TSK-03293,Automate API Gateway #69,Medium,Monthly,12,11,0,9.0,11.0,16.0,16.0
+TSK-03752,Audit Security Patch #94,Medium,Daily,3,1,0,4.0,6.0,2.0,3.0
+TSK-00467,Deploy Security Patch #18,Low,None,15,22,1,19.0,26.0,24.0,24.0
+TSK-03214,Refactor User Onboarding Flow #63,Low,None,10,13,1,19.0,26.0,16.0,16.0
+TSK-01156,Optimize API Gateway #82,Medium,Bi-weekly,12,18,0,8.0,11.0,15.0,15.0
+TSK-04892,Design Dashboard UI #37,Low,Daily,9,9,0,7.0,10.0,12.0,12.0
+TSK-00393,Analyze User Onboarding Flow #58,Medium,Monthly,10,10,0,9.0,11.0,11.0,11.0
+TSK-03485,Refactor Performance Profiling #45,High,None,9,8,0,11.0,16.0,12.0,12.0
+TSK-03424,Automate Performance Profiling #41,Medium,None,13,15,1,14.0,20.0,20.0,20.0
+TSK-01759,Refactor Performance Profiling #29,Low,None,14,25,1,19.0,26.0,24.0,24.0
+TSK-03010,Implement Dashboard UI #47,Medium,Bi-weekly,12,12,0,8.0,11.0,15.0,15.0
+TSK-04072,Migrate Security Patch #28,Low,None,21,29,1,19.0,26.0,35.0,35.0
+TSK-02037,Refactor Performance Profiling #68,High,Monthly,8,8,0,6.0,9.0,8.0,8.0
+TSK-03135,Audit Database Indexing #83,Medium,None,11,11,0,14.0,20.0,16.0,16.0
+TSK-02826,Review Dashboard UI #82,High,None,10,9,0,11.0,16.0,14.0,14.0
+TSK-01561,Design Performance Profiling #49,High,Monthly,8,6,0,6.0,9.0,8.0,8.0
+TSK-00927,Automate Performance Profiling #43,Urgent,Monthly,7,4,0,4.0,6.0,4.0,7.0
+TSK-02589,Audit Security Patch #16,Low,None,18,20,1,19.0,26.0,29.0,29.0
+TSK-04893,Review Auth Service #53,Medium,None,8,10,0,14.0,20.0,9.0,9.0
+TSK-01841,Refactor Security Patch #13,Low,None,14,17,1,19.0,26.0,24.0,24.0
+TSK-00008,Deploy Database Indexing #29,Low,None,19,33,1,19.0,26.0,30.0,30.0
+TSK-04640,Deploy Quarterly Audit Report #31,Medium,None,12,12,0,14.0,20.0,17.0,17.0
+TSK-04468,Audit Cloud Storage Cluster #21,Low,Daily,7,7,0,7.0,10.0,8.0,8.0
+TSK-02970,Refactor User Onboarding Flow #99,Medium,None,9,14,1,14.0,20.0,11.0,11.0
+TSK-04591,Automate Cloud Storage Cluster #66,High,Bi-weekly,9,8,0,7.0,9.0,8.0,9.0
+TSK-01503,Optimize Cloud Storage Cluster #83,Medium,None,17,23,0,14.0,20.0,27.0,27.0
+TSK-03360,Analyze Quarterly Audit Report #61,Low,None,18,29,1,19.0,26.0,29.0,29.0
+TSK-01973,Optimize Performance Profiling #41,Medium,None,14,23,1,14.0,20.0,22.0,22.0
+TSK-02853,Automate Billing Pipeline #57,Medium,None,8,7,0,14.0,20.0,9.0,9.0
+TSK-04235,Deploy API Gateway #15,Low,Weekly,9,9,0,7.0,9.0,11.0,11.0
+TSK-02624,Review Cloud Storage Cluster #47,High,None,5,5,0,11.0,16.0,5.0,5.0
+TSK-03136,Automate User Onboarding Flow #26,Medium,None,6,6,0,14.0,20.0,8.0,8.0
+TSK-04861,Analyze Cloud Storage Cluster #61,High,None,14,14,0,11.0,16.0,21.0,21.0
+TSK-02703,Optimize Auth Service #49,High,Monthly,7,6,0,6.0,9.0,6.0,7.0
+TSK-03459,Audit Billing Pipeline #79,Urgent,None,11,10,0,8.0,12.0,11.0,11.0
+TSK-00957,Automate User Onboarding Flow #57,Medium,Weekly,6,7,0,4.0,6.0,5.0,6.0
+TSK-00470,Audit API Gateway #40,Medium,Daily,7,4,0,4.0,6.0,6.0,7.0
+TSK-02376,Optimize User Onboarding Flow #36,Low,None,16,27,1,19.0,26.0,28.0,28.0
+TSK-00680,Refactor API Gateway #44,Medium,None,11,13,1,14.0,20.0,16.0,16.0
+TSK-00109,Analyze API Gateway #84,Urgent,Weekly,5,2,0,1.0,3.0,2.0,5.0
+TSK-01711,Design Dashboard UI #66,Low,Daily,8,7,0,7.0,10.0,11.0,11.0
+TSK-02599,Implement Cloud Storage Cluster #93,Medium,None,7,7,0,14.0,20.0,9.0,9.0
+TSK-02500,Implement Dashboard UI #48,High,Weekly,4,2,0,2.0,4.0,2.0,4.0
+TSK-04406,Audit API Gateway #38,Medium,Monthly,7,5,0,9.0,11.0,8.0,8.0
+TSK-01120,Implement Security Patch #58,Medium,None,14,15,1,14.0,20.0,22.0,22.0
+TSK-04003,Design Dashboard UI #90,Medium,None,11,13,1,14.0,20.0,16.0,16.0
+TSK-03045,Analyze Billing Pipeline #36,Medium,None,18,26,1,14.0,20.0,28.0,28.0
+TSK-04121,Design User Onboarding Flow #42,Medium,Weekly,6,4,0,4.0,6.0,5.0,6.0
+TSK-02088,Migrate Billing Pipeline #20,Medium,Weekly,5,4,0,4.0,6.0,4.0,5.0
+TSK-01048,Refactor Cloud Storage Cluster #58,Medium,Daily,8,5,0,4.0,6.0,8.0,8.0
+TSK-03167,Automate Dashboard UI #53,Medium,None,9,10,1,14.0,20.0,11.0,11.0
+TSK-00165,Analyze Cloud Storage Cluster #96,Low,None,9,11,1,19.0,26.0,15.0,15.0
+TSK-02085,Audit API Gateway #64,Medium,Daily,5,7,0,4.0,6.0,4.0,5.0
+TSK-00285,Refactor Dashboard UI #96,Medium,None,14,16,1,14.0,20.0,22.0,22.0
+TSK-00402,Automate Auth Service #62,Urgent,Weekly,5,2,0,1.0,3.0,2.0,5.0
+TSK-02586,Automate Auth Service #75,Low,Weekly,9,9,0,7.0,9.0,11.0,11.0
+TSK-03494,Implement Billing Pipeline #17,Medium,None,18,27,0,14.0,20.0,28.0,28.0
+TSK-04303,Implement Database Indexing #63,High,Daily,5,2,0,2.0,4.0,3.0,5.0
+TSK-03318,Automate Dashboard UI #22,Low,Weekly,6,6,0,7.0,9.0,7.0,7.0
+TSK-00316,Migrate Database Indexing #68,Medium,None,17,27,1,14.0,20.0,27.0,27.0
+TSK-04099,Automate Dashboard UI #39,High,Daily,6,3,0,2.0,4.0,5.0,6.0
+TSK-03521,Implement Dashboard UI #51,High,Daily,6,3,0,2.0,4.0,5.0,6.0
+TSK-02307,Refactor Billing Pipeline #26,Low,None,12,14,1,19.0,26.0,19.0,19.0
+TSK-03127,Design Security Patch #46,Urgent,Bi-weekly,8,5,0,4.0,6.0,6.0,8.0
+TSK-03376,Deploy Security Patch #54,Medium,None,12,14,1,14.0,20.0,17.0,17.0
+TSK-03381,Audit User Onboarding Flow #57,High,None,12,16,0,11.0,16.0,17.0,17.0
+TSK-04569,Deploy Security Patch #31,Low,None,13,18,1,19.0,26.0,21.0,21.0
+TSK-04986,Design Performance Profiling #87,Low,Daily,6,6,0,7.0,10.0,7.0,7.0
+TSK-03886,Analyze API Gateway #56,High,None,15,24,1,11.0,16.0,22.0,22.0
+TSK-04546,Optimize Database Indexing #75,Urgent,Weekly,5,2,0,1.0,3.0,2.0,5.0
+TSK-03857,Review API Gateway #61,Medium,None,14,14,0,14.0,20.0,22.0,22.0
+TSK-04749,Implement Cloud Storage Cluster #35,Medium,Monthly,11,11,0,9.0,11.0,12.0,12.0
+TSK-02724,Deploy Billing Pipeline #19,Low,Daily,9,8,0,7.0,10.0,12.0,12.0
+TSK-00876,Optimize Dashboard UI #30,Medium,Monthly,12,12,0,9.0,11.0,16.0,16.0
+TSK-03666,Automate Cloud Storage Cluster #65,Medium,Daily,8,6,0,4.0,6.0,8.0,8.0
+TSK-02652,Review API Gateway #55,Medium,None,16,25,1,14.0,20.0,24.0,24.0
+TSK-02200,Deploy User Onboarding Flow #15,Medium,Weekly,3,2,0,4.0,6.0,2.0,3.0
+TSK-02385,Review Billing Pipeline #48,High,None,8,7,0,11.0,16.0,10.0,10.0
+TSK-00054,Optimize Cloud Storage Cluster #70,Low,None,15,23,1,19.0,26.0,24.0,24.0
+TSK-04321,Review Cloud Storage Cluster #34,Low,None,16,27,1,19.0,26.0,28.0,28.0
+TSK-03964,Migrate Performance Profiling #39,Medium,Weekly,5,6,0,4.0,6.0,4.0,5.0
+TSK-04266,Audit Billing Pipeline #44,Low,Daily,7,9,0,7.0,10.0,8.0,8.0
+TSK-04272,Implement Cloud Storage Cluster #21,Low,Weekly,9,9,0,7.0,9.0,11.0,11.0
+TSK-04071,Review Performance Profiling #44,Medium,Weekly,7,10,0,4.0,6.0,6.0,7.0
+TSK-02351,Implement Quarterly Audit Report #37,Medium,Monthly,9,10,1,9.0,11.0,10.0,10.0
+TSK-01786,Automate Security Patch #21,Urgent,Monthly,7,5,0,4.0,6.0,4.0,7.0
+TSK-01606,Design Cloud Storage Cluster #71,High,None,8,11,0,11.0,16.0,10.0,10.0
+TSK-02650,Migrate Quarterly Audit Report #28,Medium,None,15,24,1,14.0,20.0,23.0,23.0
+TSK-00217,Review Database Indexing #74,Low,None,12,20,1,19.0,26.0,19.0,19.0
+TSK-03157,Audit Billing Pipeline #46,Medium,Bi-weekly,7,6,0,8.0,11.0,8.0,8.0
+TSK-04993,Automate Cloud Storage Cluster #99,High,None,13,13,0,11.0,16.0,19.0,19.0
+TSK-04936,Review Quarterly Audit Report #26,High,None,6,6,0,11.0,16.0,7.0,7.0
+TSK-02513,Deploy Cloud Storage Cluster #94,High,None,14,15,1,11.0,16.0,21.0,21.0
+TSK-04572,Audit API Gateway #96,High,None,10,9,0,11.0,16.0,14.0,14.0
+TSK-04643,Refactor Cloud Storage Cluster #31,Low,Bi-weekly,13,15,1,13.0,15.0,15.0,15.0
+TSK-00309,Refactor Billing Pipeline #94,Medium,None,13,18,0,14.0,20.0,20.0,20.0
+TSK-00375,Deploy User Onboarding Flow #19,High,Monthly,7,5,0,6.0,9.0,6.0,7.0
+TSK-02187,Optimize Database Indexing #38,Medium,Daily,4,2,0,4.0,6.0,3.0,4.0
+TSK-02202,Deploy Auth Service #60,Medium,Bi-weekly,9,9,0,8.0,11.0,10.0,10.0
+TSK-00350,Optimize Performance Profiling #77,Low,None,14,20,1,19.0,26.0,24.0,24.0
+TSK-01078,Optimize User Onboarding Flow #27,Low,Weekly,5,7,0,7.0,9.0,6.0,6.0
+TSK-03197,Automate Security Patch #71,High,Weekly,3,1,0,2.0,4.0,1.0,3.0
+TSK-01633,Migrate Auth Service #22,Medium,None,15,26,1,14.0,20.0,23.0,23.0
+TSK-03548,Migrate API Gateway #27,Low,None,8,9,1,19.0,26.0,12.0,12.0
+TSK-03009,Automate Dashboard UI #16,Low,None,15,17,1,19.0,26.0,24.0,24.0
+TSK-01569,Deploy User Onboarding Flow #93,Medium,None,7,8,1,14.0,20.0,9.0,9.0
+TSK-04397,Optimize Billing Pipeline #98,Medium,None,11,19,1,14.0,20.0,16.0,16.0
+TSK-03866,Implement Security Patch #23,Urgent,None,13,12,0,8.0,12.0,19.0,19.0
+TSK-01425,Implement Security Patch #98,Low,None,11,13,1,19.0,26.0,19.0,19.0
+TSK-04292,Review Billing Pipeline #77,High,None,10,11,1,11.0,16.0,14.0,14.0
+TSK-00566,Analyze Quarterly Audit Report #40,Medium,Bi-weekly,11,12,1,8.0,11.0,15.0,15.0
+TSK-04377,Deploy Security Patch #67,High,None,5,4,0,11.0,16.0,5.0,5.0
+TSK-02309,Refactor Dashboard UI #49,Urgent,None,11,16,0,8.0,12.0,11.0,11.0
+TSK-04994,Automate Billing Pipeline #45,High,Weekly,5,4,0,2.0,4.0,3.0,5.0
+TSK-01249,Audit Security Patch #62,Urgent,None,11,11,0,8.0,12.0,11.0,11.0
+TSK-01844,Migrate Cloud Storage Cluster #18,Medium,None,16,27,1,14.0,20.0,24.0,24.0
+TSK-04083,Migrate User Onboarding Flow #44,Medium,Daily,4,1,0,4.0,6.0,3.0,4.0
+TSK-03849,Optimize Database Indexing #50,High,Monthly,11,9,0,6.0,9.0,17.0,17.0
+TSK-02710,Design Security Patch #62,Low,Daily,6,7,0,7.0,10.0,7.0,7.0
+TSK-02457,Refactor User Onboarding Flow #94,Medium,None,10,10,0,14.0,20.0,14.0,14.0
+TSK-03408,Analyze Billing Pipeline #13,Medium,None,16,17,1,14.0,20.0,24.0,24.0
+TSK-04804,Automate Billing Pipeline #28,Medium,None,14,19,0,14.0,20.0,22.0,22.0
+TSK-03967,Deploy Security Patch #80,Urgent,Daily,3,1,0,1.0,2.0,1.0,3.0
+TSK-01378,Migrate Quarterly Audit Report #34,Low,Monthly,12,14,1,14.0,18.0,14.0,14.0
+TSK-02128,Implement Billing Pipeline #80,High,None,6,6,0,11.0,16.0,7.0,7.0
+TSK-03448,Analyze User Onboarding Flow #78,Low,Daily,5,4,0,7.0,10.0,6.0,6.0
+TSK-02312,Analyze Dashboard UI #10,Medium,None,17,24,1,14.0,20.0,27.0,27.0
+TSK-02374,Audit Auth Service #91,High,None,15,16,1,11.0,16.0,22.0,22.0
+TSK-02815,Migrate User Onboarding Flow #29,Medium,Daily,4,2,0,4.0,6.0,3.0,4.0
+TSK-02633,Automate API Gateway #68,Medium,Daily,7,4,0,4.0,6.0,6.0,7.0
+TSK-02718,Review Dashboard UI #36,Low,Bi-weekly,9,10,1,13.0,15.0,11.0,11.0
+TSK-00132,Implement User Onboarding Flow #41,Urgent,None,13,21,0,8.0,12.0,19.0,19.0
+TSK-03919,Implement Dashboard UI #39,High,Daily,5,3,0,2.0,4.0,3.0,5.0
+TSK-00199,Design Billing Pipeline #61,Medium,None,9,11,1,14.0,20.0,11.0,11.0
+TSK-00194,Migrate API Gateway #45,Low,None,18,26,1,19.0,26.0,29.0,29.0
+TSK-02222,Optimize Dashboard UI #23,Medium,Daily,4,2,0,4.0,6.0,3.0,4.0
+TSK-04884,Analyze User Onboarding Flow #61,Medium,None,10,16,1,14.0,20.0,14.0,14.0
+TSK-01885,Review Database Indexing #73,Urgent,None,10,9,0,8.0,12.0,13.0,13.0
+TSK-03227,Design Security Patch #91,Medium,None,12,20,1,14.0,20.0,17.0,17.0
+TSK-02162,Analyze Cloud Storage Cluster #62,Medium,Weekly,5,3,0,4.0,6.0,4.0,5.0
+TSK-00649,Implement Billing Pipeline #61,Low,None,17,19,1,19.0,26.0,28.0,28.0
+TSK-03703,Automate Billing Pipeline #95,Medium,None,14,20,0,14.0,20.0,22.0,22.0
+TSK-04600,Deploy Auth Service #58,Medium,Weekly,8,7,0,4.0,6.0,8.0,8.0
+TSK-02181,Migrate Auth Service #95,Medium,Bi-weekly,11,11,0,8.0,11.0,15.0,15.0
+TSK-02571,Refactor API Gateway #54,Medium,None,13,13,0,14.0,20.0,20.0,20.0
+TSK-03384,Optimize Security Patch #82,Medium,None,11,12,1,14.0,20.0,16.0,16.0
+TSK-01302,Analyze Dashboard UI #41,High,None,5,4,0,11.0,16.0,5.0,5.0
+TSK-01232,Audit Auth Service #86,Low,None,15,19,1,19.0,26.0,24.0,24.0
+TSK-03140,Deploy Billing Pipeline #38,Low,Daily,9,9,0,7.0,10.0,12.0,12.0
+TSK-04259,Implement Quarterly Audit Report #20,High,Weekly,7,6,0,2.0,4.0,7.0,7.0
+TSK-00484,Migrate API Gateway #85,Medium,Weekly,5,4,0,4.0,6.0,4.0,5.0
+TSK-00043,Refactor Performance Profiling #80,Low,None,19,32,1,19.0,26.0,30.0,30.0
+TSK-01595,Deploy Quarterly Audit Report #29,Low,Monthly,14,16,1,14.0,18.0,21.0,21.0
+TSK-00258,Audit Database Indexing #39,Low,None,12,13,1,19.0,26.0,19.0,19.0
+TSK-02501,Migrate Database Indexing #94,Medium,None,6,9,0,14.0,20.0,8.0,8.0
+TSK-02971,Automate Performance Profiling #47,High,Weekly,4,2,0,2.0,4.0,2.0,4.0
+TSK-04062,Deploy Database Indexing #34,Low,None,10,14,1,19.0,26.0,16.0,16.0
+TSK-00197,Automate Performance Profiling #66,Low,None,12,18,1,19.0,26.0,19.0,19.0
+TSK-01904,Implement Database Indexing #83,Medium,None,14,16,1,14.0,20.0,22.0,22.0
+TSK-00051,Implement Dashboard UI #18,High,Weekly,4,3,0,2.0,4.0,2.0,4.0
+TSK-02821,Audit Database Indexing #32,High,Weekly,6,4,0,2.0,4.0,4.0,6.0
+TSK-03593,Design API Gateway #91,Low,None,20,33,1,19.0,26.0,34.0,34.0
+TSK-04437,Implement Billing Pipeline #60,Urgent,None,10,13,0,8.0,12.0,13.0,13.0
+TSK-01489,Review Database Indexing #49,Low,None,19,30,1,19.0,26.0,30.0,30.0
+TSK-03549,Implement Auth Service #86,Low,Weekly,4,4,0,7.0,9.0,5.0,5.0
+TSK-00975,Review Quarterly Audit Report #54,High,None,12,13,1,11.0,16.0,17.0,17.0
+TSK-04089,Migrate Security Patch #40,Low,Monthly,12,12,0,14.0,18.0,14.0,14.0
+TSK-03668,Migrate Auth Service #54,Urgent,None,7,6,0,8.0,12.0,7.0,7.0
+TSK-02395,Optimize API Gateway #34,Medium,None,9,9,0,14.0,20.0,11.0,11.0
+TSK-00937,Review Billing Pipeline #97,High,None,11,12,1,11.0,16.0,16.0,16.0
+TSK-01011,Design Quarterly Audit Report #74,High,Weekly,7,5,0,2.0,4.0,7.0,7.0
+TSK-04939,Optimize Cloud Storage Cluster #54,Low,Weekly,6,5,0,7.0,9.0,7.0,7.0
+TSK-01668,Refactor User Onboarding Flow #15,Low,None,19,32,1,19.0,26.0,30.0,30.0
+TSK-03340,Migrate Security Patch #24,High,None,12,12,0,11.0,16.0,17.0,17.0
+TSK-01207,Implement User Onboarding Flow #64,Low,Daily,6,6,0,7.0,10.0,7.0,7.0
+TSK-03154,Analyze Dashboard UI #47,High,None,6,9,0,11.0,16.0,7.0,7.0
+TSK-03898,Optimize Performance Profiling #50,Urgent,None,7,6,0,8.0,12.0,7.0,7.0
+TSK-00533,Migrate Security Patch #94,Low,None,7,8,1,19.0,26.0,11.0,11.0
+TSK-00113,Implement Quarterly Audit Report #10,Medium,None,13,14,1,14.0,20.0,20.0,20.0
+TSK-03247,Automate Database Indexing #97,Urgent,Monthly,9,8,0,4.0,6.0,7.0,9.0
+TSK-01959,Design Quarterly Audit Report #57,Low,None,12,14,1,19.0,26.0,19.0,19.0
+TSK-00116,Analyze User Onboarding Flow #49,Low,None,17,26,1,19.0,26.0,28.0,28.0
+TSK-04506,Analyze Auth Service #24,Medium,None,8,10,1,14.0,20.0,9.0,9.0
+TSK-02938,Design Database Indexing #48,Medium,Daily,8,6,0,4.0,6.0,8.0,8.0
+TSK-01401,Design Auth Service #52,Medium,None,17,25,1,14.0,20.0,27.0,27.0
+TSK-02765,Audit Dashboard UI #96,Medium,None,12,13,1,14.0,20.0,17.0,17.0
+TSK-04512,Design Security Patch #67,Low,Daily,8,12,0,7.0,10.0,11.0,11.0
+TSK-00439,Implement Security Patch #49,Low,None,20,22,1,19.0,26.0,34.0,34.0
+TSK-02789,Refactor Quarterly Audit Report #32,High,Bi-weekly,9,11,0,7.0,9.0,8.0,9.0
+TSK-03228,Deploy Auth Service #34,Medium,None,7,8,1,14.0,20.0,9.0,9.0
+TSK-01413,Refactor API Gateway #71,Medium,None,17,29,1,14.0,20.0,27.0,27.0
+TSK-04634,Deploy Security Patch #44,High,Bi-weekly,5,2,0,7.0,9.0,4.0,5.0
+TSK-01660,Analyze API Gateway #99,Medium,None,10,9,0,14.0,20.0,14.0,14.0
+TSK-02476,Deploy Cloud Storage Cluster #23,Medium,Weekly,7,8,0,4.0,6.0,6.0,7.0
+TSK-04521,Migrate Security Patch #84,High,None,5,4,0,11.0,16.0,5.0,5.0
+TSK-04613,Migrate Quarterly Audit Report #86,Low,None,15,17,1,19.0,26.0,24.0,24.0
+TSK-00229,Deploy Billing Pipeline #61,Medium,Weekly,5,3,0,4.0,6.0,4.0,5.0
+TSK-02906,Implement Auth Service #82,Medium,None,18,20,1,14.0,20.0,28.0,28.0
+TSK-02556,Implement Billing Pipeline #65,Low,Daily,9,8,0,7.0,10.0,12.0,12.0
+TSK-03883,Refactor Cloud Storage Cluster #51,Medium,None,6,6,0,14.0,20.0,8.0,8.0
+TSK-00236,Migrate Quarterly Audit Report #21,Urgent,Weekly,6,2,0,1.0,3.0,4.0,6.0
+TSK-04148,Analyze Security Patch #13,Low,Monthly,15,23,1,14.0,18.0,17.0,17.0
+TSK-04489,Design Dashboard UI #67,Medium,None,7,11,0,14.0,20.0,9.0,9.0
+TSK-01957,Automate API Gateway #43,High,None,9,13,0,11.0,16.0,12.0,12.0
+TSK-01813,Design Security Patch #75,Urgent,Daily,6,2,0,1.0,2.0,4.0,6.0
+TSK-02939,Refactor Cloud Storage Cluster #65,High,Weekly,3,1,0,2.0,4.0,1.0,3.0
+TSK-02326,Migrate Auth Service #69,Low,None,14,24,1,19.0,26.0,24.0,24.0
+TSK-04077,Migrate Cloud Storage Cluster #63,Medium,None,6,10,1,14.0,20.0,8.0,8.0
+TSK-04242,Migrate Quarterly Audit Report #77,Medium,Daily,8,6,0,4.0,6.0,8.0,8.0
+TSK-02317,Deploy Database Indexing #60,High,None,4,4,0,11.0,16.0,3.0,4.0
+TSK-01771,Refactor Cloud Storage Cluster #30,Low,None,8,13,1,19.0,26.0,12.0,12.0
+TSK-02166,Implement Auth Service #69,Medium,Weekly,8,9,0,4.0,6.0,8.0,8.0
+TSK-04474,Implement API Gateway #36,Medium,None,18,19,1,14.0,20.0,28.0,28.0
+TSK-02956,Analyze Cloud Storage Cluster #71,High,None,15,16,1,11.0,16.0,22.0,22.0
+TSK-00889,Migrate Security Patch #19,Medium,None,6,7,1,14.0,20.0,8.0,8.0
+TSK-02514,Review API Gateway #50,Medium,Weekly,8,6,0,4.0,6.0,8.0,8.0
+TSK-02649,Design User Onboarding Flow #47,High,None,10,11,1,11.0,16.0,14.0,14.0
+TSK-04923,Review Performance Profiling #10,Medium,Weekly,6,5,0,4.0,6.0,5.0,6.0
+TSK-00780,Design Billing Pipeline #23,Urgent,None,8,7,0,8.0,12.0,10.0,10.0
+TSK-02722,Automate Security Patch #31,Medium,Weekly,8,8,0,4.0,6.0,8.0,8.0
+TSK-01344,Analyze Cloud Storage Cluster #25,Medium,Bi-weekly,10,10,0,8.0,11.0,14.0,14.0
+TSK-02937,Audit Quarterly Audit Report #64,Medium,None,17,19,1,14.0,20.0,27.0,27.0
+TSK-02064,Refactor API Gateway #35,High,Weekly,7,4,0,2.0,4.0,7.0,7.0
+TSK-03804,Automate Auth Service #72,Medium,Daily,4,2,0,4.0,6.0,3.0,4.0
+TSK-00486,Optimize Auth Service #13,Low,None,12,14,1,19.0,26.0,19.0,19.0
+TSK-03434,Implement Dashboard UI #84,Low,Daily,8,7,0,7.0,10.0,11.0,11.0
+TSK-00851,Refactor Billing Pipeline #41,Medium,Bi-weekly,10,8,0,8.0,11.0,14.0,14.0
+TSK-03057,Optimize Security Patch #43,Low,None,10,13,1,19.0,26.0,16.0,16.0
+TSK-02660,Refactor Database Indexing #89,Low,Bi-weekly,7,11,1,13.0,15.0,8.0,8.0
+TSK-03973,Deploy Security Patch #92,Medium,Weekly,4,2,0,4.0,6.0,3.0,4.0
+TSK-02636,Refactor API Gateway #60,Medium,None,9,11,1,14.0,20.0,11.0,11.0
+TSK-03095,Migrate Billing Pipeline #77,Medium,None,14,14,0,14.0,20.0,22.0,22.0
+TSK-00880,Deploy Cloud Storage Cluster #13,High,Weekly,4,1,0,2.0,4.0,2.0,4.0
+TSK-01979,Deploy Cloud Storage Cluster #95,Medium,Bi-weekly,11,9,0,8.0,11.0,15.0,15.0
+TSK-04676,Migrate Security Patch #85,Low,None,7,10,1,19.0,26.0,11.0,11.0
+TSK-02506,Refactor Cloud Storage Cluster #80,Low,None,20,32,1,19.0,26.0,34.0,34.0
+TSK-01909,Migrate Database Indexing #65,Low,None,20,35,1,19.0,26.0,34.0,34.0
+TSK-01491,Audit Auth Service #89,Medium,Weekly,8,8,0,4.0,6.0,8.0,8.0
+TSK-00363,Audit Quarterly Audit Report #85,High,None,12,12,0,11.0,16.0,17.0,17.0
+TSK-04502,Deploy Auth Service #65,High,None,12,13,1,11.0,16.0,17.0,17.0
+TSK-03936,Audit Cloud Storage Cluster #48,High,None,12,16,0,11.0,16.0,17.0,17.0
+TSK-04765,Automate Database Indexing #76,Low,Weekly,6,7,1,7.0,9.0,7.0,7.0
+TSK-04876,Analyze Cloud Storage Cluster #64,Medium,None,13,13,0,14.0,20.0,20.0,20.0
+TSK-04543,Audit User Onboarding Flow #50,Low,None,16,19,1,19.0,26.0,28.0,28.0
+TSK-02629,Automate Dashboard UI #51,Low,None,19,23,1,19.0,26.0,30.0,30.0
+TSK-02637,Design API Gateway #19,High,None,10,14,0,11.0,16.0,14.0,14.0
+TSK-02862,Refactor Security Patch #28,Low,Daily,4,4,0,7.0,10.0,4.0,4.0
+TSK-02958,Audit User Onboarding Flow #28,Medium,None,10,11,1,14.0,20.0,14.0,14.0
+TSK-04607,Design Cloud Storage Cluster #27,Medium,None,9,9,0,14.0,20.0,11.0,11.0
+TSK-01915,Deploy Performance Profiling #28,Low,None,10,17,1,19.0,26.0,16.0,16.0
+TSK-04107,Refactor Quarterly Audit Report #36,Medium,None,13,15,1,14.0,20.0,20.0,20.0
+TSK-03467,Analyze User Onboarding Flow #74,Medium,Weekly,4,1,0,4.0,6.0,3.0,4.0
+TSK-01254,Optimize Database Indexing #33,Low,None,13,16,1,19.0,26.0,21.0,21.0
+TSK-03309,Analyze API Gateway #54,High,Weekly,4,1,0,2.0,4.0,2.0,4.0
+TSK-02869,Audit Auth Service #95,Medium,None,7,7,0,14.0,20.0,9.0,9.0
+TSK-04549,Optimize Quarterly Audit Report #59,Urgent,Bi-weekly,8,9,0,4.0,6.0,6.0,8.0
+TSK-02845,Analyze Auth Service #92,High,Daily,5,3,0,2.0,4.0,3.0,5.0
+TSK-00505,Implement Auth Service #46,Medium,Monthly,6,7,0,9.0,11.0,6.0,6.0
+TSK-03731,Review Quarterly Audit Report #58,Medium,None,12,13,1,14.0,20.0,17.0,17.0
+TSK-01411,Automate Cloud Storage Cluster #16,Low,None,21,36,1,19.0,26.0,35.0,35.0
+TSK-02720,Design Auth Service #28,Urgent,None,14,19,0,8.0,12.0,18.0,18.0
+TSK-03068,Analyze Cloud Storage Cluster #94,Medium,None,11,12,1,14.0,20.0,16.0,16.0
+TSK-00945,Design Cloud Storage Cluster #22,Medium,Bi-weekly,10,10,0,8.0,11.0,14.0,14.0
+TSK-00596,Automate Security Patch #29,High,None,14,22,0,11.0,16.0,21.0,21.0
+TSK-02733,Refactor Billing Pipeline #47,Low,None,13,21,1,19.0,26.0,21.0,21.0
+TSK-01252,Deploy Billing Pipeline #80,Low,Daily,5,7,0,7.0,10.0,6.0,6.0
+TSK-01624,Deploy Billing Pipeline #28,Medium,None,8,9,1,14.0,20.0,9.0,9.0
+TSK-01183,Automate Performance Profiling #87,Medium,Bi-weekly,9,8,0,8.0,11.0,10.0,10.0
+TSK-04565,Review Auth Service #30,Medium,None,8,10,1,14.0,20.0,9.0,9.0
+TSK-04482,Refactor Auth Service #19,Low,None,6,11,1,19.0,26.0,10.0,10.0
+TSK-03372,Deploy Dashboard UI #18,Medium,Monthly,11,15,0,9.0,11.0,12.0,12.0
+TSK-01498,Implement API Gateway #28,High,None,15,23,1,11.0,16.0,22.0,22.0
+TSK-04757,Design Billing Pipeline #58,Medium,None,6,8,0,14.0,20.0,8.0,8.0
+TSK-02197,Implement Quarterly Audit Report #92,High,None,13,14,1,11.0,16.0,19.0,19.0
+TSK-00849,Design API Gateway #97,Low,None,18,21,1,19.0,26.0,29.0,29.0
+TSK-01541,Deploy API Gateway #22,High,Daily,6,6,0,2.0,4.0,5.0,6.0
+TSK-04049,Refactor Dashboard UI #86,Urgent,None,4,2,0,8.0,12.0,3.0,4.0
+TSK-01814,Analyze API Gateway #84,Medium,None,14,16,1,14.0,20.0,22.0,22.0
+TSK-00810,Refactor Security Patch #26,Low,Monthly,7,9,1,14.0,18.0,9.0,9.0
+TSK-00159,Design Auth Service #13,Low,None,11,15,1,19.0,26.0,19.0,19.0
+TSK-04707,Review API Gateway #83,Medium,None,10,15,0,14.0,20.0,14.0,14.0
+TSK-03717,Deploy Auth Service #78,Urgent,Weekly,4,1,0,1.0,3.0,1.0,4.0
+TSK-03067,Analyze Cloud Storage Cluster #11,Medium,None,15,15,0,14.0,20.0,23.0,23.0
+TSK-00472,Automate User Onboarding Flow #26,Medium,None,18,27,1,14.0,20.0,28.0,28.0
+TSK-01696,Audit API Gateway #91,Medium,Weekly,4,3,0,4.0,6.0,3.0,4.0
+TSK-04087,Review Dashboard UI #39,Urgent,Weekly,4,1,0,1.0,3.0,1.0,4.0
+TSK-03391,Audit Quarterly Audit Report #86,Urgent,None,9,11,0,8.0,12.0,10.0,10.0
+TSK-00746,Migrate Auth Service #66,High,Weekly,5,2,0,2.0,4.0,3.0,5.0
+TSK-03809,Optimize Performance Profiling #12,Low,Daily,10,11,1,7.0,10.0,11.0,11.0
+TSK-04748,Automate Database Indexing #93,High,Weekly,5,2,0,2.0,4.0,3.0,5.0
+TSK-02198,Deploy Quarterly Audit Report #62,Medium,Weekly,7,6,0,4.0,6.0,6.0,7.0
+TSK-01376,Design Database Indexing #19,Medium,Daily,4,1,0,4.0,6.0,3.0,4.0
+TSK-02978,Deploy API Gateway #69,Urgent,Weekly,4,2,0,1.0,3.0,1.0,4.0
+TSK-01482,Automate Billing Pipeline #42,High,None,11,11,0,11.0,16.0,16.0,16.0
+TSK-02823,Refactor Dashboard UI #72,Medium,Monthly,7,9,0,9.0,11.0,8.0,8.0
+TSK-04775,Design Dashboard UI #68,Low,Daily,5,3,0,7.0,10.0,6.0,6.0
+TSK-01559,Audit User Onboarding Flow #20,High,None,15,23,1,11.0,16.0,22.0,22.0
+TSK-00777,Migrate Performance Profiling #11,Medium,Monthly,11,10,0,9.0,11.0,12.0,12.0
+TSK-04886,Analyze Quarterly Audit Report #71,Medium,None,13,14,1,14.0,20.0,20.0,20.0
+TSK-02786,Deploy API Gateway #83,High,None,15,15,0,11.0,16.0,22.0,22.0
+TSK-01875,Analyze Performance Profiling #72,Medium,Daily,5,2,0,4.0,6.0,4.0,5.0
+TSK-03367,Optimize Quarterly Audit Report #33,Medium,None,14,15,1,14.0,20.0,22.0,22.0
+TSK-03553,Deploy Billing Pipeline #30,Medium,None,10,14,0,14.0,20.0,14.0,14.0
+TSK-02333,Refactor API Gateway #12,High,None,14,15,1,11.0,16.0,21.0,21.0
+TSK-04296,Migrate Cloud Storage Cluster #86,Medium,None,6,8,0,14.0,20.0,8.0,8.0
+TSK-00364,Migrate Billing Pipeline #60,High,None,9,8,0,11.0,16.0,12.0,12.0
+TSK-02721,Migrate Billing Pipeline #73,Low,Bi-weekly,12,13,1,13.0,15.0,14.0,14.0
+TSK-00604,Optimize Security Patch #83,Low,Daily,5,5,0,7.0,10.0,6.0,6.0
+TSK-02391,Implement User Onboarding Flow #57,Medium,None,16,22,0,14.0,20.0,24.0,24.0
+TSK-00022,Deploy Quarterly Audit Report #44,High,Bi-weekly,9,10,0,7.0,9.0,8.0,9.0
+TSK-01117,Audit Cloud Storage Cluster #77,Low,Weekly,6,6,0,7.0,9.0,7.0,7.0
+TSK-03795,Analyze Billing Pipeline #81,Low,None,19,24,1,19.0,26.0,30.0,30.0
+TSK-04497,Implement Dashboard UI #17,Low,None,21,31,1,19.0,26.0,35.0,35.0
+TSK-02642,Refactor Dashboard UI #20,Medium,Monthly,12,12,0,9.0,11.0,16.0,16.0
+TSK-02411,Migrate Quarterly Audit Report #93,Urgent,Weekly,6,2,0,1.0,3.0,4.0,6.0
+TSK-00747,Review Billing Pipeline #93,High,Weekly,6,4,0,2.0,4.0,4.0,6.0
+TSK-03048,Audit Performance Profiling #93,Medium,Weekly,6,4,0,4.0,6.0,5.0,6.0
+TSK-04976,Audit Auth Service #59,Medium,None,7,7,0,14.0,20.0,9.0,9.0
+TSK-04113,Implement Performance Profiling #65,Urgent,None,7,5,0,8.0,12.0,7.0,7.0
+TSK-04862,Design API Gateway #75,Medium,None,9,11,0,14.0,20.0,11.0,11.0
+TSK-02827,Deploy Billing Pipeline #67,Low,Daily,6,5,0,7.0,10.0,7.0,7.0
+TSK-04952,Audit Billing Pipeline #32,Urgent,None,12,12,0,8.0,12.0,16.0,16.0
+TSK-04601,Design API Gateway #33,High,Bi-weekly,6,4,0,7.0,9.0,5.0,6.0
+TSK-01166,Implement User Onboarding Flow #43,Medium,None,13,19,1,14.0,20.0,20.0,20.0
+TSK-00622,Automate Dashboard UI #99,Low,Daily,8,7,0,7.0,10.0,11.0,11.0
+TSK-00837,Migrate Quarterly Audit Report #99,Medium,None,13,14,1,14.0,20.0,20.0,20.0
+TSK-01950,Migrate Billing Pipeline #55,Low,Weekly,9,8,0,7.0,9.0,11.0,11.0
+TSK-03573,Refactor Cloud Storage Cluster #14,Low,Weekly,4,6,0,7.0,9.0,5.0,5.0
+TSK-04854,Refactor Billing Pipeline #67,Medium,None,15,16,1,14.0,20.0,23.0,23.0
+TSK-00252,Design Performance Profiling #22,High,Weekly,5,3,0,2.0,4.0,3.0,5.0
+TSK-02018,Design Quarterly Audit Report #57,Medium,Bi-weekly,7,6,0,8.0,11.0,8.0,8.0
+TSK-02964,Design Performance Profiling #13,Low,None,12,20,1,19.0,26.0,19.0,19.0
+TSK-02356,Analyze Billing Pipeline #86,Medium,Monthly,9,9,0,9.0,11.0,10.0,10.0
+TSK-02613,Audit API Gateway #10,Medium,Weekly,6,7,0,4.0,6.0,5.0,6.0
+TSK-04856,Migrate Security Patch #66,Medium,Weekly,6,4,0,4.0,6.0,5.0,6.0
+TSK-03940,Deploy Dashboard UI #73,Low,None,12,20,1,19.0,26.0,19.0,19.0
+TSK-04278,Optimize Billing Pipeline #39,High,None,11,12,1,11.0,16.0,16.0,16.0
+TSK-00260,Automate API Gateway #98,Medium,None,7,7,0,14.0,20.0,9.0,9.0
+TSK-01519,Migrate Dashboard UI #11,Medium,Weekly,8,7,0,4.0,6.0,8.0,8.0
+TSK-01241,Analyze API Gateway #62,Medium,Monthly,6,7,0,9.0,11.0,6.0,6.0
+TSK-01229,Review Quarterly Audit Report #88,High,None,5,4,0,11.0,16.0,5.0,5.0
+TSK-01572,Migrate API Gateway #71,High,Weekly,4,1,0,2.0,4.0,2.0,4.0
+TSK-01993,Analyze API Gateway #69,Medium,Weekly,6,6,0,4.0,6.0,5.0,6.0
+TSK-01306,Migrate Performance Profiling #27,Medium,None,6,7,0,14.0,20.0,8.0,8.0
+TSK-03344,Review Auth Service #69,Medium,Bi-weekly,8,7,0,8.0,11.0,8.0,8.0
+TSK-00840,Design Cloud Storage Cluster #82,Medium,None,18,21,1,14.0,20.0,28.0,28.0
+TSK-03331,Review API Gateway #30,Urgent,None,5,3,0,8.0,12.0,5.0,5.0
+TSK-03267,Review Auth Service #18,High,Weekly,4,1,0,2.0,4.0,2.0,4.0
+TSK-02167,Refactor Auth Service #17,Low,None,16,18,1,19.0,26.0,28.0,28.0
+TSK-01259,Optimize Auth Service #79,Medium,Bi-weekly,10,13,0,8.0,11.0,14.0,14.0
+TSK-00087,Migrate API Gateway #44,Low,Daily,6,5,0,7.0,10.0,7.0,7.0
+TSK-04958,Review Security Patch #99,High,Daily,4,1,0,2.0,4.0,2.0,4.0
+TSK-02820,Automate Performance Profiling #65,Medium,Weekly,6,6,0,4.0,6.0,5.0,6.0
+TSK-03177,Review Dashboard UI #80,Medium,None,10,10,0,14.0,20.0,14.0,14.0
+TSK-01800,Design Cloud Storage Cluster #58,Low,Weekly,9,14,1,7.0,9.0,11.0,11.0
+TSK-03133,Optimize Auth Service #79,High,None,8,10,0,11.0,16.0,10.0,10.0
+TSK-04955,Review Billing Pipeline #28,Medium,Bi-weekly,12,18,0,8.0,11.0,15.0,15.0
+TSK-01741,Implement Billing Pipeline #59,Medium,None,17,18,1,14.0,20.0,27.0,27.0
+TSK-04721,Deploy User Onboarding Flow #49,Urgent,Bi-weekly,9,8,0,4.0,6.0,7.0,9.0
+TSK-01336,Automate Dashboard UI #14,Low,None,7,10,1,19.0,26.0,11.0,11.0
+TSK-04056,Review Cloud Storage Cluster #98,Medium,None,15,18,1,14.0,20.0,23.0,23.0
+TSK-01816,Deploy API Gateway #16,Low,Daily,6,7,0,7.0,10.0,7.0,7.0
+TSK-04768,Migrate API Gateway #53,Low,None,8,13,1,19.0,26.0,12.0,12.0
+TSK-03845,Implement Billing Pipeline #73,Medium,Weekly,8,7,0,4.0,6.0,8.0,8.0
+TSK-04433,Implement Quarterly Audit Report #36,Low,None,15,19,1,19.0,26.0,24.0,24.0
+TSK-03245,Optimize Dashboard UI #31,High,Bi-weekly,9,8,0,7.0,9.0,8.0,9.0
+TSK-04931,Deploy Performance Profiling #66,Medium,Daily,5,4,0,4.0,6.0,4.0,5.0
+TSK-02401,Refactor Database Indexing #41,Urgent,Daily,3,1,0,1.0,2.0,1.0,3.0
+TSK-04551,Design Billing Pipeline #95,Low,None,11,13,1,19.0,26.0,19.0,19.0
+TSK-03108,Audit API Gateway #68,Low,None,17,20,1,19.0,26.0,28.0,28.0
+TSK-02852,Review Database Indexing #99,Medium,Daily,6,6,0,4.0,6.0,5.0,6.0
+TSK-02688,Implement Database Indexing #24,High,Daily,6,4,0,2.0,4.0,5.0,6.0
+TSK-04767,Design Database Indexing #12,High,None,7,7,0,11.0,16.0,8.0,8.0
+TSK-04464,Optimize Security Patch #25,Medium,None,10,15,0,14.0,20.0,14.0,14.0
+TSK-01768,Analyze API Gateway #43,High,Weekly,3,2,0,2.0,4.0,1.0,3.0
+TSK-03298,Refactor Security Patch #49,High,Daily,5,3,0,2.0,4.0,3.0,5.0
+TSK-01155,Deploy Cloud Storage Cluster #94,Medium,None,10,12,1,14.0,20.0,14.0,14.0
+TSK-03029,Migrate API Gateway #24,Low,Weekly,9,9,0,7.0,9.0,11.0,11.0
+TSK-03403,Optimize Performance Profiling #97,Medium,Monthly,12,12,0,9.0,11.0,16.0,16.0
+TSK-00482,Analyze Dashboard UI #91,High,Bi-weekly,5,3,0,7.0,9.0,4.0,5.0
+TSK-04934,Migrate Cloud Storage Cluster #13,Low,Bi-weekly,9,10,1,13.0,15.0,11.0,11.0
+TSK-02915,Deploy Performance Profiling #13,Medium,Weekly,6,4,0,4.0,6.0,5.0,6.0
+TSK-02372,Migrate Security Patch #33,Medium,None,9,9,0,14.0,20.0,11.0,11.0
+TSK-03034,Implement Dashboard UI #17,Medium,None,14,19,0,14.0,20.0,22.0,22.0
+TSK-04082,Implement Billing Pipeline #45,High,Daily,7,4,0,2.0,4.0,5.0,7.0
+TSK-04483,Optimize Billing Pipeline #25,Low,None,9,16,1,19.0,26.0,15.0,15.0
+TSK-03206,Analyze Dashboard UI #81,Medium,None,15,21,0,14.0,20.0,23.0,23.0
+TSK-00524,Review Cloud Storage Cluster #49,Medium,None,15,24,1,14.0,20.0,23.0,23.0
+TSK-04360,Deploy Performance Profiling #40,Urgent,None,6,7,0,8.0,12.0,6.0,6.0
+TSK-00563,Review User Onboarding Flow #51,Medium,Weekly,5,1,0,4.0,6.0,4.0,5.0
+TSK-00092,Refactor Database Indexing #30,Medium,Bi-weekly,7,6,0,8.0,11.0,8.0,8.0
+TSK-01162,Refactor Cloud Storage Cluster #20,High,None,8,11,0,11.0,16.0,10.0,10.0
+TSK-01096,Analyze API Gateway #17,Medium,Weekly,5,4,0,4.0,6.0,4.0,5.0
+TSK-01332,Deploy Billing Pipeline #28,High,Daily,3,1,0,2.0,4.0,2.0,3.0
+TSK-01007,Review Auth Service #14,Low,None,11,18,1,19.0,26.0,19.0,19.0
+TSK-01369,Design Auth Service #83,Urgent,None,12,10,0,8.0,12.0,16.0,16.0
+TSK-03334,Implement API Gateway #50,Medium,Weekly,6,8,0,4.0,6.0,5.0,6.0
+TSK-04175,Review Cloud Storage Cluster #34,Medium,Monthly,9,13,0,9.0,11.0,10.0,10.0
+TSK-01193,Implement API Gateway #43,Urgent,Daily,6,2,0,1.0,2.0,4.0,6.0
+TSK-01340,Migrate User Onboarding Flow #25,Medium,None,13,15,1,14.0,20.0,20.0,20.0
+TSK-04932,Migrate Auth Service #83,Low,Weekly,5,4,0,7.0,9.0,6.0,6.0
+TSK-03090,Refactor Cloud Storage Cluster #13,Low,None,6,7,1,19.0,26.0,10.0,10.0
+TSK-03478,Optimize API Gateway #51,High,None,5,4,0,11.0,16.0,5.0,5.0
+TSK-03662,Migrate Performance Profiling #78,High,Bi-weekly,9,9,0,7.0,9.0,8.0,9.0
+TSK-02677,Deploy API Gateway #47,Medium,None,8,12,0,14.0,20.0,9.0,9.0
+TSK-03002,Implement Security Patch #62,Medium,None,10,10,0,14.0,20.0,14.0,14.0
+TSK-04626,Deploy User Onboarding Flow #83,High,None,8,10,0,11.0,16.0,10.0,10.0
+TSK-00391,Optimize API Gateway #54,Medium,None,13,21,1,14.0,20.0,20.0,20.0
+TSK-04928,Review Performance Profiling #62,High,Daily,6,4,0,2.0,4.0,5.0,6.0
+TSK-00913,Implement Quarterly Audit Report #93,High,Weekly,7,5,0,2.0,4.0,7.0,7.0
+TSK-03670,Design Database Indexing #82,Low,None,6,8,1,19.0,26.0,10.0,10.0
+TSK-00424,Optimize Performance Profiling #18,Medium,None,7,7,0,14.0,20.0,9.0,9.0
+TSK-04568,Automate Dashboard UI #21,Medium,None,7,7,0,14.0,20.0,9.0,9.0
+TSK-00013,Optimize Security Patch #83,Medium,None,17,17,0,14.0,20.0,27.0,27.0
+TSK-03284,Analyze Billing Pipeline #72,High,None,10,14,0,11.0,16.0,14.0,14.0
+TSK-01312,Implement User Onboarding Flow #27,Low,Weekly,4,4,0,7.0,9.0,5.0,5.0
+TSK-01918,Review Database Indexing #46,High,Monthly,11,17,0,6.0,9.0,17.0,17.0
+TSK-03217,Optimize Security Patch #82,Medium,Monthly,7,6,0,9.0,11.0,8.0,8.0
+TSK-04961,Analyze API Gateway #25,Low,None,15,18,1,19.0,26.0,24.0,24.0
+TSK-01213,Review Dashboard UI #98,High,None,8,9,1,11.0,16.0,10.0,10.0
+TSK-00507,Design Quarterly Audit Report #27,Urgent,Weekly,5,1,0,1.0,3.0,2.0,5.0
+TSK-04664,Design Database Indexing #21,High,None,11,9,0,11.0,16.0,16.0,16.0
+TSK-00882,Automate User Onboarding Flow #49,Urgent,Daily,3,1,0,1.0,2.0,1.0,3.0
+TSK-01434,Analyze Security Patch #23,Medium,Weekly,4,4,0,4.0,6.0,3.0,4.0
+TSK-02861,Refactor Cloud Storage Cluster #68,Urgent,None,8,5,0,8.0,12.0,10.0,10.0
+TSK-02384,Refactor Performance Profiling #12,Low,Weekly,8,8,0,7.0,9.0,12.0,12.0
+TSK-03799,Analyze Dashboard UI #24,Medium,None,17,20,1,14.0,20.0,27.0,27.0
+TSK-03913,Automate Quarterly Audit Report #79,High,None,15,15,0,11.0,16.0,22.0,22.0
+TSK-04233,Optimize API Gateway #10,High,None,6,5,0,11.0,16.0,7.0,7.0
+TSK-00594,Implement Database Indexing #69,Low,Monthly,10,11,1,14.0,18.0,13.0,13.0
+TSK-00817,Audit User Onboarding Flow #10,High,Weekly,3,1,0,2.0,4.0,1.0,3.0
+TSK-01497,Migrate Database Indexing #89,Medium,None,5,6,1,14.0,20.0,6.0,6.0
+TSK-01484,Automate Security Patch #20,Medium,Weekly,4,1,0,4.0,6.0,3.0,4.0
+TSK-03917,Audit Dashboard UI #17,Medium,None,15,16,1,14.0,20.0,23.0,23.0
+TSK-02345,Refactor Auth Service #63,High,None,12,13,1,11.0,16.0,17.0,17.0
+TSK-00414,Implement Quarterly Audit Report #16,High,None,15,22,0,11.0,16.0,22.0,22.0
+TSK-03609,Analyze Billing Pipeline #79,Low,Daily,9,9,0,7.0,10.0,12.0,12.0
+TSK-03473,Design Dashboard UI #37,High,Daily,7,5,0,2.0,4.0,5.0,7.0
+TSK-04614,Migrate Database Indexing #92,High,None,11,17,1,11.0,16.0,16.0,16.0
+TSK-04197,Analyze Dashboard UI #72,Medium,Bi-weekly,8,8,0,8.0,11.0,8.0,8.0
+TSK-00603,Refactor User Onboarding Flow #47,Low,None,20,24,1,19.0,26.0,34.0,34.0
+TSK-02297,Review Dashboard UI #60,High,Weekly,6,4,0,2.0,4.0,4.0,6.0
+TSK-04110,Optimize Performance Profiling #13,Medium,Daily,6,3,0,4.0,6.0,5.0,6.0
+TSK-04136,Optimize Security Patch #83,Medium,None,15,24,0,14.0,20.0,23.0,23.0
+TSK-03219,Optimize Security Patch #76,High,None,12,19,1,11.0,16.0,17.0,17.0
+TSK-04400,Implement User Onboarding Flow #33,Urgent,None,9,10,0,8.0,12.0,10.0,10.0
+TSK-00117,Deploy Quarterly Audit Report #99,Low,None,12,14,1,19.0,26.0,19.0,19.0
+TSK-03270,Optimize Dashboard UI #98,Low,None,20,33,1,19.0,26.0,34.0,34.0
+TSK-01426,Analyze Performance Profiling #70,Low,Bi-weekly,13,13,0,13.0,15.0,15.0,15.0
+TSK-04863,Optimize Database Indexing #31,Low,Weekly,7,8,1,7.0,9.0,8.0,8.0
+TSK-02881,Analyze Billing Pipeline #80,High,None,9,12,0,11.0,16.0,12.0,12.0
+TSK-01825,Refactor Billing Pipeline #37,Medium,Bi-weekly,11,11,0,8.0,11.0,15.0,15.0
+TSK-03786,Optimize Dashboard UI #29,Medium,Bi-weekly,7,7,0,8.0,11.0,8.0,8.0
+TSK-02583,Optimize Dashboard UI #21,Medium,Bi-weekly,8,8,0,8.0,11.0,8.0,8.0
+TSK-00048,Audit Dashboard UI #18,High,None,7,6,0,11.0,16.0,8.0,8.0
+TSK-00845,Refactor Billing Pipeline #31,High,None,11,11,0,11.0,16.0,16.0,16.0
+TSK-02967,Migrate Database Indexing #88,High,None,10,9,0,11.0,16.0,14.0,14.0
+TSK-02446,Analyze Performance Profiling #95,Low,None,11,14,1,19.0,26.0,19.0,19.0
+TSK-04461,Implement Database Indexing #97,Urgent,Weekly,3,1,0,1.0,3.0,1.0,3.0
+TSK-04678,Refactor User Onboarding Flow #26,High,None,13,17,0,11.0,16.0,19.0,19.0
+TSK-01677,Migrate Performance Profiling #96,Urgent,None,13,13,0,8.0,12.0,19.0,19.0
+TSK-04180,Design Billing Pipeline #95,Medium,Weekly,4,2,0,4.0,6.0,3.0,4.0
+TSK-02284,Review Quarterly Audit Report #84,Medium,None,16,18,1,14.0,20.0,24.0,24.0
+TSK-02358,Deploy Performance Profiling #18,Medium,None,12,19,1,14.0,20.0,17.0,17.0
+TSK-03743,Review API Gateway #20,Medium,Monthly,7,5,0,9.0,11.0,8.0,8.0
+TSK-00306,Design User Onboarding Flow #36,Low,Daily,6,5,0,7.0,10.0,7.0,7.0
+TSK-03623,Implement Cloud Storage Cluster #23,Medium,Monthly,8,7,0,9.0,11.0,9.0,9.0
+TSK-04079,Optimize Billing Pipeline #70,Medium,None,12,12,0,14.0,20.0,17.0,17.0
+TSK-02991,Deploy Dashboard UI #40,Urgent,Weekly,5,2,0,1.0,3.0,2.0,5.0
+TSK-03060,Analyze User Onboarding Flow #69,Urgent,Weekly,5,3,0,1.0,3.0,2.0,5.0
+TSK-03166,Review Database Indexing #16,High,None,11,18,1,11.0,16.0,16.0,16.0
+TSK-04283,Review Auth Service #50,Medium,Weekly,4,2,0,4.0,6.0,3.0,4.0
+TSK-03046,Migrate Dashboard UI #49,Medium,None,9,9,0,14.0,20.0,11.0,11.0
+TSK-03313,Audit Quarterly Audit Report #21,Medium,None,17,26,1,14.0,20.0,27.0,27.0
+TSK-01311,Analyze API Gateway #48,High,None,9,8,0,11.0,16.0,12.0,12.0
+TSK-03210,Review API Gateway #11,Medium,Weekly,8,7,0,4.0,6.0,8.0,8.0
+TSK-02116,Automate Performance Profiling #63,High,None,10,11,1,11.0,16.0,14.0,14.0
+TSK-03394,Audit Quarterly Audit Report #73,High,None,9,13,0,11.0,16.0,12.0,12.0
+TSK-04576,Refactor Performance Profiling #73,Medium,None,16,26,1,14.0,20.0,24.0,24.0
+TSK-04297,Deploy Billing Pipeline #22,Medium,None,12,12,0,14.0,20.0,17.0,17.0
+TSK-01556,Design Quarterly Audit Report #16,Medium,Weekly,6,5,0,4.0,6.0,5.0,6.0
+TSK-03482,Deploy Performance Profiling #49,Medium,Daily,4,2,0,4.0,6.0,3.0,4.0
+TSK-04101,Refactor Quarterly Audit Report #88,Medium,Daily,4,2,0,4.0,6.0,3.0,4.0
+TSK-00761,Review User Onboarding Flow #45,Low,Monthly,13,20,0,14.0,18.0,20.0,20.0
+TSK-00989,Deploy User Onboarding Flow #48,Medium,None,11,16,1,14.0,20.0,16.0,16.0
+TSK-04304,Deploy Database Indexing #16,High,None,8,7,0,11.0,16.0,10.0,10.0
+TSK-01739,Automate Performance Profiling #27,Low,Monthly,7,8,1,14.0,18.0,9.0,9.0
+TSK-01992,Audit API Gateway #14,Urgent,Weekly,4,1,0,1.0,3.0,1.0,4.0
+TSK-03817,Analyze Quarterly Audit Report #35,High,None,10,11,1,11.0,16.0,14.0,14.0
+TSK-01984,Deploy Performance Profiling #26,Medium,Monthly,10,11,1,9.0,11.0,11.0,11.0
+TSK-02303,Review Database Indexing #36,Low,None,19,29,1,19.0,26.0,30.0,30.0
+TSK-04324,Audit Auth Service #19,Urgent,Weekly,6,3,0,1.0,3.0,4.0,6.0
+TSK-02496,Design Auth Service #26,High,None,14,18,0,11.0,16.0,21.0,21.0
+TSK-02051,Implement Performance Profiling #61,Medium,Bi-weekly,12,15,0,8.0,11.0,15.0,15.0
+TSK-04954,Refactor Quarterly Audit Report #43,Medium,None,6,9,1,14.0,20.0,8.0,8.0
+TSK-03871,Optimize Quarterly Audit Report #88,High,None,15,21,0,11.0,16.0,22.0,22.0
+TSK-01697,Migrate Performance Profiling #62,High,None,5,4,0,11.0,16.0,5.0,5.0
+TSK-02063,Analyze Billing Pipeline #95,Urgent,None,9,8,0,8.0,12.0,10.0,10.0
+TSK-00405,Analyze Performance Profiling #34,Medium,None,16,24,0,14.0,20.0,24.0,24.0
+TSK-00646,Deploy Database Indexing #60,Medium,Weekly,7,6,0,4.0,6.0,6.0,7.0
+TSK-00537,Audit Database Indexing #81,High,None,15,22,1,11.0,16.0,22.0,22.0
+TSK-01906,Optimize Security Patch #44,Low,None,9,11,1,19.0,26.0,15.0,15.0
+TSK-02605,Deploy Performance Profiling #90,Medium,Weekly,7,5,0,4.0,6.0,6.0,7.0
+TSK-01934,Design API Gateway #37,Medium,None,8,7,0,14.0,20.0,9.0,9.0
+TSK-04918,Design Performance Profiling #20,Low,None,7,10,1,19.0,26.0,11.0,11.0
+TSK-02274,Deploy Performance Profiling #50,Low,Bi-weekly,11,15,0,13.0,15.0,17.0,17.0
+TSK-03415,Design Quarterly Audit Report #43,Low,None,10,12,1,19.0,26.0,16.0,16.0
+TSK-00283,Refactor Database Indexing #71,High,None,10,10,0,11.0,16.0,14.0,14.0
+TSK-04438,Migrate Billing Pipeline #81,High,Daily,6,3,0,2.0,4.0,5.0,6.0
+TSK-03401,Optimize Cloud Storage Cluster #62,Medium,None,10,10,0,14.0,20.0,14.0,14.0
+TSK-03011,Review Security Patch #18,Medium,None,8,8,0,14.0,20.0,9.0,9.0
+TSK-01962,Design Performance Profiling #35,Medium,None,5,6,1,14.0,20.0,6.0,6.0
+TSK-02753,Deploy Quarterly Audit Report #71,Low,Monthly,10,11,1,14.0,18.0,13.0,13.0
+TSK-00550,Implement User Onboarding Flow #30,Medium,Daily,8,7,0,4.0,6.0,8.0,8.0
+TSK-02153,Design Security Patch #28,Low,None,9,12,1,19.0,26.0,15.0,15.0
+TSK-04904,Migrate User Onboarding Flow #10,Low,Weekly,6,6,0,7.0,9.0,7.0,7.0
+TSK-01523,Deploy Quarterly Audit Report #82,High,None,5,5,0,11.0,16.0,5.0,5.0
+TSK-02255,Deploy Security Patch #86,Medium,None,8,8,0,14.0,20.0,9.0,9.0
+TSK-03976,Optimize Security Patch #79,Medium,None,16,19,1,14.0,20.0,24.0,24.0
+TSK-03654,Implement Cloud Storage Cluster #71,High,None,15,22,0,11.0,16.0,22.0,22.0
+TSK-04249,Audit Cloud Storage Cluster #42,Urgent,None,10,10,0,8.0,12.0,13.0,13.0
+TSK-01861,Review Quarterly Audit Report #98,Low,None,21,31,1,19.0,26.0,35.0,35.0
+TSK-03503,Deploy Performance Profiling #37,Medium,None,14,15,1,14.0,20.0,22.0,22.0
+TSK-02909,Deploy Performance Profiling #72,Medium,None,7,7,0,14.0,20.0,9.0,9.0
+TSK-00864,Refactor Security Patch #37,Medium,None,7,10,0,14.0,20.0,9.0,9.0
+TSK-03896,Design Security Patch #69,Medium,None,14,15,1,14.0,20.0,22.0,22.0
+TSK-01980,Implement Database Indexing #74,High,Weekly,5,2,0,2.0,4.0,3.0,5.0
+TSK-01536,Automate Database Indexing #37,High,Weekly,7,4,0,2.0,4.0,7.0,7.0
+TSK-02972,Design Cloud Storage Cluster #73,Low,None,6,9,1,19.0,26.0,10.0,10.0
+TSK-01446,Design Quarterly Audit Report #76,Low,Bi-weekly,9,11,1,13.0,15.0,11.0,11.0
+TSK-03732,Audit Performance Profiling #42,Medium,Daily,3,1,0,4.0,6.0,2.0,3.0
+TSK-02682,Optimize Billing Pipeline #71,Medium,None,18,21,1,14.0,20.0,28.0,28.0
+TSK-03368,Analyze Auth Service #62,Medium,None,8,11,0,14.0,20.0,9.0,9.0
+TSK-04342,Automate Quarterly Audit Report #44,Low,None,16,30,1,19.0,26.0,28.0,28.0
+TSK-00344,Deploy Database Indexing #51,Medium,None,17,25,0,14.0,20.0,27.0,27.0
+TSK-03788,Automate Security Patch #88,Medium,None,18,30,1,14.0,20.0,28.0,28.0
+TSK-03479,Optimize Quarterly Audit Report #44,High,None,5,3,0,11.0,16.0,5.0,5.0
+TSK-01468,Automate Dashboard UI #64,Medium,None,7,7,0,14.0,20.0,9.0,9.0
+TSK-00176,Audit Performance Profiling #82,Medium,None,6,7,1,14.0,20.0,8.0,8.0
+TSK-03740,Migrate Performance Profiling #35,High,Weekly,4,2,0,2.0,4.0,2.0,4.0
+TSK-03686,Analyze Quarterly Audit Report #35,Medium,None,5,5,0,14.0,20.0,6.0,6.0
+TSK-03312,Analyze Billing Pipeline #33,High,None,6,7,0,11.0,16.0,7.0,7.0
+TSK-04624,Review User Onboarding Flow #29,Low,None,8,10,1,19.0,26.0,12.0,12.0
+TSK-01510,Optimize Auth Service #23,Medium,None,11,13,1,14.0,20.0,16.0,16.0
+TSK-00515,Optimize User Onboarding Flow #61,High,None,8,8,0,11.0,16.0,10.0,10.0
+TSK-04905,Automate User Onboarding Flow #28,Medium,Weekly,4,2,0,4.0,6.0,3.0,4.0
+TSK-04238,Implement Auth Service #90,Medium,None,18,20,1,14.0,20.0,28.0,28.0
+TSK-03880,Optimize Cloud Storage Cluster #40,High,None,15,23,1,11.0,16.0,22.0,22.0
+TSK-04633,Refactor Database Indexing #79,Urgent,Weekly,3,1,0,1.0,3.0,1.0,3.0
+TSK-02077,Refactor Billing Pipeline #36,Medium,Bi-weekly,10,9,0,8.0,11.0,14.0,14.0
+TSK-03914,Migrate Quarterly Audit Report #92,Medium,None,12,13,1,14.0,20.0,17.0,17.0
+TSK-01897,Optimize Auth Service #50,Medium,None,9,8,0,14.0,20.0,11.0,11.0
+TSK-04910,Optimize User Onboarding Flow #89,Medium,Daily,7,6,0,4.0,6.0,6.0,7.0
+TSK-02135,Review Dashboard UI #60,Low,Weekly,7,8,1,7.0,9.0,8.0,8.0
+TSK-00293,Review Billing Pipeline #27,Low,Daily,7,7,0,7.0,10.0,8.0,8.0
+TSK-04875,Optimize Quarterly Audit Report #59,Medium,None,8,10,1,14.0,20.0,9.0,9.0
+TSK-04774,Refactor Cloud Storage Cluster #73,Medium,None,16,18,1,14.0,20.0,24.0,24.0
+TSK-00756,Implement Database Indexing #93,Medium,None,9,10,1,14.0,20.0,11.0,11.0
+TSK-00292,Design Performance Profiling #99,Medium,Daily,7,5,0,4.0,6.0,6.0,7.0
+TSK-02705,Audit Database Indexing #20,Medium,None,7,8,1,14.0,20.0,9.0,9.0
+TSK-01562,Automate Dashboard UI #38,Low,None,19,22,1,19.0,26.0,30.0,30.0
+TSK-04204,Automate Billing Pipeline #99,Medium,Bi-weekly,10,11,1,8.0,11.0,14.0,14.0
+TSK-00357,Design Quarterly Audit Report #15,Low,Daily,9,8,0,7.0,10.0,12.0,12.0
+TSK-01152,Deploy API Gateway #95,High,None,16,24,0,11.0,16.0,22.0,22.0
+TSK-04201,Optimize Security Patch #85,Medium,Monthly,10,12,0,9.0,11.0,11.0,11.0
+TSK-04202,Design Billing Pipeline #20,High,None,10,14,0,11.0,16.0,14.0,14.0
+TSK-04766,Refactor Database Indexing #32,Medium,None,7,7,0,14.0,20.0,9.0,9.0
+TSK-03283,Refactor Database Indexing #43,Low,None,11,14,1,19.0,26.0,19.0,19.0
+TSK-03242,Migrate Billing Pipeline #40,High,Daily,3,1,0,2.0,4.0,2.0,3.0
+TSK-02894,Review Quarterly Audit Report #22,Low,Bi-weekly,14,17,1,13.0,15.0,21.0,21.0
+TSK-04834,Audit Billing Pipeline #35,Low,None,14,17,1,19.0,26.0,24.0,24.0
+TSK-00981,Deploy Database Indexing #91,High,None,8,11,0,11.0,16.0,10.0,10.0
+TSK-02996,Design Performance Profiling #58,High,Bi-weekly,6,4,0,7.0,9.0,5.0,6.0
+TSK-04700,Review Database Indexing #72,Medium,Weekly,6,6,0,4.0,6.0,5.0,6.0
+TSK-01749,Audit User Onboarding Flow #24,Medium,Monthly,11,11,0,9.0,11.0,12.0,12.0
+TSK-01756,Audit Performance Profiling #21,Medium,None,18,26,1,14.0,20.0,28.0,28.0
+TSK-03903,Deploy API Gateway #50,Medium,None,8,7,0,14.0,20.0,9.0,9.0
+TSK-00853,Analyze API Gateway #13,Medium,Weekly,7,5,0,4.0,6.0,6.0,7.0
+TSK-02507,Optimize Security Patch #45,Medium,None,11,13,1,14.0,20.0,16.0,16.0
+TSK-04973,Design Performance Profiling #55,Medium,None,10,11,1,14.0,20.0,14.0,14.0
+TSK-02533,Review User Onboarding Flow #39,Urgent,None,7,5,0,8.0,12.0,7.0,7.0
+TSK-01251,Audit Database Indexing #21,Medium,Daily,5,3,0,4.0,6.0,4.0,5.0
+TSK-03341,Review User Onboarding Flow #59,Medium,Bi-weekly,9,8,0,8.0,11.0,10.0,10.0
+TSK-00625,Analyze Database Indexing #56,Low,Daily,10,16,0,7.0,10.0,11.0,11.0
+TSK-03073,Analyze Cloud Storage Cluster #80,High,None,10,10,0,11.0,16.0,14.0,14.0
+TSK-00025,Refactor Database Indexing #27,High,None,12,12,0,11.0,16.0,17.0,17.0
+TSK-03119,Refactor Auth Service #85,Medium,None,10,12,1,14.0,20.0,14.0,14.0
+TSK-04216,Analyze Auth Service #60,Medium,Weekly,6,7,0,4.0,6.0,5.0,6.0
+TSK-04394,Analyze Security Patch #43,High,Daily,5,1,0,2.0,4.0,3.0,5.0
+TSK-00339,Analyze Database Indexing #53,High,Weekly,5,2,0,2.0,4.0,3.0,5.0
+TSK-00571,Design Database Indexing #57,High,Daily,4,1,0,2.0,4.0,2.0,4.0
+TSK-02141,Migrate Auth Service #25,Medium,None,5,5,0,14.0,20.0,6.0,6.0
+TSK-03954,Automate Cloud Storage Cluster #98,Low,None,12,15,1,19.0,26.0,19.0,19.0
+TSK-03905,Deploy Quarterly Audit Report #32,Medium,Bi-weekly,8,8,0,8.0,11.0,8.0,8.0
+TSK-02387,Automate Database Indexing #68,Medium,None,7,8,1,14.0,20.0,9.0,9.0
+TSK-00397,Automate Dashboard UI #38,Urgent,None,6,5,0,8.0,12.0,6.0,6.0
+TSK-03348,Implement User Onboarding Flow #44,Medium,None,9,9,0,14.0,20.0,11.0,11.0
+TSK-01726,Review User Onboarding Flow #72,Urgent,None,8,7,0,8.0,12.0,10.0,10.0
+TSK-03437,Automate Cloud Storage Cluster #31,Medium,None,13,13,0,14.0,20.0,20.0,20.0
+TSK-01351,Audit Security Patch #81,Low,Weekly,6,5,0,7.0,9.0,7.0,7.0
+TSK-00949,Refactor Cloud Storage Cluster #87,High,None,4,4,0,11.0,16.0,3.0,4.0
+TSK-00173,Optimize User Onboarding Flow #71,Urgent,Daily,5,2,0,1.0,2.0,2.0,5.0
+TSK-01567,Refactor Database Indexing #54,High,None,11,15,0,11.0,16.0,16.0,16.0
+TSK-04030,Automate User Onboarding Flow #57,High,Daily,4,1,0,2.0,4.0,2.0,4.0
+TSK-02489,Review Performance Profiling #92,Medium,None,18,19,1,14.0,20.0,28.0,28.0
+TSK-01591,Optimize Quarterly Audit Report #90,High,None,9,11,0,11.0,16.0,12.0,12.0
+TSK-02548,Migrate Billing Pipeline #47,High,Weekly,6,3,0,2.0,4.0,4.0,6.0
+TSK-01380,Migrate User Onboarding Flow #63,Medium,Weekly,5,3,0,4.0,6.0,4.0,5.0
+TSK-03183,Refactor Database Indexing #20,Medium,Daily,8,8,0,4.0,6.0,8.0,8.0
+TSK-00598,Optimize Auth Service #40,Low,None,15,19,1,19.0,26.0,24.0,24.0
+TSK-00847,Migrate Security Patch #36,Urgent,None,5,3,0,8.0,12.0,5.0,5.0
+TSK-03542,Review Quarterly Audit Report #22,Low,None,12,20,1,19.0,26.0,19.0,19.0
+TSK-00137,Migrate Performance Profiling #90,Low,None,12,15,1,19.0,26.0,19.0,19.0
+TSK-03933,Optimize User Onboarding Flow #61,Medium,Weekly,4,3,0,4.0,6.0,3.0,4.0
+TSK-00677,Review Auth Service #47,Medium,None,13,22,1,14.0,20.0,20.0,20.0
+TSK-00267,Automate Database Indexing #68,High,Daily,4,1,0,2.0,4.0,2.0,4.0
+TSK-01839,Analyze Auth Service #22,High,Monthly,8,6,0,6.0,9.0,8.0,8.0
+TSK-04010,Automate Database Indexing #99,Urgent,Daily,6,1,0,1.0,2.0,4.0,6.0
+TSK-04793,Deploy Performance Profiling #85,Urgent,None,10,9,0,8.0,12.0,13.0,13.0
+TSK-03950,Analyze Auth Service #25,High,None,7,8,1,11.0,16.0,8.0,8.0
+TSK-00377,Deploy Database Indexing #19,Low,None,11,18,1,19.0,26.0,19.0,19.0
+TSK-01725,Optimize User Onboarding Flow #39,Urgent,Bi-weekly,6,4,0,4.0,6.0,3.0,6.0
+TSK-04648,Implement Performance Profiling #76,Medium,None,8,9,1,14.0,20.0,9.0,9.0
+TSK-04524,Migrate Database Indexing #82,High,None,12,11,0,11.0,16.0,17.0,17.0
+TSK-04833,Review Cloud Storage Cluster #77,High,None,15,16,1,11.0,16.0,22.0,22.0
+TSK-04264,Analyze Database Indexing #79,Low,Weekly,6,5,0,7.0,9.0,7.0,7.0
+TSK-03290,Design User Onboarding Flow #36,Low,None,7,9,1,19.0,26.0,11.0,11.0
+TSK-00766,Deploy Database Indexing #53,Medium,Daily,6,4,0,4.0,6.0,5.0,6.0
+TSK-02465,Deploy API Gateway #36,Medium,Weekly,4,2,0,4.0,6.0,3.0,4.0
+TSK-02241,Review API Gateway #10,Low,Daily,8,8,0,7.0,10.0,11.0,11.0
+TSK-01077,Optimize Billing Pipeline #67,High,None,10,14,0,11.0,16.0,14.0,14.0
+TSK-03254,Design Security Patch #42,Medium,None,18,26,1,14.0,20.0,28.0,28.0
+TSK-04471,Implement Billing Pipeline #20,Medium,None,12,14,1,14.0,20.0,17.0,17.0
+TSK-01538,Audit Billing Pipeline #66,Low,Weekly,9,9,0,7.0,9.0,11.0,11.0
+TSK-01005,Automate Billing Pipeline #26,Low,Daily,8,11,0,7.0,10.0,11.0,11.0
+TSK-03560,Audit Billing Pipeline #63,Medium,Bi-weekly,9,8,0,8.0,11.0,10.0,10.0
+TSK-02584,Review Quarterly Audit Report #77,High,Daily,4,1,0,2.0,4.0,2.0,4.0
+TSK-04827,Implement Database Indexing #84,Medium,None,15,16,1,14.0,20.0,23.0,23.0
+TSK-04998,Audit User Onboarding Flow #93,Low,Bi-weekly,8,9,1,13.0,15.0,13.0,13.0
+TSK-02109,Deploy User Onboarding Flow #84,Medium,None,7,5,0,14.0,20.0,9.0,9.0
+TSK-01922,Automate User Onboarding Flow #65,Medium,Bi-weekly,6,5,0,8.0,11.0,6.0,6.0
+TSK-04938,Implement Billing Pipeline #60,Low,Weekly,4,4,0,7.0,9.0,5.0,5.0
+TSK-04306,Design Performance Profiling #15,Medium,None,17,19,1,14.0,20.0,27.0,27.0
+TSK-04256,Migrate User Onboarding Flow #46,Low,None,20,34,1,19.0,26.0,34.0,34.0
+TSK-03142,Analyze Performance Profiling #90,Low,Bi-weekly,11,12,1,13.0,15.0,17.0,17.0
+TSK-01025,Design User Onboarding Flow #44,High,None,9,9,0,11.0,16.0,12.0,12.0
+TSK-03123,Deploy Auth Service #82,Low,None,10,12,1,19.0,26.0,16.0,16.0
+TSK-03158,Automate Security Patch #41,Low,None,17,28,1,19.0,26.0,28.0,28.0
+TSK-02038,Optimize Performance Profiling #48,High,None,7,7,0,11.0,16.0,8.0,8.0
+TSK-02778,Review Dashboard UI #38,Low,Weekly,4,3,0,7.0,9.0,5.0,5.0
+TSK-02280,Deploy Dashboard UI #96,High,None,15,17,1,11.0,16.0,22.0,22.0
+TSK-01927,Deploy Cloud Storage Cluster #48,Medium,Daily,5,4,0,4.0,6.0,4.0,5.0
+TSK-02582,Audit API Gateway #64,Medium,Daily,7,5,0,4.0,6.0,6.0,7.0
+TSK-04914,Deploy Auth Service #24,Medium,Bi-weekly,8,7,0,8.0,11.0,8.0,8.0
+TSK-00635,Refactor User Onboarding Flow #72,Low,Weekly,7,11,1,7.0,9.0,8.0,8.0
+TSK-04686,Implement User Onboarding Flow #36,Urgent,None,11,9,0,8.0,12.0,11.0,11.0
+TSK-00143,Deploy User Onboarding Flow #69,Medium,None,15,16,1,14.0,20.0,23.0,23.0
+TSK-04784,Automate Billing Pipeline #65,High,Weekly,4,2,0,2.0,4.0,2.0,4.0
+TSK-04274,Migrate User Onboarding Flow #34,Medium,None,11,13,1,14.0,20.0,16.0,16.0
+TSK-02793,Migrate API Gateway #51,Medium,Daily,8,7,0,4.0,6.0,8.0,8.0
+TSK-03570,Analyze API Gateway #94,High,None,7,8,1,11.0,16.0,8.0,8.0
+TSK-04287,Optimize Auth Service #91,Medium,None,9,13,1,14.0,20.0,11.0,11.0
+TSK-00001,Implement Database Indexing #41,Medium,Monthly,10,9,0,9.0,11.0,11.0,11.0
+TSK-01812,Optimize Quarterly Audit Report #43,Medium,None,11,16,0,14.0,20.0,16.0,16.0
+TSK-02461,Refactor Auth Service #86,Medium,None,11,11,0,14.0,20.0,16.0,16.0
+TSK-02558,Review Billing Pipeline #72,Low,None,11,20,1,19.0,26.0,19.0,19.0
+TSK-03991,Design Database Indexing #67,Medium,Daily,5,2,0,4.0,6.0,4.0,5.0
+TSK-04526,Audit Database Indexing #28,High,None,12,11,0,11.0,16.0,17.0,17.0
+TSK-02538,Implement Quarterly Audit Report #96,Medium,Daily,4,1,0,4.0,6.0,3.0,4.0
+TSK-04663,Implement Cloud Storage Cluster #44,High,Weekly,4,2,0,2.0,4.0,2.0,4.0
+TSK-02419,Review Billing Pipeline #45,Low,None,17,20,1,19.0,26.0,28.0,28.0
+TSK-03635,Review Security Patch #32,Medium,None,15,23,1,14.0,20.0,23.0,23.0
+TSK-02441,Migrate Performance Profiling #31,Medium,Bi-weekly,9,11,0,8.0,11.0,10.0,10.0
+TSK-04102,Implement User Onboarding Flow #44,Medium,None,14,14,0,14.0,20.0,22.0,22.0
+TSK-04631,Optimize Security Patch #97,Low,None,18,23,1,19.0,26.0,29.0,29.0
+TSK-01661,Review Cloud Storage Cluster #10,Low,None,21,25,1,19.0,26.0,35.0,35.0
+TSK-01500,Optimize Cloud Storage Cluster #48,Medium,None,9,11,1,14.0,20.0,11.0,11.0
+TSK-01101,Deploy User Onboarding Flow #16,Medium,None,11,11,0,14.0,20.0,16.0,16.0
+TSK-00320,Design API Gateway #45,High,None,5,4,0,11.0,16.0,5.0,5.0
+TSK-00763,Design Performance Profiling #91,Medium,None,15,16,1,14.0,20.0,23.0,23.0
+TSK-04188,Design API Gateway #81,Low,None,7,8,1,19.0,26.0,11.0,11.0
+TSK-00691,Refactor Quarterly Audit Report #50,High,Weekly,4,1,0,2.0,4.0,2.0,4.0
+TSK-01286,Deploy Cloud Storage Cluster #35,Medium,Weekly,8,6,0,4.0,6.0,8.0,8.0
+TSK-03061,Optimize Cloud Storage Cluster #76,Medium,None,18,28,1,14.0,20.0,28.0,28.0
+TSK-00062,Migrate Billing Pipeline #16,High,Bi-weekly,11,15,0,7.0,9.0,15.0,15.0
+TSK-03513,Migrate API Gateway #75,Medium,Daily,3,1,0,4.0,6.0,2.0,3.0
+TSK-01391,Migrate API Gateway #48,Low,None,20,33,1,19.0,26.0,34.0,34.0
+TSK-00902,Audit Dashboard UI #98,Low,Weekly,7,9,1,7.0,9.0,8.0,8.0
+TSK-01955,Design API Gateway #41,High,Daily,7,7,0,2.0,4.0,5.0,7.0
+TSK-00611,Refactor User Onboarding Flow #70,Medium,Weekly,8,6,0,4.0,6.0,8.0,8.0
+TSK-03733,Review Auth Service #99,Medium,None,15,20,0,14.0,20.0,23.0,23.0
+TSK-03563,Analyze Performance Profiling #70,Medium,None,10,11,1,14.0,20.0,14.0,14.0
+TSK-00998,Review User Onboarding Flow #48,High,None,15,16,1,11.0,16.0,22.0,22.0
+TSK-03382,Analyze Security Patch #67,Medium,None,8,12,0,14.0,20.0,9.0,9.0
+TSK-04459,Analyze Security Patch #27,Low,None,9,12,1,19.0,26.0,15.0,15.0
+TSK-00193,Deploy API Gateway #48,High,Daily,4,2,0,2.0,4.0,2.0,4.0
+TSK-01942,Analyze Security Patch #97,Urgent,Daily,4,1,0,1.0,2.0,1.0,4.0
+TSK-00395,Migrate Security Patch #12,High,Daily,4,1,0,2.0,4.0,2.0,4.0
+TSK-03189,Automate Dashboard UI #22,Medium,Weekly,6,4,0,4.0,6.0,5.0,6.0
+TSK-01266,Automate Billing Pipeline #99,Urgent,None,13,12,0,8.0,12.0,19.0,19.0
+TSK-04016,Automate Dashboard UI #10,High,None,5,3,0,11.0,16.0,5.0,5.0
+TSK-04103,Automate Quarterly Audit Report #77,Medium,Weekly,5,4,0,4.0,6.0,4.0,5.0
+TSK-01028,Audit Cloud Storage Cluster #35,Medium,None,18,25,0,14.0,20.0,28.0,28.0
+TSK-01628,Refactor Performance Profiling #61,Medium,None,11,16,0,14.0,20.0,16.0,16.0
+TSK-02673,Migrate Cloud Storage Cluster #98,Medium,None,7,10,1,14.0,20.0,9.0,9.0
+TSK-03626,Review Auth Service #54,Urgent,None,11,17,0,8.0,12.0,11.0,11.0
+TSK-02567,Refactor Dashboard UI #71,Urgent,None,11,15,0,8.0,12.0,11.0,11.0
+TSK-03544,Analyze Dashboard UI #99,High,None,15,15,0,11.0,16.0,22.0,22.0
+TSK-00816,Analyze Billing Pipeline #83,Low,None,7,10,1,19.0,26.0,11.0,11.0
+TSK-04143,Optimize Cloud Storage Cluster #61,Urgent,None,6,5,0,8.0,12.0,6.0,6.0
+TSK-04920,Audit Quarterly Audit Report #50,Medium,None,14,17,1,14.0,20.0,22.0,22.0
+TSK-00041,Implement Dashboard UI #82,Medium,None,12,13,1,14.0,20.0,17.0,17.0
+TSK-00534,Migrate Quarterly Audit Report #50,Medium,Daily,7,4,0,4.0,6.0,6.0,7.0
+TSK-04873,Refactor Database Indexing #91,High,None,7,8,1,11.0,16.0,8.0,8.0
+TSK-01076,Deploy Billing Pipeline #63,Medium,Weekly,4,4,0,4.0,6.0,3.0,4.0
+TSK-03106,Deploy Billing Pipeline #20,Medium,None,9,14,1,14.0,20.0,11.0,11.0
+TSK-00743,Audit User Onboarding Flow #46,High,Monthly,6,6,0,6.0,9.0,5.0,6.0
+TSK-04653,Design Performance Profiling #86,Low,None,15,17,1,19.0,26.0,24.0,24.0
+TSK-03169,Optimize API Gateway #78,Medium,None,5,6,1,14.0,20.0,6.0,6.0
+TSK-01187,Deploy Cloud Storage Cluster #25,Urgent,None,8,6,0,8.0,12.0,10.0,10.0
+TSK-00228,Automate Billing Pipeline #50,Low,Weekly,9,11,1,7.0,9.0,11.0,11.0
+TSK-03238,Optimize API Gateway #28,Medium,None,11,12,1,14.0,20.0,16.0,16.0
+TSK-04007,Optimize Quarterly Audit Report #22,Low,None,16,18,1,19.0,26.0,28.0,28.0
+TSK-02082,Automate Security Patch #46,Medium,None,6,7,1,14.0,20.0,8.0,8.0
+TSK-00358,Implement Performance Profiling #19,High,None,7,11,0,11.0,16.0,8.0,8.0
+TSK-02344,Design Dashboard UI #22,Low,Bi-weekly,7,6,0,13.0,15.0,8.0,8.0
+TSK-04815,Automate Auth Service #36,Low,Daily,8,10,0,7.0,10.0,11.0,11.0
+TSK-01382,Review Billing Pipeline #31,High,Weekly,5,3,0,2.0,4.0,3.0,5.0
+TSK-03612,Automate Quarterly Audit Report #84,Medium,Weekly,4,3,0,4.0,6.0,3.0,4.0
+TSK-02288,Automate Security Patch #20,Medium,None,6,5,0,14.0,20.0,8.0,8.0
+TSK-01022,Review Performance Profiling #58,Low,None,11,19,1,19.0,26.0,19.0,19.0
+TSK-04247,Deploy Cloud Storage Cluster #38,Medium,None,12,12,0,14.0,20.0,17.0,17.0
+TSK-03062,Refactor Quarterly Audit Report #69,Medium,Bi-weekly,7,5,0,8.0,11.0,8.0,8.0
+TSK-04486,Deploy Auth Service #85,Low,None,8,9,1,19.0,26.0,12.0,12.0
+TSK-03859,Refactor Cloud Storage Cluster #33,Medium,Monthly,7,7,0,9.0,11.0,8.0,8.0
+TSK-04706,Migrate Database Indexing #71,High,None,9,12,0,11.0,16.0,12.0,12.0
+TSK-03867,Deploy Performance Profiling #87,High,None,8,8,0,11.0,16.0,10.0,10.0
+TSK-04220,Audit Dashboard UI #69,Medium,None,10,14,1,14.0,20.0,14.0,14.0
+TSK-02124,Analyze Security Patch #48,Medium,None,17,25,0,14.0,20.0,27.0,27.0
+TSK-01487,Deploy Cloud Storage Cluster #94,Low,Weekly,5,5,0,7.0,9.0,6.0,6.0
+TSK-04046,Review Auth Service #34,Low,Monthly,11,13,1,14.0,18.0,19.0,19.0
+TSK-00440,Migrate Performance Profiling #42,Medium,Bi-weekly,8,13,0,8.0,11.0,8.0,8.0
+TSK-01882,Automate Billing Pipeline #82,High,Weekly,6,4,0,2.0,4.0,4.0,6.0
+TSK-03759,Implement Quarterly Audit Report #10,Medium,None,6,6,0,14.0,20.0,8.0,8.0
+TSK-04557,Optimize Performance Profiling #92,Low,Weekly,7,8,1,7.0,9.0,8.0,8.0
+TSK-00234,Automate Billing Pipeline #13,Medium,None,14,20,0,14.0,20.0,22.0,22.0
+TSK-01299,Migrate Auth Service #13,Low,None,18,29,1,19.0,26.0,29.0,29.0
+TSK-04149,Automate Dashboard UI #12,Medium,Daily,7,5,0,4.0,6.0,6.0,7.0
+TSK-04602,Deploy Security Patch #96,Medium,None,12,19,1,14.0,20.0,17.0,17.0
+TSK-02381,Audit Database Indexing #71,High,Weekly,6,5,0,2.0,4.0,4.0,6.0
+TSK-00487,Implement Cloud Storage Cluster #43,Medium,Weekly,8,11,0,4.0,6.0,8.0,8.0
+TSK-04691,Review Performance Profiling #91,Medium,Weekly,4,3,0,4.0,6.0,3.0,4.0
+TSK-03096,Optimize Performance Profiling #94,Urgent,None,10,9,0,8.0,12.0,13.0,13.0
+TSK-02464,Automate Database Indexing #58,Urgent,None,11,13,0,8.0,12.0,11.0,11.0
+TSK-01708,Review Database Indexing #52,Low,Daily,4,3,0,7.0,10.0,4.0,4.0
+TSK-02041,Implement Dashboard UI #13,Low,None,20,24,1,19.0,26.0,34.0,34.0
+TSK-00600,Automate Cloud Storage Cluster #96,Medium,None,14,16,1,14.0,20.0,22.0,22.0
+TSK-00662,Review Dashboard UI #19,Low,None,8,10,1,19.0,26.0,12.0,12.0
+TSK-00442,Deploy Database Indexing #25,Low,Bi-weekly,9,10,1,13.0,15.0,11.0,11.0
+TSK-00842,Analyze Security Patch #60,Medium,Monthly,10,10,0,9.0,11.0,11.0,11.0
+TSK-02193,Design Cloud Storage Cluster #26,Low,None,16,19,1,19.0,26.0,28.0,28.0
+TSK-00511,Review User Onboarding Flow #67,Low,None,18,21,1,19.0,26.0,29.0,29.0
+TSK-00195,Implement User Onboarding Flow #47,High,Daily,3,1,0,2.0,4.0,2.0,3.0
+TSK-00299,Implement Security Patch #37,Low,Daily,7,6,0,7.0,10.0,8.0,8.0
+TSK-04371,Design Database Indexing #86,Low,Weekly,5,5,0,7.0,9.0,6.0,6.0
+TSK-03006,Design Performance Profiling #64,High,Bi-weekly,6,4,0,7.0,9.0,5.0,6.0
+TSK-03128,Design Database Indexing #45,Medium,Weekly,7,6,0,4.0,6.0,6.0,7.0
+TSK-02550,Implement Cloud Storage Cluster #60,Low,Weekly,6,6,0,7.0,9.0,7.0,7.0
+TSK-02245,Implement Auth Service #35,Medium,None,16,17,1,14.0,20.0,24.0,24.0
+TSK-01296,Refactor Dashboard UI #94,Urgent,None,7,4,0,8.0,12.0,7.0,7.0
+TSK-02824,Automate Quarterly Audit Report #86,Medium,Weekly,4,4,0,4.0,6.0,3.0,4.0
+TSK-01243,Deploy Billing Pipeline #75,Medium,None,17,18,1,14.0,20.0,27.0,27.0
+TSK-03369,Implement Quarterly Audit Report #94,Urgent,Daily,4,1,0,1.0,2.0,1.0,4.0
+TSK-04655,Optimize Dashboard UI #44,Medium,Weekly,6,4,0,4.0,6.0,5.0,6.0
+TSK-04282,Implement Security Patch #93,Low,Daily,7,7,0,7.0,10.0,8.0,8.0
+TSK-04809,Design Auth Service #46,Low,Weekly,5,5,0,7.0,9.0,6.0,6.0
+TSK-00978,Implement User Onboarding Flow #94,Medium,Monthly,10,10,0,9.0,11.0,11.0,11.0
+TSK-03296,Implement API Gateway #63,Low,Monthly,9,9,0,14.0,18.0,13.0,13.0
+TSK-02330,Deploy Performance Profiling #72,Low,None,18,20,1,19.0,26.0,29.0,29.0
+TSK-02145,Implement Security Patch #65,Low,None,21,26,1,19.0,26.0,35.0,35.0
+TSK-01140,Refactor Quarterly Audit Report #79,High,None,5,3,0,11.0,16.0,5.0,5.0
+TSK-04777,Deploy User Onboarding Flow #51,Urgent,Weekly,3,1,0,1.0,3.0,1.0,3.0
+TSK-02777,Migrate Cloud Storage Cluster #14,Urgent,Bi-weekly,7,4,0,4.0,6.0,4.0,7.0
+TSK-01435,Analyze Quarterly Audit Report #39,Medium,None,9,9,0,14.0,20.0,11.0,11.0
+TSK-02467,Analyze API Gateway #12,High,None,8,7,0,11.0,16.0,10.0,10.0
+TSK-02183,Review API Gateway #99,Medium,Weekly,6,5,0,4.0,6.0,5.0,6.0
+TSK-01910,Audit Quarterly Audit Report #61,Medium,None,10,15,1,14.0,20.0,14.0,14.0
+TSK-04771,Implement Cloud Storage Cluster #34,Medium,None,16,22,1,14.0,20.0,24.0,24.0
+TSK-03113,Review Security Patch #26,Medium,Daily,3,1,0,4.0,6.0,2.0,3.0
+TSK-02998,Analyze Performance Profiling #66,High,Weekly,4,1,0,2.0,4.0,2.0,4.0
+TSK-03386,Audit Quarterly Audit Report #78,High,None,6,4,0,11.0,16.0,7.0,7.0
+TSK-03794,Automate Security Patch #32,High,Bi-weekly,10,10,0,7.0,9.0,10.0,10.0
+TSK-00591,Migrate API Gateway #93,Urgent,Bi-weekly,7,4,0,4.0,6.0,4.0,7.0
+TSK-01464,Audit Auth Service #62,Low,Weekly,8,10,1,7.0,9.0,12.0,12.0
+TSK-00270,Review Database Indexing #68,Medium,None,16,26,1,14.0,20.0,24.0,24.0
+TSK-02365,Analyze Dashboard UI #29,Medium,None,13,13,0,14.0,20.0,20.0,20.0
+TSK-01268,Review Cloud Storage Cluster #22,Medium,Weekly,7,4,0,4.0,6.0,6.0,7.0
+TSK-01084,Analyze Quarterly Audit Report #53,Medium,None,12,13,1,14.0,20.0,17.0,17.0
+TSK-03685,Analyze Performance Profiling #21,Medium,None,11,12,1,14.0,20.0,16.0,16.0
+TSK-04781,Review Billing Pipeline #56,Medium,None,12,13,1,14.0,20.0,17.0,17.0
+TSK-04404,Analyze Database Indexing #52,Low,Daily,7,7,0,7.0,10.0,8.0,8.0
+TSK-03224,Analyze Dashboard UI #35,Medium,None,15,16,1,14.0,20.0,23.0,23.0
+TSK-00696,Automate Database Indexing #98,High,Weekly,3,1,0,2.0,4.0,1.0,3.0
+TSK-00564,Review Billing Pipeline #33,Medium,Monthly,10,11,1,9.0,11.0,11.0,11.0
+TSK-03796,Refactor API Gateway #63,Medium,None,6,7,1,14.0,20.0,8.0,8.0
+TSK-01762,Review Performance Profiling #92,Low,None,10,12,1,19.0,26.0,16.0,16.0
+TSK-04142,Migrate Performance Profiling #92,Medium,None,8,11,0,14.0,20.0,9.0,9.0
+TSK-01190,Review Auth Service #41,Low,None,18,31,1,19.0,26.0,29.0,29.0
+TSK-04773,Audit Cloud Storage Cluster #86,Medium,None,10,12,1,14.0,20.0,14.0,14.0
+TSK-04926,Refactor Auth Service #47,Low,None,20,23,1,19.0,26.0,34.0,34.0
+TSK-00709,Implement Performance Profiling #23,Medium,None,12,12,0,14.0,20.0,17.0,17.0
+TSK-00478,Refactor Quarterly Audit Report #74,High,Daily,5,1,0,2.0,4.0,3.0,5.0
+TSK-00786,Design Cloud Storage Cluster #59,Low,None,21,36,1,19.0,26.0,35.0,35.0
+TSK-02751,Refactor Auth Service #21,High,None,6,5,0,11.0,16.0,7.0,7.0
+TSK-02470,Migrate Database Indexing #46,High,None,14,14,0,11.0,16.0,21.0,21.0
+TSK-03753,Implement Performance Profiling #18,Medium,None,7,10,0,14.0,20.0,9.0,9.0
+TSK-03487,Analyze Security Patch #13,Medium,None,8,11,0,14.0,20.0,9.0,9.0
+TSK-02943,Optimize Performance Profiling #79,Medium,Weekly,7,7,0,4.0,6.0,6.0,7.0
+TSK-00616,Design Performance Profiling #57,Medium,Weekly,4,2,0,4.0,6.0,3.0,4.0
+TSK-03069,Analyze API Gateway #66,High,None,7,5,0,11.0,16.0,8.0,8.0
+TSK-01720,Analyze Dashboard UI #52,Medium,Weekly,8,7,0,4.0,6.0,8.0,8.0
+TSK-00288,Automate Security Patch #96,Low,None,15,17,1,19.0,26.0,24.0,24.0
+TSK-04305,Design Billing Pipeline #85,Medium,None,8,8,0,14.0,20.0,9.0,9.0
+TSK-01334,Refactor Dashboard UI #42,High,None,7,7,0,11.0,16.0,8.0,8.0
+TSK-00690,Optimize Dashboard UI #71,Medium,Monthly,12,12,0,9.0,11.0,16.0,16.0
+TSK-01013,Analyze Performance Profiling #76,Medium,None,15,24,1,14.0,20.0,23.0,23.0
+TSK-02008,Audit Auth Service #92,Low,None,20,23,1,19.0,26.0,34.0,34.0
+TSK-02057,Automate Quarterly Audit Report #12,Medium,None,13,15,1,14.0,20.0,20.0,20.0
+TSK-04942,Refactor Database Indexing #33,Low,None,21,38,1,19.0,26.0,35.0,35.0
+TSK-01136,Deploy User Onboarding Flow #23,High,Weekly,5,2,0,2.0,4.0,3.0,5.0
+TSK-03021,Migrate Performance Profiling #26,High,None,6,5,0,11.0,16.0,7.0,7.0
+TSK-00450,Refactor Performance Profiling #54,Medium,None,12,13,1,14.0,20.0,17.0,17.0
+TSK-02177,Refactor Auth Service #87,Low,None,8,14,1,19.0,26.0,12.0,12.0
+TSK-04446,Review Database Indexing #30,Medium,Bi-weekly,8,8,0,8.0,11.0,8.0,8.0
+TSK-03417,Automate Auth Service #47,Medium,Monthly,7,10,0,9.0,11.0,8.0,8.0
+TSK-00721,Review Auth Service #37,Low,None,8,10,1,19.0,26.0,12.0,12.0
+TSK-03586,Refactor Security Patch #49,Low,None,14,23,1,19.0,26.0,24.0,24.0
+TSK-00857,Refactor Dashboard UI #61,High,None,9,9,0,11.0,16.0,12.0,12.0
+TSK-02422,Implement Auth Service #44,Low,None,7,11,1,19.0,26.0,11.0,11.0
+TSK-00353,Refactor Database Indexing #47,Low,None,17,29,1,19.0,26.0,28.0,28.0
+TSK-03346,Deploy Auth Service #86,Low,None,13,15,1,19.0,26.0,21.0,21.0
+TSK-04722,Review Billing Pipeline #72,High,None,15,24,0,11.0,16.0,22.0,22.0
+TSK-02980,Migrate User Onboarding Flow #36,High,Daily,4,1,0,2.0,4.0,2.0,4.0
+TSK-03990,Audit API Gateway #97,Medium,None,6,6,0,14.0,20.0,8.0,8.0
+TSK-02505,Audit API Gateway #48,Low,None,14,24,1,19.0,26.0,24.0,24.0
+TSK-04649,Review User Onboarding Flow #51,High,None,12,12,0,11.0,16.0,17.0,17.0
+TSK-01630,Review Quarterly Audit Report #70,Medium,None,12,18,0,14.0,20.0,17.0,17.0
+TSK-03842,Migrate Database Indexing #37,High,Daily,6,3,0,2.0,4.0,5.0,6.0
+TSK-00396,Analyze API Gateway #37,Urgent,None,6,5,0,8.0,12.0,6.0,6.0
+TSK-01326,Implement User Onboarding Flow #12,Medium,None,7,8,1,14.0,20.0,9.0,9.0
+TSK-03352,Migrate Quarterly Audit Report #41,Medium,Weekly,6,8,0,4.0,6.0,5.0,6.0
+TSK-00630,Analyze API Gateway #35,Low,None,14,18,1,19.0,26.0,24.0,24.0
+TSK-00917,Analyze Database Indexing #40,High,None,15,16,1,11.0,16.0,22.0,22.0
+TSK-04343,Automate Dashboard UI #66,Medium,Daily,4,2,0,4.0,6.0,3.0,4.0
+TSK-01368,Audit Billing Pipeline #72,Medium,None,12,13,1,14.0,20.0,17.0,17.0
+TSK-02871,Design Security Patch #36,Low,Daily,6,7,1,7.0,10.0,7.0,7.0
+TSK-02811,Design Security Patch #54,Medium,Weekly,7,8,0,4.0,6.0,6.0,7.0
+TSK-01680,Automate Cloud Storage Cluster #15,Medium,None,7,8,1,14.0,20.0,9.0,9.0
+TSK-03772,Audit Quarterly Audit Report #63,Medium,None,6,6,0,14.0,20.0,8.0,8.0
+TSK-04820,Optimize Billing Pipeline #77,High,Bi-weekly,7,5,0,7.0,9.0,7.0,7.0
+TSK-00802,Migrate Dashboard UI #29,Medium,Daily,7,5,0,4.0,6.0,6.0,7.0
+TSK-03528,Deploy Security Patch #39,Low,Daily,9,12,0,7.0,10.0,12.0,12.0
+TSK-04737,Optimize Performance Profiling #76,Urgent,None,9,9,0,8.0,12.0,10.0,10.0
+TSK-04123,Analyze API Gateway #39,Medium,None,6,8,1,14.0,20.0,8.0,8.0
+TSK-03811,Migrate Database Indexing #76,High,None,8,13,1,11.0,16.0,10.0,10.0
+TSK-03565,Optimize Billing Pipeline #71,Low,None,9,10,1,19.0,26.0,15.0,15.0
+TSK-04794,Deploy Database Indexing #64,Low,None,21,36,1,19.0,26.0,35.0,35.0
+TSK-04735,Migrate Dashboard UI #32,High,None,11,15,0,11.0,16.0,16.0,16.0
+TSK-03258,Automate Cloud Storage Cluster #90,Medium,None,14,15,1,14.0,20.0,22.0,22.0
+TSK-03244,Analyze User Onboarding Flow #50,Low,None,6,7,1,19.0,26.0,10.0,10.0
+TSK-02874,Deploy Quarterly Audit Report #67,Medium,None,5,7,0,14.0,20.0,6.0,6.0
+TSK-04420,Analyze Performance Profiling #76,Medium,Daily,5,3,0,4.0,6.0,4.0,5.0

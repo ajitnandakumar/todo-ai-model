@@ -1,0 +1,7 @@
+history_key,test_tasks_with_history,median_past_matches,variant,mae_likely_days,pinball_p50,pinball_p80,coverage_safe,mean_suggested_lead,mean_days_late_if_missed
+exact Task Name,368,1.0000,model only,3.7582,1.8791,1.3848,0.8288,14.8777,3.6825
+exact Task Name,368,1.0000,model + history blend,3.9728,1.9908,1.4799,0.8234,14.6739,4.3385
+verb + component,1000,39.0000,model only,3.6420,1.8210,1.4012,0.8310,14.6840,3.7692
+verb + component,1000,39.0000,model + history blend,5.3000,2.6557,2.2510,0.8240,16.6030,6.2670
+verb + component + priority + repeat,865,4.0000,model only,3.8960,1.9480,1.5045,0.8254,15.5838,3.9735
+verb + component + priority + repeat,865,4.0000,model + history blend,4.0497,2.0346,1.5616,0.8173,15.6382,4.0506

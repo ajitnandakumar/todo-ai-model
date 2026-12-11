@@ -1,0 +1,5 @@
+mode,model,mae_likely_days,pinball_p50,pinball_p80,coverage_safe,mean_suggested_lead,mean_days_late_if_missed,coverage_original_due,share_deadlines_moved,mean_days_added_when_moved
+mode1,Baseline: group quantile (priority x repeat),3.6420,1.8210,1.4012,0.8310,14.6840,3.7692,0.5040,,
+mode2,Baseline: group quantile (priority x repeat x lead),1.7000,0.8480,0.6622,0.8300,12.6690,1.7706,0.5040,,
+reference,Original Due Date (what users chose),2.6190,1.3095,1.7166,0.5040,9.5060,4.0081,0.5040,,
+mode2,"Mode 2 recommendation = max(user due, P80)",,,,0.8540,12.9950,,0.5040,0.6950,5.0201

@@ -1,0 +1,69 @@
+column,timing,description
+Task ID,id,Identifier / raw date
+Task Creation Date,id,Identifier / raw date
+Due Date,id,Identifier / raw date
+Date Shifted,shift,Raw shift column
+Date Completed,outcome,Outcome - never use as an input
+Repeated Task,creation,Original creation-time column
+Deadline,shift,Raw shift column
+Actual Complete Date,outcome,Outcome - never use as an input
+Priority,creation,Original creation-time column
+Task Name,id,Identifier / raw date
+Category,creation,Original creation-time column
+is_repeated,creation,Original creation-time column
+allocated_lead_days,creation,Original creation-time column
+is_shifted,shift,Raw shift column
+shift_count,shift,Raw shift column
+shift_days,shift,Raw shift column
+Shift Reason,shift,Raw shift column
+completion_difference_days,outcome,Outcome - never use as an input
+actual_duration_days,outcome,Outcome - never use as an input
+is_delayed,outcome,Outcome - never use as an input
+delay_status,outcome,Outcome - never use as an input
+verb,creation,Original creation-time column
+component,creation,Original creation-time column
+num,id,Identifier / raw date
+priority_level,creation,Priority as ordinal 1=Low .. 4=Urgent
+repeat_period_days,creation,Recurrence period in days (0 = one-off)
+is_repeated_flag,creation,1 if recurring task
+lead_band,creation,allocated_lead_days binned
+lead_per_priority,creation,Lead days divided by priority level (urgent tasks with long leads stand out)
+lead_vs_repeat_period,creation,Lead days / recurrence period (>1 means deadline is longer than the cycle)
+created_month,creation,Month of creation (1-12)
+created_quarter,creation,Quarter of creation
+created_weekday,creation,Weekday of creation (0=Mon)
+due_weekday,creation,Weekday of original due date (0=Mon)
+due_on_weekend,creation,1 if original due date is Sat/Sun
+due_crosses_year_end,creation,1 if due date falls in the next calendar year (holiday period)
+business_days_lead,creation,Mon-Fri days between creation and original due date
+open_tasks_at_creation,creation,"Number of other tasks open (created, not completed) on the creation date"
+open_tasks_due_before_mine,creation,Open tasks whose due date falls between my creation and my due date (competing deadlines)
+tasks_created_same_day,creation,Other tasks created on the same date
+name_prior_count,creation,Earlier tasks with same exact Task Name
+name_known_count,creation,Earlier tasks with same exact Task Name already completed
+name_hist_delay_rate,creation,Smoothed delay rate of completed earlier tasks with same exact Task Name (m=10)
+name_hist_mean_duration,creation,Mean actual_duration_days of completed earlier tasks with same exact Task Name (NaN if none)
+vc_prior_count,creation,Earlier tasks with same verb + component
+vc_known_count,creation,Earlier tasks with same verb + component already completed
+vc_hist_delay_rate,creation,Smoothed delay rate of completed earlier tasks with same verb + component (m=10)
+vc_hist_mean_duration,creation,Mean actual_duration_days of completed earlier tasks with same verb + component (NaN if none)
+verb_prior_count,creation,Earlier tasks with same verb
+verb_known_count,creation,Earlier tasks with same verb already completed
+verb_hist_delay_rate,creation,Smoothed delay rate of completed earlier tasks with same verb (m=10)
+verb_hist_mean_duration,creation,Mean actual_duration_days of completed earlier tasks with same verb (NaN if none)
+comp_prior_count,creation,Earlier tasks with same component
+comp_known_count,creation,Earlier tasks with same component already completed
+comp_hist_delay_rate,creation,Smoothed delay rate of completed earlier tasks with same component (m=10)
+comp_hist_mean_duration,creation,Mean actual_duration_days of completed earlier tasks with same component (NaN if none)
+cat_prior_count,creation,Earlier tasks with same Category
+cat_known_count,creation,Earlier tasks with same Category already completed
+cat_hist_delay_rate,creation,Smoothed delay rate of completed earlier tasks with same Category (m=10)
+cat_hist_mean_duration,creation,Mean actual_duration_days of completed earlier tasks with same Category (NaN if none)
+catpri_prior_count,creation,Earlier tasks with same Category + Priority
+catpri_known_count,creation,Earlier tasks with same Category + Priority already completed
+catpri_hist_delay_rate,creation,Smoothed delay rate of completed earlier tasks with same Category + Priority (m=10)
+catpri_hist_mean_duration,creation,Mean actual_duration_days of completed earlier tasks with same Category + Priority (NaN if none)
+shift_reason,shift,Reason for the deadline shift ('None' if not shifted)
+shift_ratio,shift,Extra days granted as a share of original lead time
+final_lead_days,shift,Days from creation to the final deadline
+late_vs_original_due,outcome,1 if completed after ORIGINAL due date (alternative target)
