@@ -7,7 +7,7 @@ Outputs (in analysis/):
   eda_partial_correlations.csv does a feature add anything beyond lead time, priority and repeat?
   figures/fig*.png             charts
 
-Run from the Dataset folder:  python analysis/03_eda.py
+Run from the repo root:  python sandbox/EXP-001-spike-delay-final-deadline/analysis/03_eda.py
 """
 import textwrap
 from pathlib import Path

@@ -67,4 +67,4 @@ The two rules agree for 13 of the 20 priority × repeat combinations. Where they
 5. **Test it:** give similar tasks tighter or looser deadlines at random, to learn whether tighter deadlines really cut delays.
 
 ---
-*How to reproduce:* run the scripts in `analysis/` in order, `01_data_audit.py` through `06_score_task.py`. `06_score_task.py` contains `score_task()`, which returns the risk, both deadline suggestions and similar past tasks for a new task. All charts are in `analysis/figures/`.
+*How to reproduce:* run the scripts in `analysis/` in order, `01_data_audit.py` through `06_score_task.py`. `06_score_task.py` contains `score_task()`, which returns the risk, both deadline suggestions and similar past tasks for a new task. All charts are in `analysis/figures/`. Commands, run from the repo root: see `README.md` in this folder.

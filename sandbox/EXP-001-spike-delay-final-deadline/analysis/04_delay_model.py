@@ -13,7 +13,7 @@ Outputs (analysis/):
   model_permutation_importance.csv, model_error_analysis.csv, model_test_predictions.csv,
   models/delay_model_A.joblib, models/delay_model_B.joblib, figures/fig11-fig14
 
-Run from the Dataset folder:  python analysis/04_delay_model.py
+Run from the repo root:  python sandbox/EXP-001-spike-delay-final-deadline/analysis/04_delay_model.py
 """
 import json
 import warnings

@@ -4,7 +4,7 @@
     {
       "name": "todo-app",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "todo_app"],
+      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "viewer"],
       "port": 8765
     }
   ]
