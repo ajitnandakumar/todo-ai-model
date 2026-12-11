@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Spec | `VIEW-001_SPEC.md` v0.1 |
+| Spec | `VIEW-001_SPEC.md` v0.2 |
 | Branch | `viewer/advice` |
 | Dates | {start} – {end} |
 | Status | not started |

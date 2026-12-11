@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | v0.1 |
+| Version | v0.2 |
 | Date | 2026-12-12 |
 | Status | Iteration 1: **ready to build** |
 | Owner | The Human (decides) |
@@ -57,13 +57,13 @@ The person's date stays the target. Behaviour must equal EXP-003's `advise()` ex
 
 | ID | Item |
 |---|---|
-| V-01 | **Pack format 2**, produced by a new script `viewer/tools/export_pack.py` (run from the repo root): the EXP-002 delay model as a formula (intercept, one-hot weights per category, numeric means/scales/weights, cut-off), the EXP-003 plan-for table, the observed lead range (3–21), the A-02 to A-05 message texts, a name, a version (date and time), the source experiments, and test cases with Python's answers. It writes `viewer/model-pack.json` and `viewer/model-pack.js` |
+| V-01 | **Pack format 2**, produced by a new script `viewer/tools/export_pack.py` (run from the repo root): the EXP-002 delay model as a formula (intercept, one-hot weights per category, numeric means/scales/weights, cut-off), the EXP-003 plan-for table, the observed lead range (3–21), the A-02 to A-05 message texts, a name, a version (date and time), the source experiments, test metrics (AUC, recall, precision at the cut-off, from the proven test predictions) for the header, and test cases with Python's answers. It writes `viewer/model-pack.json` and `viewer/model-pack.js` |
 | V-02 | **Model rebuilt and proven:** the export script fits the model as EXP-002 did (copy the code; do not import EXP-002) and checks its test predictions against EXP-002's `test_predictions.csv` at 6 decimals; it stops if they differ |
 | V-03 | **Test cases from the reference:** the export script calls EXP-003's `advise()` (imported read-only from its `src/` folder, as the test oracle) for every priority × recurrence × lead 0–30 (created 2026-01-01; lead 0 expects the A-00 error), and stores risk, flagged, likely finish, plan-for, fallback level, similar count, extrapolated flag and message |
 | V-04 | **Engine** (`model-engine.js`): `TaskModel.advise(pack, task)` implementing A-00 to A-05 from the pack, plus `riskCurve` for the chart; `selfTest(pack)` compares every stored test case (risk to 1e-9; every other field exactly). It rejects a pack whose format is not 2 with a clear message. EXP-001's Rule A / Rule B and the shift model are removed |
-| V-05 | **New-task panel** (`app.js`, `index.html`, `styles.css`): the due date is needed for advice (no date → a prompt to pick one, and the what-if chart). Shows: the advice message; the risk as a percentage with its band, except under A-02; the likely finish and plan-for dates when present, labelled as how similar tasks went; the A-05 note; the number of similar tasks. The what-if chart shows risk by deadline length with the 3–21 range shaded and a marker for the chosen date; moving the slider sets the due date. Rule A / Rule B cards, the conflict callout and the shift re-score are removed |
-| V-06 | **Task list:** each open task shows its risk (or "outside the data" under A-02) and its plan-for date when flagged. "Move deadline" stays, but records the move as a **missed original date** (no re-score, no shift model). Completed tasks are judged against the **original** due date; "predictions right" compares the flag at creation with "missed the original date" |
-| V-07 | **Stored data:** tasks saved by the old viewer are kept and re-scored with the new pack; a stored pack of format 1 is dropped and the built-in pack used, with a one-line notice |
+| V-05 | **New-task panel** (`app.js`, `index.html`, `styles.css`): the due date is needed for advice (no date → a prompt to pick one, and the what-if chart). Shows: the advice message; the risk as a percentage with its band, except under A-02; the likely finish and plan-for dates **only under A-04 with a plan-for date after the due date**, labelled as how similar tasks went (never next to "Your date looks realistic."); the A-05 note; the number of similar tasks. The what-if chart shows risk by deadline length with the 3–21 range shaded and a marker for the chosen date; moving the slider sets the due date. Rule A / Rule B cards, the conflict callout, the shift re-score, the name-based similar-task card and the task-name suggestions are removed |
+| V-06 | **Task list:** each open task shows its risk (or "outside the data" under A-02) and its plan-for date when flagged. "Move deadline" stays, but records the move as a **missed original date** (no re-score, no shift model); after a move, days left count to the moved date and the card is marked "original date missed". Completed tasks are judged against the **original** due date; "predictions right" compares the flag at creation with "missed the original date" |
+| V-07 | **Stored data:** tasks saved by the old viewer are kept and re-scored with the new pack at their creation and original due dates (their stored risk and flag are replaced); a stored pack of format 1 is dropped and the built-in pack used, with a one-line notice |
 | V-08 | `viewer/README.md` and `viewer/tests/run-tests.js` updated to the new pack and behaviour |
 
 ### 3.2 Out of scope (do NOT build)
@@ -115,4 +115,5 @@ Proposed order; the plan may change it, with a reason. Stop after each with evid
 
 | Version | Date | Change |
 |---|---|---|
+| v0.2 | 2026-12-12 | Changed in place after plan review, before any build (docs session, under the Human's standing instruction): dates shown only under A-04; name-based similar tasks and name suggestions removed; old tasks re-scored; after a move, days left follow the moved date; test metrics in the pack |
 | v0.1 | 2026-12-12 | Initial spec |
