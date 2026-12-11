@@ -1,0 +1,5 @@
+variant,n,share_met
+"R-05 rounded P80, all served tasks",1000,0.8540
+"R-05 rounded P80, level-1 tasks only",978,0.8538
+"raw P80, level-1 tasks only",978,0.8384
+"raw P80, level-1 window, every test task (any n)",1000,0.8380

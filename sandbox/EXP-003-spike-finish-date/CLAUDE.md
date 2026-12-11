@@ -9,6 +9,6 @@
 - Fill `EXP-003_REPORT.md` at the end of every step, in that step's commit. Keep its structure and the notes in italics.
 - EXP-001 and EXP-002 (`../EXP-001-…/`, `../EXP-002-…/`) are read only. Copy code from them; never edit them.
 - Never use completion or shift columns as model inputs (spec §2).
-- The advice must never suggest that a longer deadline would make the task finish on time (spec A-03).
+- The advice must never suggest that a longer deadline would make the task finish on time (spec AS-03).
 - No absolute path or personal data in any file or printed output.
 - Commands must work in PowerShell, run from the repo root. Never push.

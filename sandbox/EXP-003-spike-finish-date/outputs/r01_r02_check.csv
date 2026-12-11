@@ -1,0 +1,2 @@
+n_train,n_test,test_ids_equal_split_ids,train_ids_equal_split_ids,test_order_equal_predictions,n_equal_at_6dp,max_raw_diff,r02_pass,cutoff,same_flag_as_stored
+4000,1000,True,True,True,1000,4.990797423e-07,True,0.337942,1000
