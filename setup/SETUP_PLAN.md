@@ -5,7 +5,7 @@ The spec governs on any conflict. In case of conflict stop and raise it with the
 | Field | Value |
 |---|---|
 | Spec | `SETUP_SPEC.md` v0.2 |
-| Status | active |
+| Status | complete |
 | Branch | `build/setup` |
 
 `EXP` = `sandbox/EXP-001-spike-delay-final-deadline`. All commands run from the repo root in PowerShell.

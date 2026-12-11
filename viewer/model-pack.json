@@ -1,7 +1,7 @@
 {
  "pack_format": 1,
  "name": "Task delay model - logistic regression (priority, repeat, lead time)",
- "version": "2026-11-14 18:03",
+ "version": "2026-12-12 00:10",
  "trained_on": "To-Do List DataSet - Sheet1.csv (2025, 4,000 training tasks)",
  "test_metrics": {
   "roc_auc": 0.935,
