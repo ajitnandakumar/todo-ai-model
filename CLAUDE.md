@@ -4,7 +4,7 @@
 
 **Not here:** the real to-do app. It is built in another repo. This repo is the model lab and its viewer.
 
-**Current stage:** repo setup (restructure into the layout below). Then EXP-002.
+**Current stage:** repo setup done (layout below). Next: EXP-002.
 
 ## Working style
 
