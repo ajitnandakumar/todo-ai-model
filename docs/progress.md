@@ -53,5 +53,5 @@ _(AI agent instruction: update the checkboxes `[ ]` pending, `[~]` active, `[x]`
 
 _(AI agent instruction: add a 1–2 sentence entry at the end of every work session, newest first.)_
 
-- [2026-12-11] Repo set up: git, first commit `6bd8781` pushed by Ajit. On `build/setup` the docs session wrote root `CLAUDE.md`, `README.md`, `decisions.md` v0.1 (back-filled from the first session), this file, the report template, the EXP-001 spec (after the fact) and the setup spec with its empty report.
+- [2026-12-11] Repo set up: git, first commit `6bd8781` pushed by the Human. On `build/setup` the docs session wrote root `CLAUDE.md`, `README.md`, `decisions.md` v0.1 (back-filled from the first session), this file, the report template, the EXP-001 spec (after the fact) and the setup spec with its empty report.
 - [2026-11-14 to 2026-12-11] First session (before this repo): EXP-001 phases 1–6, the course report, and the browser viewer with a JavaScript model engine (240/240 parity with Python). Later discussions: delay vs the original due date (ML-07), target date and plan-for date (DL-04), repo layout (RP-02).

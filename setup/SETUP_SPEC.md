@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| Version | v0.1 |
-| Date | 2026-12-11 |
+| Version | v0.2 |
+| Date | 2026-12-12 |
 | Status | **Ready to build** |
-| Owner | Ajit (Human, decides) |
+| Owner | The Human (decides) |
 | Branch | `build/setup` |
 | Tests decisions | RP-02 (`docs/decisions.md`; the coding session does not read it) |
 | Coding session | Sonnet, medium effort, started at the repo root |
@@ -47,7 +47,7 @@ Use `git mv` for every move, so the files' history follows them.
 | P-02 | `analysis/07_export_model_pack.py` | Write the model pack to `viewer/`, found the same way |
 | P-03 | Docstrings of scripts 01–07, `viewer/README.md`, `viewer/model-engine.js` (header comment), `viewer/tests/run-tests.js` (usage comment), the generated-by line written by `07_export_model_pack.py` | Paths and "run from" lines updated to the new layout; commands run from the repo root |
 | P-04 | `.claude/launch.json` | The web server serves `viewer` instead of `todo_app` |
-| P-05 | `EXP-001_REPORT.md` | Image links and the "How to reproduce" line still resolve from the report's new location. Change nothing else in the report |
+| P-05 | `EXP-001_REPORT.md` | Image links still resolve from the report's new location. Add one sentence to the end of the "How to reproduce" line: "Commands, run from the repo root: see `README.md` in this folder." Change nothing else in the report (decided by the Human) |
 | P-06 | New `requirements.txt` at the root | The Python packages the scripts import (pandas, numpy, scipy, matplotlib, scikit-learn, joblib) at the exact versions installed, as `name==version` |
 | P-07 | New `sandbox/EXP-001-spike-delay-final-deadline/README.md` | The scripts in run order, with the PowerShell command for each, run from the repo root |
 
@@ -66,13 +66,13 @@ All are **tested** unless marked. Commands run from the repo root in PowerShell.
 
 | ID | Title | Pass when |
 |---|---|---|
-| AC-01 | Layout | The tree matches §3.1; `analysis/`, `todo_app/`, `Task_Delay_Report.md` and the root CSV no longer exist; `git log --follow` on a moved script shows the initial commit |
+| AC-01 | Layout | The tree matches §3.1; `analysis/`, `todo_app/`, `Task_Delay_Report.md` and the root CSV no longer exist. Before the commit: `git diff --cached -M --name-status` shows every move as a rename (`R`). After the commit: `git log --follow` on a moved script shows the initial commit |
 | AC-02 | Scripts rerun, outputs unchanged | Scripts 01 to 06 run in order, plus `06_score_task.py --table`, each with exit code 0. Afterwards `git status` shows no change to any `.csv` file in EXP-001. A changed `.png` or `.joblib` file is reported with the reason found, and restored with `git restore`; it is never committed |
 | AC-03 | Scoring check | `06_score_task.py --verify` reports a maximum difference ≤ 0.0005 over 200 tasks and 20/20 segments matching |
-| AC-04 | Export | `07_export_model_pack.py` writes `viewer/model-pack.json` and `viewer/model-pack.js`; compared with the committed files, only the `version` value and the generated-by comment line differ |
+| AC-04 | Export | `07_export_model_pack.py` writes `viewer/model-pack.json` and `viewer/model-pack.js`; compared with the committed files, only the `version` value and the generated-by comment line differ. The regenerated files are committed (decided by the Human) |
 | AC-05 | Viewer engine tests | `node viewer/tests/run-tests.js` prints 240/240 cases matching and `ALL TESTS PASSED` |
 | AC-06 | Viewer opens (checked by the docs session) | Started from `.claude/launch.json`, the viewer page loads, its self-test badge shows 240/240, and the browser console has no error |
-| AC-07 | Relative paths only, no personal data | A search of every tracked file finds no drive letter path (`C:\`, `/c/`), no `Users\` or `OneDrive` path, and no personal name or email address. The patterns written in this criterion are not a hit |
+| AC-07 | Relative paths only, no personal data | A search of every tracked file finds no drive letter path (`C:\`, `/c/`), no `Users\` or `OneDrive` path, and no personal name or email address. The patterns written in this criterion, the plan and the report are not a hit |
 | AC-08 | Links resolve | Every relative link and image in every tracked `.md` file points to a file that exists (list the links checked in the report) |
 | AC-09 | Requirements | `requirements.txt` exists as in P-06, and `pip install -r requirements.txt` reports every requirement already satisfied |
 
@@ -96,3 +96,12 @@ Fill `setup/SETUP_REPORT.md` at the end of every step. Commit only after the Hum
 |---|---|
 | A-01 | Re-running the scripts is deterministic (fixed random seeds), so the CSV outputs come out byte-identical. If not, stop and report. |
 | A-02 | Python with the six packages and Node.js are installed on the Human's machine (they ran before). |
+
+---
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| v0.2 | 2026-12-12 | Changed in place before any build, after plan review: P-05 adds one sentence to the report (the Human's choice); AC-01 checks renames before the commit and history after; AC-04 commits the regenerated pack (the Human's choice); AC-07 excludes the plan and report. The Human's first name replaced by "the Human" in the docs (the Human's choice) |
+| v0.1 | 2026-12-11 | Initial spec |

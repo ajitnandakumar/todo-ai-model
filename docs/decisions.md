@@ -4,7 +4,7 @@
 |---|---|
 | Version | v0.1 |
 | Date | 2026-12-11 |
-| Owner | Ajit (Human, decides) |
+| Owner | The Human (decides) |
 | Source | Back-filled from the first docs session (2026-11-14 to 2026-12-11), which did EXP-001 before this repo existed |
 
 ## How to use this file

@@ -5,7 +5,7 @@
 | Version | v1.0 |
 | Date | 2026-12-11 |
 | Status | **Executed and frozen.** Written after the fact |
-| Owner | Ajit (Human, decides) |
+| Owner | The Human (decides) |
 | Type | Spike |
 | Location | `sandbox/EXP-001-spike-delay-final-deadline/` |
 | Tests decisions | DA-01 to DA-05, ML-01 to ML-06, DL-01 to DL-03, DL-05, DL-06, VW-02 (`docs/decisions.md`) |

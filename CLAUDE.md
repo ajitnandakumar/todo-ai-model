@@ -12,7 +12,7 @@
 - "Discuss. Do not generate" (or "only discuss") = no files changed.
 - Changes surgical; don't touch what wasn't asked.
 - Ask when information is missing. Don't assume.
-- The Human (Ajit) decides. Explain impact and exact location; Ajit does not debug code.
+- The Human decides. Explain impact and exact location; the Human does not debug code.
 - Practical, not academic: method detail only where it supports a point.
 - Environment: Windows, PowerShell. Every command given must be valid in PowerShell, with the folder to run it from.
 
@@ -43,4 +43,4 @@
 - One session at a time. Run `git status` before starting; the working tree must be clean.
 - Commit at the end of each step, before switching sessions.
 - One branch per work item, all lowercase: `build/setup`, `exp/exp-nnn`, `docs/<topic>`, `viewer/<topic>`. The docs session writes the spec on the branch first; the coding session builds on the same branch.
-- Ajit pushes, opens the PR and merges. Sessions never push.
+- The Human pushes, opens the PR and merges. Sessions never push.

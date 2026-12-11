@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Spec | `SETUP_SPEC.md` v0.1 |
+| Spec | `SETUP_SPEC.md` v0.2 |
 | Branch | `build/setup` |
 | Dates | {start} – {end} |
 | Status | not started |
