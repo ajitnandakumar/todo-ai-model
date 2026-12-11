@@ -44,3 +44,68 @@ def split(df):
     if not check["same_ids_as_set"]:
         raise SystemExit("R-01 FAILED: test Task IDs differ from EXP-001. Stop and report.")
     return tr, te, check
+
+
+# ------------------------------------------------------------------ model helpers (step 2)
+from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import (accuracy_score, average_precision_score, brier_score_loss, confusion_matrix,
+                             f1_score, precision_recall_curve, precision_score, recall_score, roc_auc_score)
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.tree import DecisionTreeClassifier
+
+TARGET = "late_vs_original"
+TARGET_RECALL = 0.90
+CAT = ["Priority", "Repeated Task"]
+NUM = ["allocated_lead_days", "lead_sq", "lead_x_priority"]
+PRIORITY_LEVEL = {"Low": 1, "Medium": 2, "High": 3, "Urgent": 4}
+
+
+def add_inputs(df):
+    """EXP-001's derived inputs (creation-time only)."""
+    df = df.copy()
+    df["lead_sq"] = df["allocated_lead_days"] ** 2
+    df["lead_x_priority"] = df["allocated_lead_days"] * df["Priority"].map(PRIORITY_LEVEL)
+    df["is_repeated_flag"] = (df["Repeated Task"] != "None").astype(int)
+    return df
+
+
+def prep():
+    return ColumnTransformer([
+        ("cat", OneHotEncoder(handle_unknown="ignore", drop="if_binary"), CAT),
+        ("num", Pipeline([("imp", SimpleImputer(strategy="median")), ("sc", StandardScaler())]), NUM),
+    ])
+
+
+def estimators():
+    """Same settings as EXP-001's 04_delay_model.py."""
+    return {
+        "Logistic regression": LogisticRegression(C=1.0, max_iter=5000),
+        "Decision tree": DecisionTreeClassifier(max_depth=5, min_samples_leaf=20, random_state=SEED),
+        "Random forest": RandomForestClassifier(n_estimators=300, min_samples_leaf=5, n_jobs=-1,
+                                                random_state=SEED),
+        "Gradient boosting": HistGradientBoostingClassifier(learning_rate=0.05, max_iter=300, max_depth=4,
+                                                            random_state=SEED),
+    }
+
+
+def recall_threshold(y_true, p, target=TARGET_RECALL):
+    """R-03: highest probability that still gives recall >= target."""
+    _, rec, thr = precision_recall_curve(y_true, p)
+    ok = np.where(rec[:-1] >= target)[0]
+    if not len(ok):
+        raise SystemExit("No cut-off reaches the target recall. Stop and report.")
+    return float(thr[ok].max())
+
+
+def metrics(y_true, p, thr):
+    pred = (p >= thr).astype(int)
+    tn, fp, fn, tp = confusion_matrix(y_true, pred, labels=[0, 1]).ravel()
+    return {"roc_auc": roc_auc_score(y_true, p), "pr_auc": average_precision_score(y_true, p),
+            "brier": brier_score_loss(y_true, p), "cutoff": thr,
+            "accuracy": accuracy_score(y_true, pred), "precision": precision_score(y_true, pred, zero_division=0),
+            "recall": recall_score(y_true, pred), "f1": f1_score(y_true, pred),
+            "flagged_share": pred.mean(), "tp": tp, "fp": fp, "fn": fn, "tn": tn}

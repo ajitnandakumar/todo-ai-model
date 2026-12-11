@@ -5,10 +5,10 @@
 | Template | v0.1 |
 | Type | spike |
 | Spec | `EXP-002_SPEC.md` v0.1 |
-| Iterations | 1 (Iteration 1 in progress: step 1 of 3 done) |
+| Iterations | 1 (Iteration 1 in progress: step 2 of 3 done) |
 | Branch | `exp/exp-002` |
 | Dates | 2026-12-12 – {end} |
-| Status | in progress (step 1 of 3) |
+| Status | in progress (step 2 of 3) |
 | Commits | Step 1: the commit named "EXP-002 step 1" in `git log` |
 
 _(The coding agent writes and updates this report at the end of every step, in that step's commit. The Human and the docs session review it against the outputs before each commit.)_
@@ -23,8 +23,8 @@ _(List every hypothesis from the start; mark one not yet run as "not run", with 
 |---|---|---|---|
 | H-01 | The new target can be computed from the dates and is consistent with the existing columns | — | PASS |
 | H-02 | The same three columns drive the new target | — | PASS |
-| H-03 | Logistic regression with EXP-001's inputs predicts the new target well | — | not run |
-| H-04 | The predicted probabilities can be shown to users as they are | — | not run |
+| H-03 | Logistic regression with EXP-001's inputs predicts the new target well | — | FAIL (test AUC 0.895, rule ≥ 0.90; recall and CV-vs-best parts pass) |
+| H-04 | The predicted probabilities can be shown to users as they are | — | PASS |
 | H-05 | A model trained on the new target predicts it better than EXP-001's model | — | not run |
 | H-06 | The model catches the tasks whose deadline was later moved | — | not run |
 
@@ -40,6 +40,12 @@ _(The few numbers a reader needs, each with the output file it comes from.)_
 | Late vs original, shifted | 92.6% | `outputs/h01_target_check.csv` |
 | Cramér's V: lead band / recurrence / priority | 0.58 / 0.53 / 0.41 | `outputs/h02_tests.csv` |
 | Cramér's V: category / creation month / due weekday | 0.04 / 0.05 / 0.02 | `outputs/h02_tests.csv` |
+| Cut-off for logistic regression (fixed from CV, R-03) | 0.338 | `outputs/h03_cutoff.csv` |
+| Logistic regression, CV AUC (4,000 train tasks) | 0.919 (best of the four algorithms) | `outputs/h03_cv_results.csv` |
+| Logistic regression, test AUC | 0.895 | `outputs/h03_test_results.csv` |
+| Logistic regression, test recall / precision | 88.1% / 73.9% | `outputs/h03_test_results.csv` |
+| Brier score on test (model / constant late rate) | 0.133 / 0.250 | `outputs/h04_brier.csv` |
+| Largest calibration group gap on test | 0.081 | `outputs/h04_calibration.csv` |
 
 ---
 
@@ -80,13 +86,56 @@ _(Add a hypothesis's section when it is run, in ID order. If run more than once,
 - The chart shows that within every priority the late rate rises with lead time. It has no Urgent point in the 15+ band.
 - **Result: PASS.** All six columns meet their rule.
 
+### H-03 — Logistic regression with EXP-001's inputs predicts the new target well
+
+- **Procedure:** `src/03_model_cv.py` runs 5-fold stratified CV (seed 42, stratified on the new target) on the 4,000 training tasks only (R-02). It runs two baselines and four algorithms, all with the same five inputs (`Priority`, `Repeated Task`, `allocated_lead_days`, `lead_sq`, `lead_x_priority`) and EXP-001's algorithm settings. For each, the cut-off is the highest probability with CV recall ≥ 90% (R-03). The logistic regression cut-off is saved to `outputs/h03_cutoff.csv`. `src/04_model_test.py` refuses to run without that file, fits logistic regression on the 4,000 training tasks and scores the 1,000 test tasks once at that cut-off.
+- **Observation (CV)** (source `outputs/h03_cv_results.csv`):
+
+| Model | CV AUC | Cut-off | Precision | Recall |
+|---|---|---|---|---|
+| Baseline: always "not late" | 0.500 | — | 0 | 0 |
+| Baseline: lookup table | 0.911 | 0.331 | 0.729 | 0.901 |
+| Logistic regression | 0.919 | 0.338 | 0.756 | 0.900 |
+| Decision tree | 0.913 | 0.355 | 0.741 | 0.900 |
+| Random forest | 0.914 | 0.360 | 0.746 | 0.900 |
+| Gradient boosting | 0.916 | 0.336 | 0.747 | 0.900 |
+
+- Logistic regression has the best CV AUC of the four algorithms (gap to best 0.000, so within the 0.005 limit; source `outputs/h03_cutoff.csv`).
+- **Observation (test)** (source `outputs/h03_test_results.csv`): AUC 0.895; recall 88.1% (437 of 496 late tasks caught); precision 73.9%; 59.1% of tasks flagged; 154 false alarms, 59 missed.
+- **Pass conditions:** test AUC ≥ 0.90: **not met** (0.895, short by 0.005). Test recall ≥ 85%: met (88.1%). CV AUC within 0.005 of the best algorithm: met.
+- **Result: FAIL.** The rule was set before the run (A-02) and one of its three conditions is missed by 0.005. Under O-01 the docs session and the Human decide what this means for ML-07. The test AUC is below the CV AUC (0.895 against 0.919) on 1,000 tasks; this experiment did not measure how much of that gap is chance, so it is not claimed to be.
+
+### H-04 — The predicted probabilities can be shown to users as they are
+
+- **Procedure:** `src/04_model_test.py`: Brier score on the test tasks, and predicted against actual late share in 10 groups of 100 tasks sorted by predicted probability.
+- **Observation** (source `outputs/h04_calibration.csv`, `outputs/h04_brier.csv`, chart `outputs/fig_calibration.png`):
+    - Brier score 0.133. For context, a model that always predicts the training late rate (48.1%) scores 0.250 on the same tasks. This reference row was added to make the Brier score readable (see Deviations).
+
+| Group | Predicted share | Actual share | Gap |
+|---|---|---|---|
+| 1 | 0.016 | 0.00 | 0.016 |
+| 2 | 0.040 | 0.08 | 0.040 |
+| 3 | 0.113 | 0.17 | 0.057 |
+| 4 | 0.264 | 0.28 | 0.016 |
+| 5 | 0.399 | 0.44 | 0.041 |
+| 6 | 0.532 | 0.57 | 0.038 |
+| 7 | 0.711 | 0.63 | 0.081 |
+| 8 | 0.868 | 0.83 | 0.038 |
+| 9 | 0.958 | 0.96 | 0.002 |
+| 10 | 0.995 | 1.00 | 0.005 |
+
+- Largest gap 0.081 (group 7), below the 0.10 limit. In 6 of the 10 groups the actual share is higher than predicted.
+- **Result: PASS.** Every group's gap is ≤ 0.10.
+
 ---
 
 ## Observations beyond the hypotheses
 
 _(Anything found that is not part of a hypothesis. State its inference and what it means for the model or the viewer. Write "None." if there are none.)_
 
-- **Step 1 only; more may be added in steps 2 and 3.** Priority, recurrence and lead time are strongly tied to each other in this data (the chart shows priority gaps shrinking within a lead band, and Urgent tasks have no 15+ day lead). Their separate effects are not isolated here; the model in step 2 weighs them together. This is a description, not a finding about causes.
+- **Lookup table is close to logistic regression.** In CV the plain lookup table (AUC 0.911) is within 0.008 of logistic regression (0.919), and all four algorithms are within 0.006 of each other (source `outputs/h03_cv_results.csv`). Inference: with these inputs, the model type matters little; the information in the inputs sets the limit. For the viewer, a simple table of rates would be nearly as good as the model.
+- **Calibration leans slightly low.** On test, the actual late share is above the predicted share in 6 of 10 groups (source `outputs/h04_calibration.csv`), consistent with the test late rate (49.6%) being above the train rate (48.1%). Not tested further.
+- **Inputs are tangled.** Priority, recurrence and lead time are strongly tied to each other in this data (the chart shows priority gaps shrinking within a lead band, and Urgent tasks have no 15+ day lead). Their separate effects are not isolated here; the model weighs them together. This is a description, not a finding about causes.
 
 ---
 
@@ -96,6 +145,8 @@ _(Deviations from the spec outside its hypotheses. Write "None." if there are no
 
 | Sr No. | Location | Old | New | Reason |
 |---|---|---|---|---|
+| 1 | H-04 / `outputs/h04_brier.csv` | Brier score alone | Added a reference row: the Brier score of a constant prediction (training late rate) | A Brier score on its own is hard to read. Not a pass criterion |
+| 2 | `src/04_model_test.py` | Test set used only to score the model | Also writes `outputs/test_predictions.csv` (test inputs, flags, predicted probability) | Script 05 needs it to score both models on the same tasks (per the approved plan) |
 
 ---
 
