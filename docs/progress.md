@@ -6,8 +6,8 @@ Plan and status only. Objective, working style and session rules: root `CLAUDE.m
 
 _(AI agent instruction: update Active Phase and Current Focus at the end of every work session.)_
 
-**Active Phase:** Phase 1 — Experiments (complete); Phase 2 next
-**Current Focus:** EXP-003 done on `exp/exp-003` (`0bb3a74`, `22d4532`, `8117e7d`); DL-04 and DL-07 Decided, DL-05 re-confirmed. Next: the Human pushes and merges `exp/exp-002`, then `exp/exp-003`; then Phase 2, the viewer (VW-03).
+**Active Phase:** Phase 2 — Viewer
+**Current Focus:** VIEW-001 on branch `viewer/advice` (cut from `exp/exp-003`; `exp/exp-002` and `exp/exp-003` await the Human's push and merge). Spec v0.1 written; a Sonnet coding session builds it; the docs session checks and approves each step.
 
 ---
 
@@ -35,7 +35,7 @@ _(AI agent instruction: update the checkboxes `[ ]` pending, `[~]` active, `[x]`
 
 ### Phase 2 — Viewer
 
-- [ ] Viewer follows DL-04 and loads EXP-002 / EXP-003 model packs (VW-01, VW-03)
+- [~] VIEW-001 — viewer shows the two-date advice: EXP-002 model, EXP-003 plan-for table and rules, pack format 2 (VW-01 to VW-03, ML-07, ML-08, DL-04, DL-07). Spec v0.1
 
 ---
 

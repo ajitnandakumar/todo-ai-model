@@ -21,14 +21,15 @@
 - `data/raw/` — the original dataset. Never edited.
 - `docs/` — `progress.md` (plan and status), `decisions.md` (decision record), `reference/` (report template).
 - `sandbox/EXP-nnn-spike-<name>/` — one folder per experiment: `EXP-nnn_SPEC.md`, `EXP-nnn_PLAN.md`, own `CLAUDE.md`, code, outputs, `EXP-nnn_REPORT.md`. A finished experiment is frozen; new work is a new experiment.
-- `viewer/` — the browser model viewer. Loads a model pack exported by an experiment.
+- `viewer/` — the browser model viewer. Loads a model pack; `tools/` holds the pack export script, `specs/` its specs, plans and reports (`VIEW-nnn_…`).
 - `setup/` — repo setup specs and reports (work that is not an experiment).
 - Paths in code and docs are **relative only**. No machine-specific path, no personal data.
 
 ## Which session you are
 
 - **Started at the repo root, no spec named (docs session):** maintains `docs/`, writes specs and their empty reports, checks each coding step's evidence by re-running its checks. Writes no code. Starts from `docs/progress.md`.
-- **Coding session (started by the docs session or the Human, with a spec named in the request):** works only from that spec, its plan and the folder's `CLAUDE.md`. Doesn't read or edit `docs/`. For an experiment it starts inside `sandbox/EXP-nnn-…/`; for setup work it starts at the root and works from `setup/…_SPEC.md`.
+- **Coding session (started by the docs session or the Human, with a spec named in the request):** works only from that spec, its plan and the folder's `CLAUDE.md`. Doesn't read or edit `docs/`. For an experiment it starts inside `sandbox/EXP-nnn-…/`; for setup work it starts at the root and works from `setup/…_SPEC.md`; for viewer work it starts at the root and works in `viewer/` from `viewer/specs/VIEW-nnn_SPEC.md`.
+- **Approvals:** the Human has delegated step approvals to the docs session (standing instruction, 2026-12-12). Pushing, merging and anything that could cause harm stay with the Human.
 
 ## How a piece of work runs
 
