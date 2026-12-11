@@ -12,7 +12,7 @@ History features use only tasks whose outcome was ALREADY KNOWN at the
 current task's creation date (Date Completed < Task Creation Date), so they
 are leakage-free even with a time-based train/test split.
 
-Run from the Dataset folder:  python analysis/02_features.py
+Run from the repo root:  python sandbox/EXP-001-spike-delay-final-deadline/analysis/02_features.py
 """
 from pathlib import Path
 

@@ -3,14 +3,14 @@
 Parses dates, checks that every derived column agrees with the raw dates,
 flags anomalies, and writes a cleaned copy for later phases.
 
-Run from the Dataset folder:  python analysis/01_data_audit.py
+Run from the repo root:  python sandbox/EXP-001-spike-delay-final-deadline/analysis/01_data_audit.py
 """
 from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "To-Do List DataSet - Sheet1.csv"
+ROOT = Path(__file__).resolve().parents[3]  # repo root: analysis -> EXP-001 -> sandbox -> root
+SRC = ROOT / "data" / "raw" / "To-Do List DataSet - Sheet1.csv"
 OUT = Path(__file__).resolve().parent / "data_clean.csv"
 
 DATE_COLS = ["Task Creation Date", "Due Date", "Date Shifted", "Date Completed",

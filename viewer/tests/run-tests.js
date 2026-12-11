@@ -1,5 +1,5 @@
 // Checks the JavaScript engine gives the same answers as Python's score_task().
-// Usage (from the Dataset folder):  node todo_app/tests/run-tests.js [path/to/model-pack.json]
+// Usage (from the repo root):  node viewer/tests/run-tests.js [path/to/model-pack.json]
 const fs = require("fs");
 const path = require("path");
 const TaskModel = require("../model-engine.js");

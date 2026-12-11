@@ -6,7 +6,7 @@
  * This file knows how to evaluate each supported model type. To support a new model type
  * (e.g. decision trees), add one case to evaluate() - nothing else in the app changes.
  *
- * Mirrors analysis/06_score_task.py; selfTest() proves both give the same answers.
+ * Mirrors sandbox/EXP-001-spike-delay-final-deadline/analysis/06_score_task.py; selfTest() proves both give the same answers.
  */
 (function (root) {
   "use strict";

@@ -16,10 +16,10 @@ Inputs (only what a to-do app knows when the task is created):
 
 Output: a dict with delay risk, suggested deadline(s), similar past tasks, and caveats.
 
-Run from the Dataset folder:
-    python analysis/06_score_task.py            # demo tasks
-    python analysis/06_score_task.py --verify   # check it reproduces Phase 4/5 test results
-    python analysis/06_score_task.py --table    # Rule A vs Rule B per segment -> deadline_rules_comparison.csv
+Run from the repo root:
+    python sandbox/EXP-001-spike-delay-final-deadline/analysis/06_score_task.py            # demo tasks
+    python sandbox/EXP-001-spike-delay-final-deadline/analysis/06_score_task.py --verify   # check it reproduces Phase 4/5 test results
+    python sandbox/EXP-001-spike-delay-final-deadline/analysis/06_score_task.py --table    # Rule A vs Rule B per segment -> deadline_rules_comparison.csv
 
 Two deadline rules are returned, because they disagree in this data:
     Rule A ("suggestion")        P80 of past durations for this priority x recurrence.

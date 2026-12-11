@@ -20,7 +20,7 @@ Outputs (analysis/):
   deadline_suggestion_table.csv, deadline_test_predictions.csv,
   models/deadline_models.joblib, figures/fig15-fig17
 
-Run from the Dataset folder:  python analysis/05_deadline_model.py
+Run from the repo root:  python sandbox/EXP-001-spike-delay-final-deadline/analysis/05_deadline_model.py
 """
 import warnings
 from pathlib import Path

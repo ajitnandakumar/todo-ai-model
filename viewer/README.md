@@ -3,7 +3,7 @@
 A small to-do app that uses the delay model in the browser. No server and no Python are needed to use it.
 
 ## Open it
-Double-click `index.html`. To share it, send the whole `todo_app` folder (zip it). Tasks are saved in each person's own browser.
+Double-click `index.html`. To share it, send the whole `viewer` folder (zip it). Tasks are saved in each person's own browser.
 
 ## Files
 | File | What it is |
@@ -15,8 +15,8 @@ Double-click `index.html`. To share it, send the whole `todo_app` folder (zip it
 | `tests/run-tests.js` | Checks the JavaScript engine gives the same answers as Python |
 
 ## Try a new model
-1. Retrain in Python (`analysis/04_delay_model.py`, `analysis/05_deadline_model.py`).
-2. Run `python analysis/07_export_model_pack.py`. This rewrites `model-pack.json` and `model-pack.js`.
+1. Retrain in Python (`sandbox/EXP-001-spike-delay-final-deadline/analysis/04_delay_model.py`, `sandbox/EXP-001-spike-delay-final-deadline/analysis/05_deadline_model.py`).
+2. Run `python sandbox/EXP-001-spike-delay-final-deadline/analysis/07_export_model_pack.py` from the repo root. This rewrites `model-pack.json` and `model-pack.js`.
 3. Either reload the app (it uses the new built-in pack), or keep the old one and use **Load model pack…** to compare a different `.json`.
 
 The badge at the top shows whether the browser matches Python on every test case.
@@ -28,5 +28,5 @@ The badge at the top shows whether the browser matches Python on every test case
 
 ## Test
 ```bash
-node todo_app/tests/run-tests.js
+node viewer/tests/run-tests.js
 ```
