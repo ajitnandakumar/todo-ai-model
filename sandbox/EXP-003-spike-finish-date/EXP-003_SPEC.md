@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | v0.1 |
+| Version | v0.2 |
 | Date | 2026-12-12 |
 | Status | Iteration 1: **ready to build** |
 | Owner | The Human (decides) |
@@ -72,7 +72,7 @@ The result decides whether this two-date answer (DL-04) replaces EXP-001's "Rule
 | ID | Rule |
 |---|---|
 | R-01 | **Split identical to EXP-001 and EXP-002:** sort rows by `Task Creation Date`, then `Task ID`; `train_test_split(test_size=0.2, stratify=is_delayed, random_state=42)`. Check that the test Task IDs equal `../EXP-002-…/outputs/split_ids.csv` (or its test predictions file); stop if they differ |
-| R-02 | **Delay model rebuilt, not reinvented:** copy EXP-002's model code (never import it). Fit on the 4,000 training tasks. Its test predictions must equal `p_late` in `../EXP-002-…/outputs/test_predictions.csv` to within 1e-9 for all 1,000 tasks; stop if not. The cut-off is EXP-002's 0.3379, read from `../EXP-002-…/outputs/h03_cutoff.csv` |
+| R-02 | **Delay model rebuilt, not reinvented:** copy EXP-002's model code (never import it). Fit on the 4,000 training tasks. That file stores `p_late` rounded to 6 decimals, so the rebuilt predictions, rounded to 6 decimals, must equal it for all 1,000 tasks, and the largest raw difference must be ≤ 5e-7 + 1e-12; stop if not. The cut-off is read at full precision from `../EXP-002-…/outputs/h03_cutoff.csv` (0.337942; written 0.3379 in this spec) |
 | R-03 | Every percentile, count and rate is computed from the **training tasks only**; test tasks are used only to evaluate |
 | R-04 | **Fallback when few similar tasks** (fewer than 20 at a level): level 1 = same priority, same recurrence, lead ±1; level 2 = lead ±2; level 3 = lead ±3; level 4 = same priority, recurrence ignored, lead ±1. The first level with ≥ 20 tasks is used; the level is recorded. If none reaches 20, no plan-for date is given |
 | R-05 | Percentiles: P50 and P80 of duration over the similar tasks; dates are whole days, so P50 is rounded and P80 rounded **up** |
@@ -86,9 +86,10 @@ Inputs: priority, recurrence, creation date, due date. Output: a record with the
 | ID | Case | Output |
 |---|---|---|
 | A-01 | Always | `risk` (probability of missing the due date, from the R-02 model), `flagged` (risk ≥ cut-off), `lead_days`, `likely_finish` and `plan_for` (dates from R-04/R-05, or empty when none), `fallback_level`, `similar_n` |
-| A-02 | Lead outside 3–21 days | `message`: the deadline is outside anything in the data, so the estimate cannot be trusted. `risk` is still returned but marked `extrapolated = True`. No advice to change the date |
-| A-03 | Lead in range, not flagged | `message`: "Your date looks realistic." The plan-for date is shown only as information, never as advice to move the date |
-| A-04 | Lead in range, flagged | `message`: "You are likely to miss this date. Plan for `<plan_for>` (80% of similar tasks were done by then). Keep working to your own date." If `plan_for` is not after the due date, say only that the risk is high |
+| A-00 | Lead of 0 days or less (due on or before creation), or an unknown priority or recurrence value | Raise a clear error; give no estimate |
+| A-02 | Lead 1–2 or 22+ days | `message`: the deadline is outside anything in the data, so the estimate cannot be trusted. `risk` is still returned but marked `extrapolated = True`. No advice to change the date |
+| A-03 | Lead in range, not flagged | `message`: "Your date looks realistic." — a fixed sentence with **no date** in it. `plan_for` is still returned as a field |
+| A-04 | Lead in range, flagged | `message`: "You are likely to miss this date. Plan for `<plan_for>` (80% of similar tasks were done by then). Keep working to your own date." If `plan_for` is empty or not after the due date, say only that the risk is high |
 | A-05 | Always (note) | A fixed note: the estimate comes from how similar tasks went in the past; it does not know how much work this task needs or who does it |
 
 ---
@@ -100,8 +101,8 @@ Inputs: priority, recurrence, creation date, due date. Output: a record with the
 | H-01 | Enough similar tasks exist to give most tasks a plan-for date | For each test task, the R-04 level used and the number of similar training tasks | ≥ 95% of test tasks are served at level 1; every test task with lead 3–21 gets a plan-for date at some level |
 | H-02 | The plan-for date is met by about 80% of tasks | On test: share of tasks with duration ≤ plan-for (in days from creation); overall, by priority, and by recurring yes/no | Overall share between 0.75 and 0.85; every priority group between 0.70 and 0.90 |
 | H-03 | The likely finish is closer to what happens than the person's own due date | On test: median and mean absolute error in days of (a) likely finish and (b) the due date, against the actual duration | Likely finish has a lower mean absolute error than the due date |
-| H-04 | Counting is as good as a machine-learning quantile model (DL-05) | 5-fold CV on train (`KFold(5, shuffle=True, random_state=42)`): P80 pinball loss of R-04 counting vs `HistGradientBoostingRegressor(loss="quantile", quantile=0.8, random_state=42)` on priority, recurrence, lead | Counting's loss is no more than 2% above the model's |
-| H-05 | The advice never pushes a later date when the risk is low, and handles out-of-range dates | `advise()` for every priority × recurrence × lead 1–30 (600 cases, created 2026-01-01). Plus the case the Human tried: High priority, one-off, 2-day deadline | 0 cases where a non-flagged in-range task gets advice to move its date; every lead outside 3–21 gets the A-02 message; the Human's case gets A-02 |
+| H-04 | Counting is as good as a machine-learning quantile model (DL-05) | 5-fold CV on train (`KFold(5, shuffle=True, random_state=42)`): P80 pinball loss (mean over held-out rows) of R-04 counting, built from each fold's training part and rounded up as R-05 (raw value also reported), vs `HistGradientBoostingRegressor(loss="quantile", quantile=0.8, random_state=42)` on one-hot priority and recurrence plus lead. Rows with no plan-for date are excluded and counted | Counting's loss is no more than 2% above the model's |
+| H-05 | The advice never pushes a later date when the risk is low, and handles out-of-range dates | `advise()` for every priority × recurrence × lead 1–30 (600 cases, created 2026-01-01). Plus the case the Human tried: High priority, one-off, 2-day deadline. Plus a lead of 0 (A-00) | 0 non-flagged in-range cases whose message contains a date; every lead outside 3–21 gets the A-02 message even when flagged; the Human's case gets A-02; a lead of 0 raises the A-00 error |
 | H-06 | For tasks the model flags, the plan-for date is a useful backstop | On test, flagged tasks only (risk ≥ 0.3379): share that missed their due date, and share with duration ≤ plan-for | Of flagged tasks that missed their due date, ≥ 70% finished by the plan-for date |
 
 ---
@@ -112,7 +113,7 @@ Inputs: priority, recurrence, creation date, due date. Output: a record with the
 |---|---|
 | T-01 | Python, only the packages in the repo's `requirements.txt`. No other dependency without asking |
 | T-02 | Scripts in `src/`, numbered in run order, runnable from the repo root (`python sandbox/EXP-003-spike-finish-date/src/01_….py`). Paths found relative to the script's location. No absolute path written to a file or printed |
-| T-03 | Outputs in `outputs/`: CSV tables, a few PNG charts, and `plan_for_table.csv` (priority, recurrence, lead 3–21, P50, P80, similar_n, fallback_level, plus the model risk at that lead) for the later viewer work. Small, committed |
+| T-03 | Outputs in `outputs/`: CSV tables, a few PNG charts, and `plan_for_table.csv` (priority, recurrence, lead 3–21, P50, P80, similar_n, fallback_level, plus the model risk at that lead) for the later viewer work. Rows with no plan-for date (no R-04 level reaches 20) are kept with empty P50/P80, and counted in the report. Small, committed |
 | T-04 | Code from EXP-002 is copied into `src/`, never imported. EXP-001 and EXP-002 folders are read only |
 | T-05 | README commands work in PowerShell |
 
@@ -144,9 +145,9 @@ sandbox/EXP-003-spike-finish-date/
 
 | # | Item |
 |---|---|
-| A-01 | The dataset is probably synthetic; results describe this data. |
-| A-02 | Pass thresholds are judgement, set before the run. |
-| A-03 | Because durations follow the deadline given, the plan-for date only holds for the deadline the person actually set. The advice must not suggest that a longer deadline would make the task finish on time. |
+| AS-01 | The dataset is probably synthetic; results describe this data. |
+| AS-02 | Pass thresholds are judgement, set before the run. |
+| AS-03 | Because durations follow the deadline given, the plan-for date only holds for the deadline the person actually set. The advice must not suggest that a longer deadline would make the task finish on time. |
 | O-01 | The docs session and the Human decide DL-04 from the report. The experiment only reports. |
 
 ---
@@ -155,4 +156,5 @@ sandbox/EXP-003-spike-finish-date/
 
 | Version | Date | Change |
 |---|---|---|
+| v0.2 | 2026-12-12 | Changed in place after plan review, before any build (decided by the docs session under the Human's standing instruction): R-02 compares at the stored 6-decimal precision; cut-off read at full precision; A-00 added (lead ≤ 0 or unknown values raise an error); A-03 message has no date; empty plan-for handled in A-04 and T-03; H-04 method pinned; H-05 checks; assumption IDs renamed AS-nn to avoid a clash with the advice rules |
 | v0.1 | 2026-12-12 | Initial spec: Iteration 1 (H-01 to H-06) |

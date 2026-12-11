@@ -4,7 +4,7 @@
 |---|---|
 | Template | v0.1 |
 | Type | spike |
-| Spec | `EXP-003_SPEC.md` v0.1 |
+| Spec | `EXP-003_SPEC.md` v0.2 |
 | Iterations | 1 (Iteration 1 not yet executed) |
 | Branch | `exp/exp-003` |
 | Dates | {start} – {end} |
