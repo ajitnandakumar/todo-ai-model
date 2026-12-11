@@ -1,0 +1,41 @@
+variable,level,n,late,late_rate
+Priority,High,1081,325,0.3006
+Priority,Low,1252,996,0.7955
+Priority,Medium,2276,1048,0.4605
+Priority,Urgent,391,51,0.1304
+Repeated Task,Bi-weekly,390,130,0.3333
+Repeated Task,Daily,733,84,0.1146
+Repeated Task,Monthly,371,126,0.3396
+Repeated Task,None,2723,1961,0.7202
+Repeated Task,Weekly,783,119,0.1520
+lead_band,10-14,1331,927,0.6965
+lead_band,15+,755,732,0.9695
+lead_band,3-5,908,72,0.0793
+lead_band,6-9,2006,689,0.3435
+Category,Data Engineering & AI,652,283,0.4340
+Category,DevOps & Infrastructure,647,312,0.4822
+Category,Finance & Compliance,640,326,0.5094
+Category,Marketing & Content,606,293,0.4835
+Category,Operations,618,300,0.4854
+Category,Product Design,605,295,0.4876
+Category,Quality Assurance,613,304,0.4959
+Category,Software Engineering,619,307,0.4960
+creation_month,01,394,192,0.4873
+creation_month,02,386,194,0.5026
+creation_month,03,390,206,0.5282
+creation_month,04,427,188,0.4403
+creation_month,05,437,229,0.5240
+creation_month,06,385,189,0.4909
+creation_month,07,432,214,0.4954
+creation_month,08,431,196,0.4548
+creation_month,09,424,189,0.4458
+creation_month,10,457,222,0.4858
+creation_month,11,388,180,0.4639
+creation_month,12,449,221,0.4922
+due_weekday,Friday,680,343,0.5044
+due_weekday,Monday,711,344,0.4838
+due_weekday,Saturday,683,333,0.4876
+due_weekday,Sunday,698,333,0.4771
+due_weekday,Thursday,709,340,0.4795
+due_weekday,Tuesday,771,370,0.4799
+due_weekday,Wednesday,748,357,0.4773
