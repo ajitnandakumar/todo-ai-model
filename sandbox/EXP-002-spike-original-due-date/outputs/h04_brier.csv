@@ -1,0 +1,4 @@
+measure,value
+"Brier score, model (test)",0.1332
+"Brier score, reference: constant training late rate (test)",0.2502
+Largest group gap,0.0808

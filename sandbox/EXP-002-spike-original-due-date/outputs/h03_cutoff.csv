@@ -1,0 +1,2 @@
+model,target_recall,cutoff,cv_recall_at_cutoff,cv_auc,best_algorithm,best_cv_auc,gap_to_best
+Logistic regression,0.900000,0.337942,0.900208,0.918886,Logistic regression,0.918886,0.000000

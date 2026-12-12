@@ -1,0 +1,4 @@
+measure,estimate,ci95_low,ci95_high,resamples,seed
+EXP-002 model test AUC,0.8954,0.8751,0.9136,2000,42
+EXP-001 model test AUC (new target),0.8931,0.8731,0.9110,2000,42
+AUC difference (EXP-002 minus EXP-001),0.0024,-0.0018,0.0069,2000,42
