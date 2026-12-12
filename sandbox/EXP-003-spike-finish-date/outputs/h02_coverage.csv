@@ -1,0 +1,8 @@
+group,value,n,share_met
+overall,all,1000,0.8540
+priority,High,228,0.8728
+priority,Low,254,0.8661
+priority,Medium,438,0.8333
+priority,Urgent,80,0.8750
+recurring,one-off,565,0.8354
+recurring,recurring,435,0.8782

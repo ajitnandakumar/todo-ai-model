@@ -1,0 +1,5 @@
+check,n,violations
+in-range non-flagged cases,174,0
+"out-of-range cases (leads 1-2, 22-30)",220,0
+"Human case: High, None, 2 days gets A-02",1,0
+lead 0 raises A-00,1,0
