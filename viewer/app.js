@@ -1,6 +1,6 @@
 /*
  * Deadline Coach - to-do app UI.
- * All model logic lives in model-engine.js (TaskModel.scoreTask). This file only handles screens and storage,
+ * All model logic lives in model-engine.js (TaskModel.advise). This file only handles screens and storage,
  * so swapping the model = loading a different model-pack.json; nothing here changes.
  */
 (function () {
@@ -37,21 +37,22 @@
 
   // ---------------------------------------------------------------- model pack handling
   function applyPack(p, source) {
-    if (!p || !p.delay_model || !p.deadline || !p.inputs) throw new Error("This file is not a model pack (missing delay_model / deadline / inputs).");
-    TM.scoreTask(p, { name: "Check", priority: p.inputs.priorities[0], repeated_task: "None", created: "2026-01-01", due_date: "2026-01-10" });
+    TM.checkPack(p); // rejects any pack that is not format 2, before anything changes
+    if (!p.delay_model || !p.plan_for || !p.inputs || !p.messages) throw new Error("This file is not a model pack (missing delay_model / plan_for / inputs / messages).");
     const test = TM.selfTest(p);
     pack = p;
     packSource = source;
     $("modelName").textContent = p.name || "Unnamed model";
     const m = p.test_metrics || {};
     $("modelMeta").textContent = `Version ${p.version || "?"} · ${source === "default" ? "built-in" : "loaded from file"}` +
-      (m.roc_auc ? ` · test AUC ${m.roc_auc}, catches ${pct(m.recall)} of delays` : "");
+      (m.roc_auc ? ` · test AUC ${m.roc_auc}, catches ${pct(m.recall)} of late tasks` : "");
     const st = $("selfTest");
     if (!test.total) { st.className = "chip"; st.textContent = "No test cases in pack"; }
     else if (test.passed) { st.className = "chip good"; st.textContent = `✓ Matches Python on ${test.total}/${test.total} checks`; }
     else { st.className = "chip bad"; st.textContent = `✗ ${test.failed} of ${test.total} checks differ from Python`; }
     st.title = "Self-test: the browser engine re-computes the test cases exported from Python and compares answers.";
     fillSelects();
+    rescoreAll();
     renderAll();
     return test;
   }
@@ -61,8 +62,6 @@
     const keepR = $("fRepeat").value || "None";
     $("fPriority").innerHTML = pack.inputs.priorities.map((p) => `<option${p === keepP ? " selected" : ""}>${esc(p)}</option>`).join("");
     $("fRepeat").innerHTML = pack.inputs.repeats.map((r) => `<option value="${esc(r)}"${r === keepR ? " selected" : ""}>${r === "None" ? "Does not repeat" : esc(r)}</option>`).join("");
-    const ideas = Object.keys(pack.similar_tasks?.by_type || {}).map((k) => k.replace("|", " "));
-    $("nameIdeas").innerHTML = ideas.map((n) => `<option value="${esc(n)}">`).join("");
   }
 
   function banner(msg, isError) {
@@ -73,35 +72,46 @@
     b.textContent = msg;
   }
 
-  // ---------------------------------------------------------------- scoring a stored task
-  function scoreStored(t) {
-    const last = t.shifts.length ? t.shifts[t.shifts.length - 1] : null;
-    return TM.scoreTask(pack, {
-      name: t.name, priority: t.priority, repeated_task: t.repeat, created: t.created, due_date: t.due,
-      shifted_due_date: last ? last.to : null, shift_reason: last ? last.reason : null, shift_count: t.shifts.length,
-    });
+  // ---------------------------------------------------------------- advice for a task
+  const adviseFor = (priority, repeat, created, due) => TM.advise(pack, { priority, repeated_task: repeat, created, due_date: due });
+  // Dates are shown only for a flagged in-range task whose plan-for date is after the due date (the A-04 message).
+  const showsDates = (a, due) => a.flagged && !a.extrapolated && a.plan_for !== null && TM.toDay(a.plan_for) > TM.toDay(due);
+
+  function snapshotOf(a) {
+    return { risk: a.risk, flagged: a.flagged, outside_data: a.extrapolated, plan_for: a.plan_for, model_version: pack.version, pack_format: 2 };
+  }
+
+  // Every stored task is re-scored with the current pack at its creation and original due dates.
+  function rescoreAll() {
+    for (const t of tasks) {
+      try { t.snapshot = snapshotOf(adviseFor(t.priority, t.repeat, t.created, t.due)); } catch (e) { /* keep what is stored */ }
+      if (!t.snapshot) t.snapshot = { risk: 0, flagged: false, outside_data: true, plan_for: null, model_version: pack.version, pack_format: 2 };
+    }
+    saveTasks();
   }
   const finalDeadline = (t) => (t.shifts.length ? t.shifts[t.shifts.length - 1].to : t.due);
+  const lateVsOriginal = (t) => diffDays(t.due, t.completed); // judged against the ORIGINAL due date
+  const predictionRight = (t) => t.snapshot.flagged === (lateVsOriginal(t) > 0);
 
   // ---------------------------------------------------------------- risk vs deadline chart (inline SVG)
-  function chartSVG(priority, repeat, marks) {
+  function chartSVG(priority, repeat, markLead) {
     const W = 400, H = 190, L = 36, R = 10, T = 10, B = 26;
     const curve = TM.riskCurve(pack, priority, repeat, 1, MAX_LEAD);
     const x = (d) => L + ((d - 1) / (MAX_LEAD - 1)) * (W - L - R);
     const y = (p) => T + (1 - p) * (H - T - B);
     const [lo, hi] = pack.settings.observed_lead_days;
-    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Delay risk by deadline length">`;
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Risk of missing your date, by deadline length">`;
     s += `<rect class="band" x="${x(lo)}" y="${T}" width="${x(hi) - x(lo)}" height="${H - T - B}"><title>Deadlines seen in the data (${lo}-${hi} days)</title></rect>`;
     for (const g of [0, 0.25, 0.5, 0.75, 1]) {
       s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(g)}" y2="${y(g)}"/><text class="axis-text" x="${L - 6}" y="${y(g) + 3}" text-anchor="end">${g * 100}%</text>`;
     }
     for (const d of [1, 5, 10, 15, 20, 25, 30]) s += `<text class="axis-text" x="${x(d)}" y="${H - 12}" text-anchor="middle">${d}d</text>`;
     s += `<polyline class="curve" points="${curve.map((c) => `${x(c.lead).toFixed(1)},${y(c.risk).toFixed(1)}`).join(" ")}"/>`;
-    for (const m of marks) {
-      if (m.days === null || m.days === undefined || m.days < 1 || m.days > MAX_LEAD) continue;
-      const r = curve[m.days - 1].risk;
-      s += `<line x1="${x(m.days)}" x2="${x(m.days)}" y1="${T}" y2="${H - B}" stroke="${m.color}" stroke-width="2" stroke-dasharray="${m.dash || ""}"/>`;
-      s += `<circle cx="${x(m.days)}" cy="${y(r)}" r="5" fill="${m.color}" stroke="var(--surface)" stroke-width="2"><title>${esc(m.label)}: ${m.days} days, ${pct(r)} risk</title></circle>`;
+    if (markLead >= 1 && markLead <= MAX_LEAD) {
+      const inRange = markLead >= lo && markLead <= hi;
+      const r = curve[markLead - 1].risk;
+      s += `<line x1="${x(markLead)}" x2="${x(markLead)}" y1="${T}" y2="${H - B}" stroke="var(--chart-you)" stroke-width="2"/>`;
+      s += `<circle cx="${x(markLead)}" cy="${y(r)}" r="5" fill="var(--chart-you)" stroke="var(--surface)" stroke-width="2"><title>${markLead} days: ${inRange ? pct(r) + " risk" : "outside the data"}</title></circle>`;
     }
     return s + "</svg>";
   }
@@ -114,77 +124,50 @@
   function renderPreview() {
     const f = formTask();
     const created = todayStr();
-    const due = f.due;
     $("formError").hidden = true;
-    let r;
-    try {
-      r = TM.scoreTask(pack, { name: f.name, priority: f.priority, repeated_task: f.repeat, created, due_date: due });
-    } catch (e) {
-      $("preview").innerHTML = `<div class="card error">${esc(e.message)}</div>`;
-      return;
+    let a = null;
+    if (f.due) {
+      try { a = adviseFor(f.priority, f.repeat, created, f.due); } catch (e) {
+        $("preview").innerHTML = `<div class="card error">${esc(e.message.replace(/^A-00:\s*/, ""))}</div>`;
+        return;
+      }
     }
-    const rb = r.suggestion_rule_b;
-    const sliderLead = due ? diffDays(created, due) : (previewLead || r.suggestion.suggested_days);
-    const sliderRisk = sliderLead >= 1 ? TM.delayRisk(pack, f.priority, f.repeat, sliderLead) : null;
+    const sliderLead = a ? a.lead_days : (previewLead || 10);
+    const [lo, hi] = pack.settings.observed_lead_days;
+    const sliderTxt = (n) => (n >= lo && n <= hi ? `${pct(TM.riskCurve(pack, f.priority, f.repeat, n, n)[0].risk)} risk` : "outside the data");
 
     let h = "";
-    // 1. Risk
-    if (r.your_due_date) {
-      const d = r.your_due_date;
-      h += `<div class="card"><h3>Delay risk with your due date</h3>
-        <div class="risk-hero"><span class="risk-num">${pct(d.delay_risk.probability)}</span>
-        <span class="chip ${bandClass(d.delay_risk.band)}">${esc(d.delay_risk.band)} risk</span>
-        <span class="muted">${d.lead_days} days from today</span></div>
-        <p class="small" style="margin:6px 0 0">${esc(d.recommendation)}${d.recommended_lead_days !== d.lead_days ? ` → ${niceDate(d.recommended_deadline)}` : ""}.
-        <span class="muted">Based on ${esc(d.based_on)}.</span></p></div>`;
+    if (a) {
+      h += `<div class="card callout-card"><p class="advice">${esc(a.message)}</p>`;
+      if (a.extrapolated) {
+        h += `<p class="small muted" style="margin:6px 0 0">${a.lead_days} days from today. No risk percentage is shown for deadlines outside ${lo}-${hi} days.</p>`;
+      } else {
+        h += `<div class="risk-hero"><span class="risk-num">${pct(a.risk)}</span>
+          <span class="chip ${bandClass(a.band)}">${esc(a.band)} risk</span>
+          <span class="muted">chance of missing your date · ${a.lead_days} days from today</span></div>`;
+      }
+      if (showsDates(a, f.due)) {
+        h += `<dl class="dates"><dt>Likely finish</dt><dd>${niceDate(a.likely_finish)}</dd><dt>Plan for</dt><dd>${niceDate(a.plan_for)}</dd></dl>
+          <p class="small muted" style="margin:0">How similar past tasks went, not a new deadline. Keep working to your own date.</p>`;
+      }
+      if (!a.extrapolated) h += `<p class="small muted" style="margin:6px 0 0">Based on ${a.similar_n} similar past task(s).</p>`;
+      h += `<p class="small muted" style="margin:6px 0 0">${esc(a.note)}</p></div>`;
     } else {
-      h += `<div class="card"><h3>Delay risk</h3><p class="muted" style="margin:0">Pick a due date, or use one of the suggestions below, to see the risk.</p></div>`;
+      h += `<div class="card"><h3>Will you finish by your date?</h3><p class="muted" style="margin:0">Pick a due date to see the advice, or drag the slider below to try deadline lengths.</p></div>`;
     }
-    // 2. Suggestions
-    h += `<div class="rules">
-      <div class="card rule"><h3><span class="key" style="background:var(--chart-a)"></span>Rule A · typical duration</h3>
-        <div class="days">${r.suggestion.suggested_days} days</div>
-        <div class="small muted">${niceDate(r.suggestion.suggested_deadline)} · likely done in ${r.suggestion.likely_days} days</div>
-        <div class="small">Risk if set: <span class="chip ${bandClass(r.risk_at_suggested_deadline.band)}">${pct(r.risk_at_suggested_deadline.probability)}</span></div>
-        <button class="btn btn-small" type="button" data-use="${r.suggestion.suggested_deadline}" style="margin-top:8px">Use this date</button></div>
-      <div class="card rule"><h3><span class="key" style="background:var(--chart-b)"></span>Rule B · deadline people meet</h3>
-        <div class="days">${rb.days === null ? "None" : `≤ ${rb.days} days`}</div>
-        <div class="small muted">${rb.days === null ? `No deadline keeps risk ≤ ${pct(pack.settings.risk_target_rule_b)}` : `Longest deadline with risk ≤ ${pct(pack.settings.risk_target_rule_b)}`}</div>
-        ${rb.days === null ? "" : `<button class="btn btn-small" type="button" data-use="${rb.deadline}" style="margin-top:8px">Use this date</button>`}</div>
-    </div>`;
-    const conflict = r.notes.find((n) => n.startsWith("Conflict"));
-    if (conflict) h += `<div class="callout small"><strong>The two rules disagree.</strong> ${esc(conflict.replace(/^Conflict:\s*/, ""))}</div>`;
 
-    // 3. What-if chart + slider
     h += `<div class="card chart"><h3>What if the deadline were…</h3>
-      ${chartSVG(f.priority, f.repeat, [
-        { days: sliderLead, color: "var(--chart-you)", label: due ? "Your due date" : "Slider" },
-        { days: r.suggestion.suggested_days, color: "var(--chart-a)", label: "Rule A" },
-        { days: rb.days, color: "var(--chart-b)", label: "Rule B", dash: "4 3" },
-      ])}
-      <div class="legend"><span><i style="background:var(--chart-a)"></i>Rule A</span><span><i style="background:var(--chart-b)"></i>Rule B</span>
-        <span><i style="background:var(--chart-you)"></i>${due ? "Your due date" : "Slider"}</span><span><i style="background:var(--surface-2);height:10px"></i>Deadlines seen in data</span></div>
-      <div class="slider-row"><input id="whatIf" type="range" min="1" max="${MAX_LEAD}" value="${Math.min(Math.max(sliderLead || 1, 1), MAX_LEAD)}" aria-label="Deadline in days">
-        <span id="whatIfLabel" class="small"><strong>${sliderLead} days</strong> → ${sliderRisk ? `${pct(sliderRisk.probability)} risk` : "–"}</span></div>
-      <p class="small muted" style="margin:4px 0 0">Drag to set the due date. The curve shows the model's risk for each possible deadline.</p></div>`;
-
-    // 4. Similar tasks
-    const sim = r.similar_past_tasks.filter((s) => s.n > 0);
-    if (sim.length) {
-      h += `<div class="card"><h3>Similar past tasks (context only)</h3><ul class="similar">` +
-        sim.map((s) => `<li class="small"><strong>${esc(s.match)}</strong>: ${s.n} tasks, median ${s.median_days} days (given ${s.median_lead_days}), ${pct(s.delay_rate)} late</li>`).join("") +
-        `</ul></div>`;
-    }
-    // 5. Other notes
-    const other = r.notes.filter((n) => !n.startsWith("Conflict") && !n.startsWith("No due date"));
-    if (other.length) h += `<div class="card"><h3>Notes</h3><ul class="notes small">${other.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></div>`;
+      ${chartSVG(f.priority, f.repeat, sliderLead)}
+      <div class="legend"><span><i style="background:var(--chart-you)"></i>${a ? "Your due date" : "Slider"}</span><span><i style="background:var(--surface-2);height:10px"></i>Deadlines seen in data (${lo}-${hi} days)</span></div>
+      <div class="slider-row"><input id="whatIf" type="range" min="1" max="${MAX_LEAD}" value="${Math.min(Math.max(sliderLead, 1), MAX_LEAD)}" aria-label="Deadline in days">
+        <span id="whatIfLabel" class="small"><strong>${sliderLead} days</strong> → ${sliderTxt(sliderLead)}</span></div>
+      <p class="small muted" style="margin:4px 0 0">Drag to set the due date. The curve shows the risk of missing each possible date.</p></div>`;
 
     $("preview").innerHTML = h;
-    $("preview").querySelectorAll("[data-use]").forEach((b) => b.addEventListener("click", () => { $("fDue").value = b.dataset.use; renderPreview(); }));
     // While dragging: update the label only. On release: set the due date and redraw everything.
     $("whatIf").addEventListener("input", (e) => {
       const n = +e.target.value;
-      $("whatIfLabel").innerHTML = `<strong>${n} days</strong> → ${pct(TM.delayRisk(pack, f.priority, f.repeat, n).probability)} risk`;
+      $("whatIfLabel").innerHTML = `<strong>${n} days</strong> → ${sliderTxt(n)}`;
     });
     $("whatIf").addEventListener("change", (e) => {
       const n = +e.target.value;
@@ -200,45 +183,38 @@
     const today = todayStr();
     const open = tasks.filter((t) => !t.completed);
     const done = tasks.filter((t) => t.completed);
-    let flagged = 0, scoredOpen = [];
-    for (const t of open) {
-      try { const s = scoreStored(t); scoredOpen.push([t, s]); if (currentRisk(s).flagged) flagged++; } catch (e) { scoredOpen.push([t, null]); }
-    }
-    const right = done.filter((t) => t.outcome && t.outcome.prediction_correct).length;
+    const flagged = open.filter((t) => t.snapshot.flagged && !t.snapshot.outside_data).length;
+    const right = done.filter(predictionRight).length;
     $("stats").innerHTML = [
       [open.length, "Open"], [flagged, "Flagged at risk"], [done.length, "Completed"],
       [done.length ? `${right}/${done.length}` : "–", "Predictions right"],
     ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
 
-    const list = tab === "open" ? scoredOpen : done.map((t) => [t, null]);
+    const list = tab === "open" ? open : done;
     if (!list.length) {
       $("taskList").innerHTML = `<div class="empty">${tab === "open" ? "No open tasks. Add one, or click “Add sample tasks”." : "No completed tasks yet. Complete one to compare prediction vs outcome."}</div>`;
       return;
     }
-    $("taskList").innerHTML = list.map(([t, s]) => (t.completed ? doneCard(t) : openCard(t, s, today))).join("");
+    $("taskList").innerHTML = list.map((t) => (t.completed ? doneCard(t) : openCard(t, today))).join("");
     $("taskList").querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", onTaskAction));
   }
 
-  function currentRisk(s) {
-    if (s.after_shift) return { probability: s.after_shift.delay_probability, band: s.after_shift.band, flagged: s.after_shift.delay_probability >= pack.shift_model.threshold };
-    return s.your_due_date.delay_risk;
-  }
-
-  function openCard(t, s, today) {
+  function openCard(t, today) {
     const deadline = finalDeadline(t);
     const left = diffDays(today, deadline);
     const leftTxt = left < 0 ? `<span class="overdue">${-left} day(s) overdue</span>` : left === 0 ? "<strong>due today</strong>" : `${left} day(s) left`;
-    let riskTxt = `<span class="chip">model error</span>`;
-    if (s) {
-      const cr = currentRisk(s);
-      riskTxt = `<span class="chip ${bandClass(cr.band)}" title="${s.after_shift ? "Shift-aware model" : "Creation-time model"}">${pct(cr.probability)} · ${esc(cr.band)}</span>`;
-      if (s.after_shift) riskTxt += ` <span class="small muted">(was ${pct(s.your_due_date.delay_risk.probability)} before shift)</span>`;
-    }
-    const shifts = t.shifts.length ? ` · moved ${t.shifts.length}× (orig. ${niceDate(t.due)})` : "";
+    const sn = t.snapshot;
+    const riskTxt = sn.outside_data
+      ? `<span class="chip" title="This deadline is outside anything in the data, so the estimate cannot be trusted.">outside the data</span>`
+      : `<span class="chip ${bandClass(TM.riskBand(pack, sn.risk))}">${pct(sn.risk)} · ${esc(TM.riskBand(pack, sn.risk))}</span>`;
+    const planTxt = showsDates({ flagged: sn.flagged, extrapolated: sn.outside_data, plan_for: sn.plan_for }, t.due)
+      ? `<div class="small">Plan for <strong>${niceDate(sn.plan_for)}</strong> <span class="muted">(80% of similar tasks were done by then). Keep working to your own date.</span></div>` : "";
+    const moved = t.shifts.length ? ` · <span class="chip bad">original date missed</span> original ${niceDate(t.due)}, moved ${t.shifts.length}×` : "";
     return `<article class="task">
       <div class="task-top"><div class="task-name">${esc(t.name)}</div>${riskTxt}</div>
       <div class="task-meta"><span class="chip">${esc(t.priority)}</span><span class="chip">${t.repeat === "None" ? "One-off" : esc(t.repeat)}</span>
-        <span>Due ${niceDate(deadline)}${shifts}</span><span>· ${leftTxt}</span></div>
+        <span>Due ${niceDate(deadline)}${moved}</span><span>· ${leftTxt}</span></div>
+      ${planTxt}
       <div class="task-actions">
         <button class="btn btn-small" data-act="complete" data-id="${t.id}" type="button">✓ Complete</button>
         <button class="btn btn-small" data-act="shift" data-id="${t.id}" type="button">Move deadline</button>
@@ -249,15 +225,16 @@
   }
 
   function doneCard(t) {
-    const o = t.outcome;
-    const status = o.late_days > 0 ? `<span class="chip bad">Late by ${o.late_days} day(s)</span>` : o.late_days === 0 ? `<span class="chip good">On time</span>` : `<span class="chip good">Early by ${-o.late_days} day(s)</span>`;
+    const late = lateVsOriginal(t);
+    const status = late > 0 ? `<span class="chip bad">Missed original date by ${late} day(s)</span>` : late === 0 ? `<span class="chip good">On time</span>` : `<span class="chip good">Early by ${-late} day(s)</span>`;
+    const sn = t.snapshot;
+    const predicted = sn.outside_data ? "outside the data" : `${pct(sn.risk)} risk`;
     return `<article class="task">
       <div class="task-top"><div class="task-name">${esc(t.name)}</div>${status}</div>
       <div class="task-meta"><span class="chip">${esc(t.priority)}</span><span class="chip">${t.repeat === "None" ? "One-off" : esc(t.repeat)}</span>
-        <span>Done ${niceDate(t.completed)} · took ${o.duration_days} day(s)</span></div>
-      <div class="small">Predicted at creation: <strong>${pct(o.risk_at_creation)}</strong> risk (${o.flagged_at_creation ? "flagged" : "not flagged"}) →
-        ${o.prediction_correct ? "<span class=\"chip good\">prediction right</span>" : "<span class=\"chip bad\">prediction wrong</span>"}
-        ${t.shifts.length ? `<span class="muted"> · vs original date: ${o.late_vs_original > 0 ? `${o.late_vs_original} day(s) late` : "on time"}</span>` : ""}</div>
+        <span>Done ${niceDate(t.completed)} · took ${Math.max(diffDays(t.created, t.completed), 1)} day(s) · original due ${niceDate(t.due)}</span></div>
+      <div class="small">Predicted at creation: <strong>${predicted}</strong> (${sn.flagged ? "flagged" : "not flagged"}) →
+        ${predictionRight(t) ? "<span class=\"chip good\">prediction right</span>" : "<span class=\"chip bad\">prediction wrong</span>"}</div>
       <div class="task-actions"><button class="btn btn-small btn-ghost" data-act="reopen" data-id="${t.id}" type="button">Reopen</button>
         <button class="btn btn-small btn-ghost danger" data-act="delete" data-id="${t.id}" type="button">Delete</button></div>
     </article>`;
@@ -273,12 +250,12 @@
     if (act === "shift") {
       const minDate = addDays(finalDeadline(t), 1);
       slot.innerHTML = `<div class="inline-form">New deadline <input type="date" id="sd-${id}" min="${minDate}" value="${addDays(finalDeadline(t), 3)}">
-        <select id="sr-${id}">${pack.inputs.shift_reasons.map((r) => `<option>${esc(r)}</option>`).join("")}</select>
-        <button class="btn btn-small btn-primary" type="button" id="sok-${id}">Move</button><span class="small error" id="serr-${id}"></span></div>`;
+        <button class="btn btn-small btn-primary" type="button" id="sok-${id}">Move</button><span class="small error" id="serr-${id}"></span></div>
+        <p class="small muted" style="margin:4px 0 0">The risk is not re-scored. The original date counts as missed.</p>`;
       $(`sok-${id}`).addEventListener("click", () => {
         const to = $(`sd-${id}`).value;
         if (!to || diffDays(finalDeadline(t), to) <= 0) { $(`serr-${id}`).textContent = "Pick a date after the current deadline."; return; }
-        t.shifts.push({ to, reason: $(`sr-${id}`).value, on: todayStr() });
+        t.shifts.push({ to, on: todayStr() });
         saveTasks(); renderTasks();
       });
       return;
@@ -289,14 +266,8 @@
       $(`cok-${id}`).addEventListener("click", () => {
         const doneOn = $(`cd-${id}`).value;
         if (!doneOn || diffDays(t.created, doneOn) < 0) return;
-        const late = diffDays(finalDeadline(t), doneOn);
-        const delayed = late > 0;
         t.completed = doneOn;
-        t.outcome = {
-          late_days: late, late_vs_original: diffDays(t.due, doneOn), duration_days: Math.max(diffDays(t.created, doneOn), 1),
-          risk_at_creation: t.snapshot.risk, flagged_at_creation: t.snapshot.flagged,
-          prediction_correct: t.snapshot.flagged === delayed, model_version: t.snapshot.model_version,
-        };
+        t.outcome = { late_vs_original: diffDays(t.due, doneOn), duration_days: Math.max(diffDays(t.created, doneOn), 1) };
         saveTasks(); renderTasks();
       });
     }
@@ -305,22 +276,19 @@
   // ---------------------------------------------------------------- add task
   function addTask(f, created) {
     if (!f.name) throw new Error("Give the task a name.");
-    if (!f.due) throw new Error("Pick a due date (or click “Use this date” on a suggestion).");
-    const s = TM.scoreTask(pack, { name: f.name, priority: f.priority, repeated_task: f.repeat, created, due_date: f.due });
-    tasks.unshift({
-      id: uid(), name: f.name, priority: f.priority, repeat: f.repeat, created, due: f.due, shifts: [], completed: null, outcome: null,
-      snapshot: { risk: s.your_due_date.delay_risk.probability, flagged: s.your_due_date.delay_risk.flagged,
-        rule_a_days: s.suggestion.suggested_days, rule_b_days: s.suggestion_rule_b.days, model_version: pack.version },
-    });
+    if (!f.due) throw new Error("Pick a due date.");
+    let a;
+    try { a = adviseFor(f.priority, f.repeat, created, f.due); } catch (e) { throw new Error(e.message.replace(/^A-00:\s*/, "")); }
+    tasks.unshift({ id: uid(), name: f.name, priority: f.priority, repeat: f.repeat, created, due: f.due, shifts: [], completed: null, outcome: null, snapshot: snapshotOf(a) });
     saveTasks();
   }
 
   function exportCsv() {
-    const cols = ["name", "priority", "repeat", "created", "original_due", "final_deadline", "shift_count", "completed",
-      "risk_at_creation", "flagged_at_creation", "rule_a_days", "rule_b_days", "late_days", "prediction_correct", "model_version"];
-    const rows = tasks.map((t) => [t.name, t.priority, t.repeat, t.created, t.due, finalDeadline(t), t.shifts.length, t.completed || "",
-      t.snapshot.risk.toFixed(4), t.snapshot.flagged, t.snapshot.rule_a_days, t.snapshot.rule_b_days ?? "",
-      t.outcome ? t.outcome.late_days : "", t.outcome ? t.outcome.prediction_correct : "", t.snapshot.model_version]);
+    const cols = ["name", "priority", "repeat", "created", "original_due", "moved_to", "completed", "risk_at_creation", "flagged_at_creation",
+      "outside_data", "plan_for", "missed_original_date", "prediction_correct", "model_version"];
+    const rows = tasks.map((t) => [t.name, t.priority, t.repeat, t.created, t.due, t.shifts.length ? finalDeadline(t) : "", t.completed || "",
+      t.snapshot.outside_data ? "" : t.snapshot.risk.toFixed(4), t.snapshot.flagged, t.snapshot.outside_data, t.snapshot.plan_for || "",
+      t.completed ? lateVsOriginal(t) > 0 : "", t.completed ? predictionRight(t) : "", t.snapshot.model_version]);
     const csv = [cols, ...rows].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
@@ -334,7 +302,7 @@
     const samples = [
       ["Deploy Dashboard UI", "Low", "None", 14], ["Review Security Patch", "Urgent", "Weekly", 4],
       ["Migrate Billing Pipeline", "Medium", "None", 10], ["Audit Quarterly Audit Report", "High", "Monthly", 9],
-      ["Optimize Database Indexing", "Medium", "Daily", 5],
+      ["Optimize Database Indexing", "Medium", "Daily", 5], ["Fix Login Page", "High", "None", 2],
     ];
     for (const [name, priority, repeat, lead] of samples) addTask({ name, priority, repeat, due: addDays(t0, lead) }, t0);
     renderTasks();
@@ -348,11 +316,16 @@
     try { tasks = JSON.parse(store.get(STORE_TASKS) || "[]"); } catch (e) { tasks = []; }
 
     let loaded = false;
+    let notice = "";
     const saved = store.get(STORE_PACK);
     if (saved) {
-      try { applyPack(JSON.parse(saved), "file"); loaded = true; } catch (e) { store.del(STORE_PACK); }
+      try { applyPack(JSON.parse(saved), "file"); loaded = true; } catch (e) {
+        store.del(STORE_PACK);
+        notice = /format/.test(e.message) ? "A saved model pack in an old format was dropped; the built-in model is in use." : "A saved model pack could not be read and was dropped; the built-in model is in use.";
+      }
     }
     if (!loaded) applyPack(pack, "default");
+    if (notice) banner(notice);
 
     $("taskForm").addEventListener("submit", (e) => {
       e.preventDefault();

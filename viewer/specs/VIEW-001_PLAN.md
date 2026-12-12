@@ -1,6 +1,6 @@
 # VIEW-001 — Plan
 
-Status: active
+Status: complete
 
 The spec governs on any conflict. In case of conflict stop and raise it with the human.
 
