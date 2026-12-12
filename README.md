@@ -8,7 +8,7 @@ Predicting whether a to-do task will finish late, and estimating a realistic fin
 |---|---|
 | `data/raw/` | The dataset (`To-Do List DataSet - Sheet1.csv`), included for course use |
 | `sandbox/` | One folder per experiment: spec, code, outputs, report |
-| `viewer/` | A browser page that runs an experiment's model: delay risk, suggested dates, what-if chart |
+| `viewer/` | A browser page that runs the model: the chance of missing your own date, a plan-for date when you're likely to miss it, a what-if chart |
 | `docs/` | Plan, status and the decision record |
 | `setup/` | Repo setup specs and reports |
 

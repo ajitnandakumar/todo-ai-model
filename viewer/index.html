@@ -10,7 +10,7 @@
   <header class="topbar">
     <div class="brand">
       <h1>Deadline Coach</h1>
-      <p class="sub">A to-do list that predicts delays and suggests deadlines</p>
+      <p class="sub">A to-do list that tells you whether you will finish by your date</p>
     </div>
     <div class="model-box">
       <div>
@@ -45,8 +45,7 @@
       <h2>New task</h2>
       <form id="taskForm" autocomplete="off">
         <label>Task name
-          <input id="fName" list="nameIdeas" placeholder="e.g. Deploy Dashboard UI" required>
-          <datalist id="nameIdeas"></datalist>
+          <input id="fName" placeholder="e.g. Deploy Dashboard UI" required>
         </label>
         <div class="row">
           <label>Priority
@@ -56,7 +55,7 @@
             <select id="fRepeat"></select>
           </label>
         </div>
-        <label>Due date <span class="muted small">(optional; leave empty to get a suggestion)</span>
+        <label>Due date <span class="muted small">(needed for advice)</span>
           <input id="fDue" type="date">
         </label>
         <button class="btn btn-primary" type="submit">Add task</button>

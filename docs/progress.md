@@ -6,8 +6,8 @@ Plan and status only. Objective, working style and session rules: root `CLAUDE.m
 
 _(AI agent instruction: update Active Phase and Current Focus at the end of every work session.)_
 
-**Active Phase:** Phase 1 — Experiments (complete); Phase 2 next
-**Current Focus:** EXP-003 done on `exp/exp-003` (`0bb3a74`, `22d4532`, `8117e7d`); DL-04 and DL-07 Decided, DL-05 re-confirmed. Next: the Human pushes and merges `exp/exp-002`, then `exp/exp-003`; then Phase 2, the viewer (VW-03).
+**Active Phase:** Phase 2 — Viewer (complete)
+**Current Focus:** all planned work done. Branches waiting for the Human to push and merge, in order: `exp/exp-002`, `exp/exp-003`, `viewer/advice` (each built on the one before). Open: licence (RP-01); the course report (`EXP-001_REPORT.md`) still describes Rule A / Rule B and predates EXP-002 and EXP-003.
 
 ---
 
@@ -35,7 +35,7 @@ _(AI agent instruction: update the checkboxes `[ ]` pending, `[~]` active, `[x]`
 
 ### Phase 2 — Viewer
 
-- [ ] Viewer follows DL-04 and loads EXP-002 / EXP-003 model packs (VW-01, VW-03)
+- [x] VIEW-001 — viewer shows the two-date advice (EXP-002 model, EXP-003 rules, pack format 2). AC-01 to AC-08 PASS; 620/620 parity with Python (`4a1c3aa`, `eb8d5aa`, `48329c5`)
 
 ---
 
@@ -45,7 +45,6 @@ _(AI agent instruction: update the checkboxes `[ ]` pending, `[~]` active, `[x]`
 
 ## Known Issues
 
-- The viewer's advice pushes later dates even when the person's date is low-risk (VW-03) → Phase 2
 - Commits in this public repo carry the Human's own git email (chosen by the Human, 2026-12-11)
 - EXP-001's `07_export_model_pack.py` prints the absolute path of the pack it wrote (screen only, never saved to a file). Left as is: EXP-001 is frozen; later experiments print relative paths (setup report, carried forward)
 
@@ -53,6 +52,7 @@ _(AI agent instruction: update the checkboxes `[ ]` pending, `[~]` active, `[x]`
 
 _(AI agent instruction: add a 1–2 sentence entry at the end of every work session, newest first.)_
 
+- [2026-12-12] VIEW-001 built by a Sonnet coding session in 3 steps, each checked by the docs session (re-ran the export and tests, a planted-fault test, and AC-05/AC-06 in the browser). Docs-session choices: spec v0.2 after plan review (dates only for flagged tasks; name-based similar tasks dropped; old tasks re-scored; after a move, days left follow the moved date; test metrics in the pack); committed step 1 for the coding session when it hit its usage limit. VW-03 Decided, VW-02 revised (`decisions.md` v0.4).
 - [2026-12-12] EXP-003 built by a Sonnet coding session in 3 steps, each checked and approved by the docs session under the Human's standing instruction. Docs-session choices: spec v0.2 before build (R-02 compares at stored precision; lead ≤ 0 is an error; the low-risk message carries no date; assumption IDs renamed); kept H-02 and H-04 FAIL as set in advance, with context added (rounding adds ~1.6 points; the model's gain is 0.014 days); decided DL-04 (two-date advice), DL-07 (no estimate outside 3–21 days), kept counting over the ML model (DL-05); DL-01 and DL-02 superseded; VW-03 set to Proposed for the viewer phase. `decisions.md` v0.3.
 - [2026-12-12] EXP-002 built by a Sonnet coding session (high effort) in 3 steps; the docs session checked and approved each step under the Human's standing instruction ("don't wait for my approval; stop only for potential harm"). Docs-session choices: accepted the plan's 10 gap handlings (approved by the Human); kept H-03 FAIL (rule set before the run) and added a report-only bootstrap interval; added the observation that EXP-001's probabilities understate risk on the new target (0.365 vs 0.496); decided ML-07 (target = original due date) and ML-08 (EXP-002 model, its limits), `decisions.md` v0.2.
 - [2026-12-12] Setup merged by the Human (PR #1). EXP-002 spec v0.1 written on `exp/exp-002`: target = completed after the original due date (48.4% of tasks); same split as EXP-001 so the two models are compared on the same test tasks; H-01 to H-06.
