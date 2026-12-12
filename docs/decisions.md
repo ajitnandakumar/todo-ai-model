@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | v0.3 |
+| Version | v0.4 |
 | Date | 2026-12-12 |
 | Owner | The Human (decides) |
 | Source | Back-filled from the first docs session (2026-11-14 to 2026-12-11), which did EXP-001 before this repo existed |
@@ -57,8 +57,8 @@
 | ID | Decision | Why | Status | Date | Evidence |
 |---|---|---|---|---|---|
 | VW-01 | The browser page is a **model viewer**, not the product. **One shared viewer** (`viewer/`) loads a model pack exported by any experiment. The real to-do app is built in another repo | One viewer built once; experiments compared in it. Alternatives: a UI per experiment (duplication), no UI (results can't be seen). Chosen by the Human (Option B) | Decided | 2026-12-11 | Judgement |
-| VW-02 | The model runs **in the browser as a formula**: the experiment exports logistic-regression weights and its tables to a JSON model pack; a small JavaScript engine evaluates it; a self-test proves it gives the same answers as Python | No server needed; models swap by loading a pack. A pre-computed lookup grid was rejected by the Human. A new model type needs one new evaluator in the engine | Decided | 2026-11-14 | EXP-001 (`07_export_model_pack.py`; viewer self-test 240/240) |
-| VW-03 | The viewer's advice must follow DL-04 (the person's date first) | It currently pushes later dates even when the person's date is low-risk. To be fixed in the viewer phase: the viewer shows EXP-003's advice (DL-04, DL-07) from its plan-for table and the EXP-002 model, and drops Rule A / Rule B | Proposed | 2026-12-11 | Human's test in the viewer (High, one-off, 2 days: 4% risk, advised +14 days) |
+| VW-02 | The model runs **in the browser as a formula**: the experiment exports logistic-regression weights and its tables to a JSON model pack; a small JavaScript engine evaluates it; a self-test proves it gives the same answers as Python | No server needed; models swap by loading a pack. A pre-computed lookup grid was rejected by the Human. A new model type needs one new evaluator in the engine. Pack format 2 (VIEW-001): produced by `viewer/tools/export_pack.py`, which rebuilds the EXP-002 model, proves it against EXP-002's test predictions and stores test cases from EXP-003's `advise()` | Decided | 2026-11-14; revised 2026-12-12 | EXP-001 (`07_export_model_pack.py`; viewer self-test 240/240); VIEW-001 |
+| VW-03 | The viewer's advice must follow DL-04 (the person's date first) | It currently pushes later dates even when the person's date is low-risk. To be fixed in the viewer phase: the viewer shows EXP-003's advice (DL-04, DL-07) from its plan-for table and the EXP-002 model, and drops Rule A / Rule B. **Built in VIEW-001 (2026-12-12):** the viewer runs pack format 2 (EXP-002 model, EXP-003 plan-for table and advice rules), matches Python's `advise()` on 620 of 620 cases, shows dates only for flagged tasks, hides the percentage outside 3–21 days, records a moved deadline as a missed original date, and judges completed tasks against the original date | Decided | 2026-12-11; decided 2026-12-12 | Human's test in the viewer (High, one-off, 2 days: 4% risk, advised +14 days); VIEW-001 (AC-01 to AC-08) |
 
 ## 5. Repo and process
 

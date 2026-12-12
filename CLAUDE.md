@@ -4,7 +4,7 @@
 
 **Not here:** the real to-do app. It is built in another repo. This repo is the model lab and its viewer.
 
-**Current stage:** experiments EXP-001 to EXP-003 done. Next: the viewer (Phase 2).
+**Current stage:** experiments EXP-001 to EXP-003 and viewer VIEW-001 done.
 
 ## Working style
 
