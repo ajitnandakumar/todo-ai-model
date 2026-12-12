@@ -2,6 +2,8 @@
 
 Predicting whether a to-do task will finish late, and estimating a realistic finish date, from a dataset of 5,000 tasks. Built as a practical course assignment.
 
+**The course report:** [COURSE_REPORT.md](COURSE_REPORT.md) — findings, the solution and where it can mislead (1–2 pages). EXP-001's own report is the earlier version, kept as it was.
+
 ## What's here
 
 | Folder | What it holds |
